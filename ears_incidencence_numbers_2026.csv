@@ -1,0 +1,25 @@
+Population,Indicator,Year,NumValue,population,Target,estimated_cov,Num_per_100000
+Escherichia coli:Third-generation cephalosporins,R - resistant isolates,2018,419,11398589,11.616,0.3,12.25297856310695
+Escherichia coli:Third-generation cephalosporins,R - resistant isolates,2019,427,11455519,11.616,0.26,14.336388358377237
+Escherichia coli:Third-generation cephalosporins,R - resistant isolates,2020,454,11522440,11.616,0.36,10.944826886589222
+Escherichia coli:Third-generation cephalosporins,R - resistant isolates,2021,428,11554767,11.616,0.43,8.614183541817004
+Escherichia coli:Third-generation cephalosporins,R - resistant isolates,2022,421,11617623,11.616,0.42,8.628107078194502
+Escherichia coli:Third-generation cephalosporins,R - resistant isolates,2023,507,11742796,11.616,0.42,10.279858878097324
+Escherichia coli:Third-generation cephalosporins,R - resistant isolates,2024,638,11817096,11.616,0.4,13.497393945179086
+Staphylococcus aureus:Meticillin (MRSA),R - resistant isolates,2018,154,11398589,2.444,0.3,4.503481381189666
+Staphylococcus aureus:Meticillin (MRSA),R - resistant isolates,2019,81,11455519,2.444,0.26,2.7195490796921686
+Staphylococcus aureus:Meticillin (MRSA),R - resistant isolates,2020,108,11522440,2.444,0.36,2.603615206501401
+Staphylococcus aureus:Meticillin (MRSA),R - resistant isolates,2021,85,11554767,2.444,0.43,1.7107607501272089
+Staphylococcus aureus:Meticillin (MRSA),R - resistant isolates,2022,72,11617623,2.444,0.42,1.4755907592161617
+Staphylococcus aureus:Meticillin (MRSA),R - resistant isolates,2023,109,11742796,2.444,0.42,2.210068279512048
+Staphylococcus aureus:Meticillin (MRSA),R - resistant isolates,2024,142,11817096,2.444,0.4,3.004122163347069
+Klebsiella pneumoniae:Carbapenems,R - resistant isolates,2018,13,11398589,0.2646,0.3,0.38016401269782896
+Klebsiella pneumoniae:Carbapenems,R - resistant isolates,2019,10,11455519,0.2646,0.26,0.33574679996199613
+Klebsiella pneumoniae:Carbapenems,R - resistant isolates,2020,13,11522440,0.2646,0.36,0.3133981267085019
+Klebsiella pneumoniae:Carbapenems,R - resistant isolates,2021,14,11554767,0.2646,0.43,0.28177235884448143
+Klebsiella pneumoniae:Carbapenems,R - resistant isolates,2022,12,11617623,0.2646,0.42,0.24593179320269362
+Klebsiella pneumoniae:Carbapenems,R - resistant isolates,2023,23,11742796,0.2646,0.42,0.4663446828328174
+Klebsiella pneumoniae:Carbapenems,R - resistant isolates,2024,22,11817096,0.2646,0.4,0.4654273774199685
+Escherichia coli:Third-generation cephalosporins,R - resistant isolates,2025,633,11883495,11.616,0.4,13.316789378882223
+Klebsiella pneumoniae:Carbapenems,R - resistant isolates,2025,22,11883495,0.2646,0.4,0.462826803057518
+Staphylococcus aureus:Meticillin (MRSA),R - resistant isolates,2025,139,11883495,2.444,0.4,2.9242238920452275

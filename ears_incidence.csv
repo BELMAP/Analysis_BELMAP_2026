@@ -1,0 +1,19 @@
+HealthTopic;Population;Indicator;Year;RegionCode;RegionName;Num_per_100000;Target
+Antimicrobial resistance;Escherichia coli|Third-generation cephalosporins;R - resistant isolates;2019;BE;Belgium;13,19;11,61
+Antimicrobial resistance;Escherichia coli|Third-generation cephalosporins;R - resistant isolates;2020;BE;Belgium;10,29;11,61
+Antimicrobial resistance;Escherichia coli|Third-generation cephalosporins;R - resistant isolates;2021;BE;Belgium;7,84;11,61
+Antimicrobial resistance;Escherichia coli|Third-generation cephalosporins;R - resistant isolates;2022;BE;Belgium;8,07;11,61
+Antimicrobial resistance;Escherichia coli|Third-generation cephalosporins;R - resistant isolates;2023;BE;Belgium;10,14;11,61
+Antimicrobial resistance;Escherichia coli|Third-generation cephalosporins;R - resistant isolates;2024;BE;Belgium;13,39;11,61
+Antimicrobial resistance;Klebsiella pneumoniae|Carbapenems;R - resistant isolates;2019;BE;Belgium;0,27;0,26
+Antimicrobial resistance;Klebsiella pneumoniae|Carbapenems;R - resistant isolates;2020;BE;Belgium;0,24;0,26
+Antimicrobial resistance;Klebsiella pneumoniae|Carbapenems;R - resistant isolates;2021;BE;Belgium;0,26;0,26
+Antimicrobial resistance;Klebsiella pneumoniae|Carbapenems;R - resistant isolates;2022;BE;Belgium;0,25;0,26
+Antimicrobial resistance;Klebsiella pneumoniae|Carbapenems;R - resistant isolates;2023;BE;Belgium;0,47;0,26
+Antimicrobial resistance;Klebsiella pneumoniae|Carbapenems;R - resistant isolates;2024;BE;Belgium;0,44;0,26
+Antimicrobial resistance;Staphylococcus aureus|Meticillin (MRSA);R - resistant isolates;2019;BE;Belgium;2,62;2,46
+Antimicrobial resistance;Staphylococcus aureus|Meticillin (MRSA);R - resistant isolates;2020;BE;Belgium;2,43;2,46
+Antimicrobial resistance;Staphylococcus aureus|Meticillin (MRSA);R - resistant isolates;2021;BE;Belgium;1,33;2,46
+Antimicrobial resistance;Staphylococcus aureus|Meticillin (MRSA);R - resistant isolates;2022;BE;Belgium;1,27;2,46
+Antimicrobial resistance;Staphylococcus aureus|Meticillin (MRSA);R - resistant isolates;2023;BE;Belgium;2,07;2,46
+Antimicrobial resistance;Staphylococcus aureus|Meticillin (MRSA);R - resistant isolates;2024;BE;Belgium;2,96;2,46

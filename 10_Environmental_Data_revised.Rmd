@@ -1,0 +1,521 @@
+---
+title: "![](BELMAP-logo.png){width=6in}"
+subtitle: "10. Environment"
+date: "Last compiled on `r format(Sys.time(), '%B %d, %Y')`"
+output:
+  pdf_document: 
+        latex_engine: lualatex
+        fig_caption: true
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+  html_document:
+    df_print: paged
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+header-includes: 
+- \usepackage{placeins}   
+- \usepackage{caption}
+- \captionsetup[figure]{labelformat=empty}
+---
+
+```{r setup8, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+
+Sys.setlocale("LC_TIME", "en_GB.UTF-8")
+```
+
+```{r load_data_and_themes8, include=FALSE}
+Sys.setenv(LANG = "en")
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+library(cowplot)
+
+moiras_graph_theme<- function(..., base_size = 12){theme(
+  panel.background = element_rect(fill="#f7f7f7", colour = "#001f3f"), #transparent panel bg
+  plot.background = element_rect(fill='#f7f7f7', color=NA), #transparent plot bg
+  panel.grid.major.y =  element_line(colour = "#ccc6c4"), #grey y major gridlines
+  panel.grid.major.x =  element_blank(), #remove major gridlines
+  panel.grid.minor = element_blank(), #remove minor gridlines
+  # legend.background = element_rect(fill='#001f3f'), #transparent legend bg
+  legend.title = element_text(size = 14),
+  legend.text = element_text(size = 12),
+  #  legend.box.background = element_rect(fill='#001f3f'),
+  text = element_text( family = "Gill Sans MT"),
+  axis.text = element_text(size = 14),
+  #plot.background=element_blank(),#, , size = 10, family = "calibri"
+  axis.title = element_text(size = 16),
+  axis.ticks.x = element_blank(),
+  axis.text.x = element_text(angle = 90,vjust = 0.5, hjust = 0.5)
+)}
+
+
+
+
+#2. Load data--------------
+FAO_fungicide<- read.csv(paste0(DATA_ROOT, "/Data/3. Environment/FAOSTAT_data_en_8-20-2026.csv"),
+                         sep = ",", header = TRUE) %>%
+  dplyr::select(Item, Year, Value)
+
+#load data
+
+water_raw_data_old1<- read_csv2(paste0(DATA_ROOT, "/Data/3. Environment/Watch_list_data_brussels_env_allRegions_2023.csv")) %>%
+  mutate(Region = case_when(
+    grepl("^BEVL",monitoringSiteIdentifier) ~ "Flanders",
+    grepl("^BEBR",monitoringSiteIdentifier) ~ "Brussels",
+    grepl("^BERW",monitoringSiteIdentifier) ~ "Wallonia"
+  ),
+         Substance = case_when(
+    grepl("18323-44-9",observedPropertyDeterminandCode) ~ "Clindamycin",
+    grepl("CAS_723-46-6",observedPropertyDeterminandCode) ~ "Sulfamethoxazole",
+    grepl("CAS_738-70-5",observedPropertyDeterminandCode) ~ "Trimethoprim",
+    grepl("CAS_23593-75-1",observedPropertyDeterminandCode) ~ "Clotrimazole", # fungicide
+    grepl("CAS_86386-73-4",observedPropertyDeterminandCode) ~ "Fluconazole",
+    grepl("CAS_22916-47-8",observedPropertyDeterminandCode) ~ "Miconazole",
+    grepl("CAS_82419-36-1",observedPropertyDeterminandCode) ~ "Ofloxacin"
+  ),
+        exact_value = if_else(grepl("<", resultObservedValue), "< Value Recorded", "Value Recorded"),
+        Date = ymd(phenomenonTimeSamplingDate, locale = "en_GB"),
+        `Concentration (ug)` = as.numeric(str_replace(resultObservedValue,"<",""))) %>%
+  filter(!is.na(Substance)) %>%
+  dplyr::select(Date,`Concentration (ug)`, Region, exact_value, Substance, LOQValue)
+
+water_raw_data_old2<- read_csv2(paste0(DATA_ROOT, "/Data/3. Environment/WatchList_data_2023_2024_RN3.csv")) %>%
+  mutate(Region = case_when(
+    grepl("^BEVL",monitoringSiteIdentifier) ~ "Flanders",
+    grepl("^BEBR",monitoringSiteIdentifier) ~ "Brussels",
+    grepl("^BERW",monitoringSiteIdentifier) ~ "Wallonia"
+  ),
+         Substance = case_when(
+    grepl("18323-44-9",observedPropertyDeterminandCode) ~ "Clindamycin",
+    grepl("CAS_723-46-6",observedPropertyDeterminandCode) ~ "Sulfamethoxazole",
+    grepl("CAS_738-70-5",observedPropertyDeterminandCode) ~ "Trimethoprim",
+    grepl("CAS_23593-75-1",observedPropertyDeterminandCode) ~ "Clotrimazole", # fungicide
+    grepl("CAS_86386-73-4",observedPropertyDeterminandCode) ~ "Fluconazole",
+    grepl("CAS_22916-47-8",observedPropertyDeterminandCode) ~ "Miconazole",
+    grepl("CAS_82419-36-1",observedPropertyDeterminandCode) ~ "Ofloxacin"
+  ),
+        exact_value = if_else(grepl("<", resultObservedValue), "< Value Recorded", "Value Recorded"),
+        Date = ymd(phenomenonTimeSamplingDate, locale = "en_GB"),
+        `Concentration (ug)` = as.numeric(str_replace(resultObservedValue,"<","")),
+        LOQValue = procedureLOQValue
+  ) %>%
+  filter(!is.na(Substance)) %>%
+  dplyr::select(Date,`Concentration (ug)`, Region, exact_value, Substance, LOQValue)
+
+
+water_raw_data_new<- read_csv2(paste0(DATA_ROOT, "/Data/3. Environment/251218 BE_WISE-SoE_WatchList_clean_RN3.csv")) %>%
+  mutate(Region = case_when(
+    grepl("^BEVL",monitoringSiteIdentifier) ~ "Flanders",
+    grepl("^BEBR",monitoringSiteIdentifier) ~ "Brussels",
+    grepl("^BERW",monitoringSiteIdentifier) ~ "Wallonia"
+  ),
+         Substance = case_when(
+    grepl("18323-44-9",observedPropertyDeterminandCode) ~ "Clindamycin",
+    grepl("CAS_723-46-6",observedPropertyDeterminandCode) ~ "Sulfamethoxazole",
+    grepl("CAS_738-70-5",observedPropertyDeterminandCode) ~ "Trimethoprim",
+    grepl("CAS_23593-75-1",observedPropertyDeterminandCode) ~ "Clotrimazole", # fungicide
+    grepl("CAS_86386-73-4",observedPropertyDeterminandCode) ~ "Fluconazole",
+    grepl("CAS_22916-47-8",observedPropertyDeterminandCode) ~ "Miconazole",
+    grepl("CAS_82419-36-1",observedPropertyDeterminandCode) ~ "Ofloxacin"
+  ),
+        exact_value = if_else(grepl("<", resultObservedValue), "< Value Recorded", "Value Recorded"),
+        Date = ymd(phenomenonTimeSamplingDate, locale = "en_GB"),
+        `Concentration (ug)` = as.numeric(str_replace(resultObservedValue,"<","")),
+        LOQValue = procedureLOQValue
+  ) %>%
+  filter(!is.na(Substance)) %>%
+  dplyr::select(Date,`Concentration (ug)`, Region, exact_value, Substance, LOQValue)
+
+water_raw_data <- rbind(water_raw_data_old1,water_raw_data_old2,water_raw_data_new)
+
+#add PNEC
+
+PNECS <- tibble(
+  Substance = c("Clindamycin","Sulfamethoxazole","Trimethoprim","Clotrimazole","Fluconazole","Miconazole","Ofloxacin"),
+  PNEC = c(0.1,0.6,0.5,0.8 ,0.25 , 0.35 ,0.5)
+)
+
+
+# add dotted line to figure for lowest detectable!
+
+```
+
+\newpage
+
+# 11. Antimicrobial residues and resistance in the environment
+
+<!--
+**Contents**
+
+11.1 [Residue monitoring in the environment](#paragraph91)\
+11.2 [Antifungal use in the environment](#paragraph92)\
+11.3 [Biocidal product sales](#paragraph93)\
+11.4 [Recent research highlights](#paragraph94)\
+  11.4.1 [The PARRTAE project](#subparagraph91)\
+-->
+
+## 11.1 Residue monitoring in the environment {#paragraph91}
+
+The environment is increasingly acknowledged as a contributor to the
+[development and spread of AMR](https://efsa.onlinelibrary.wiley.com/doi/full/10.2903/j.efsa.2021.6651), in particular in high-risk areas due to
+human, animal, agriculture, and manufacturing waste streams. All Belgian
+regions adhere to the European Directive 2008/105/CE on environmental
+quality standards in the field of water policy. The Flanders Environment Agency (Vlaamse Milieumaatschappij, VMM), Brussels Environment, and the Service Public de
+Wallonie (SPW) track the concentration of potential water pollutants of
+surface water listed in the European Watch List. This list usually contains 4-7 pharmaceutical antimicrobials, that are on the list for 2-4 years. The version of [this list that was valid until 2025](https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32022D1307)
+contains four antibiotics (sulfamethoxazole, trimethoprim, **clindamycin**, 
+and **ofloxacin**), along with three therapeutic antifungals (clotrimazole, fluconazole, and miconazole). Figure 56 depicts the detected values, along with the Predicted No Effect Concentrations (PNECs)^[PNEC are based on their estimated minimal selective concentrations for selected microbial species. The PNEC values can serve as a guide
+    on the maximum levels of antibiotic residues in an environmental
+    matrix, below which resistance is unlikely to develop.] for the antimicrobials, along with the lowest detectable concentration of the methodology. We only observe three measurements above the PNEC (two measurements of clindamycin in Brussels and one measurement of sulfamethoxazole in Flanders). Of note, the PNECs of fluconazole and miconazole are close to the detection limit of current technology. The [most recent list, valid from 2025](https://eur-lex.europa.eu/legal-content/nl/TXT/?uri=CELEX%3A32025D0439) contains four antibiotics (**clindamycin, ofloxacin**, oxytetracycline, and tetracycline), along with three therapeutic antifungals (itraconazole, ketoconazole, and climbazole). Only two antibiotics (clindamycin and ofloxacin), highlighted in bold, were consistently recorded throughout 2023 and 2025.
+
+\newpage
+
+```{r 10.1_residue_monitoring, fig.dim=c(10,12), fig.cap="**Figure 56** — Detection of antimicrobial watch list residues. The color depicts the location of the sample (Brussels; dark blue, Flanders; light blue and Wallonia; green), the shape represents the type of recording (full circle = exact value record, empty circle = lower than value record), dotted line =  the Predicted No Effect Concentration (PNEC) for that antimicrobial, dashed line = lowest detectable value of measuring equipment. Due to changes in the Watch list, sulfamethoxazole, trimethoprim and the antifungals clotrimazole, fluconazole, and miconazole were not measured in 2025. Sources: Brussels Environment, Service Public de Wallonie (SPW), Flanders Environment Agency (VMM)"}
+water_data <- left_join(water_raw_data,PNECS, by = "Substance" )
+
+
+  first_plot_trial <- water_data %>%
+    ggplot()+
+    geom_jitter(aes(x=Date, y=`Concentration (ug)`, colour =  Region, fill =Region, shape = exact_value),size = 2, width = 20, height = 0.002)+
+    # geom_errorbar(data = Europe_data_clean, aes(x = Date_read, ymin=min_MEC, ymax=max_MEC), size =1, width=0, colour = "blue")+
+    # geom_point(data = Europe_data_clean, aes(x = Date_read, y=mean_MEC), size =2, colour = "red")+
+    scale_colour_manual(values = BELMAP_colourscheme_AMR)+
+    scale_fill_manual(values = BELMAP_colourscheme_AMR)+
+    scale_shape_manual(values=c(1, 19))+
+    scale_y_continuous( trans='log10')+ #, limits = c(0.0001,100)
+    facet_wrap(~Substance)+
+    labs(x= "Date", y="Concentration (ug/l)", shape = "")+
+    geom_hline(aes(yintercept=PNEC),linetype='dotted')+
+    geom_hline(aes(yintercept=as.numeric(LOQValue), colour = Region),linetype='dashed')+
+    theme_classic()+
+    theme(strip.text = element_text(size = 12),
+          axis.text.x = element_text(angle = 90)
+          #strip.background = element_blank()
+    )
+
+first_plot_trial
+
+```
+
+\FloatBarrier
+
+## 11.2 Antifungal pesticide use in the environment {#paragraph92}
+
+Pesticides encompass a wide range of products designed to prevent,
+repel, destroy or mitigate unwanted organisms, including bacteria, fungi, and viruses. As such, antimicrobial (especially fungicidal and bactericidal) products are not
+just used to treat infections of humans and animals, but also to treat
+or prevent infections in agricultural production such as grains, fruit, and
+vegetables. Use of these phytopharmaceutical products is important for protecting agricultural
+productivity, with fungal pathogens alone destroying an estimated [1/3 of
+global crop production annually](https://doi.org/10.1038/nature10947). However, there are concerns
+that the use of such products in the environment may drive resistance as
+the broad application of pesticides to, for example, an entire field
+exposes a very wide diversity of microorganisms to the pesticide at
+potentially very variable concentrations. The potential impact of the
+use of pesticides on AMR development and the risk this poses to the
+effectiveness of human and veterinary treatments remains unclear. However, this is
+particularly concerning when the drugs used in the environment are very similar,
+or even the same, as those used in medical practice.
+This is the case for invasive fungal diseases such as invasive aspergillosis (IA). Azole fungicides used in agriculture have the same mechanism of action as those used to treat human infections. The monitoring of resistance in environmental *Aspergillus fumigatus* isolates  is therefore crucial --- based on the mutations present in the *cyp51A* gene in human *A. fumigatus* infections, it is possible to assess where resistance was most likely acquired. In most cases, this is due to [inhalation of resistant spores from the environment](https://www.nature.com/articles/s41564-022-01091-2), rather than the development of resistance within the patient.
+
+[FAOSTAT](https://www.fao.org/faostat/en/#data/RP) provides data relating to food and agriculture for over 245
+countries and territories, including Belgium. This data source
+provides consumption data, expressed in tonnes of active product, for a
+number of pesticides used in the agricultural sector for crops, seeds, and forestry. Figure 57 illustrates the volume (in tonnes) of diazole and triazole antifungal
+chemicals utilized in the Belgian agricultural sector (crops, seeds, and forestry, light blue),
+compared to the volume consumed in the human medical sector (dark blue).
+Azoles (including diazoles and triazoles) are the most widely used class
+of molecules in [human antifungal therapy](https://doi.org/10.1016/j.bcp.2016.11.019). Only five classes of
+antifungal medications have been developed, with multiple displaying
+high toxicity or limited oral availability (thus requiring
+hospitalization and intravenous treatment), leaving few alternatives for
+[treating resistant fungal pathogens](https://doi.org/10.1038/s41579-022-00720-1).
+
+\FloatBarrier
+
+```{r 10.2_environ_antifun_use, fig.dim=c(10,5), fig.cap="**Figure 57** — Consumption (in tonnes) of diazole and triazole azole antifungals in the agricultural sector for crops, seeds and forestry, and human medical sector in Belgium. Sources: ESAC-Net and FAOSTAT"}
+
+FAO_fungicide<- read.csv(paste0(DATA_ROOT, "/Data/3. Environment/FAOSTAT_data_en_8-20-2026.csv"),
+                         sep = ",", header = TRUE)  %>%
+  dplyr::select(Item, Year, Value)
+
+# FAO_fungicide_barchart <- FAO_fungicide %>%
+#   filter(!grepl("ungicide",Item)) %>%
+#   ggplot(aes(x=Year,y=Value))+
+#   geom_bar(aes(fill=Item), stat="identity", position = "stack")+
+#   scale_fill_manual(values = BELMAP_colourscheme)+
+#   scale_x_continuous(breaks = seq(2010,2023,by=1))+
+#    labs(y="Agricultural use (tonnes)")
+
+
+# human Fungicide for comparison
+
+human_AMC_raw <- read_csv2(paste0(DATA_ROOT, "/Data/1.AMC/Combined_AMC/2026_ESAC_OUTPUT_VOLUME.csv")) %>%
+  dplyr::select(-`...1`)
+
+
+#azole atc codes:
+Azole_codes <- c("D01AC", "J02AB", "J02AC")
+
+human_AMC_azole_raw <-human_AMC_raw %>%
+  filter(grepl(paste(Azole_codes,collapse = "|"),ATCCode)) %>%
+  mutate(Year = DateUsedForStatisticsYear ) %>%
+  group_by(Year) %>%
+  summarise(Volume.mg = sum(TOTAL_VOLUME)) %>%
+  ungroup %>%
+  mutate(Volume.tonnes = round(Volume.mg/1000000000)) %>%
+  dplyr::select(Year, Volume.tonnes) %>%
+  mutate(Sector = "Human medicine")
+
+# Azole compared to human :
+
+
+FAO_fungicide_azole <- FAO_fungicide %>%
+  filter(Item == "Fung & Bact – Triazoles, diazoles") %>%
+  mutate(Volume.tonnes = round(Value)) %>%
+  dplyr::select(Year, Volume.tonnes) %>%
+  mutate(Sector = "Agricultural")
+
+# Azoles_uncount <- rbind(human_AMC_azole_raw,FAO_fungicide_azole) %>%
+#   uncount(data = ., weights = Volume.tonnes) %>%
+#   filter(as.numeric(Year) > 2011) %>%
+#   filter(as.numeric(Year) < 2024)
+
+
+Azoles <- rbind(human_AMC_azole_raw,FAO_fungicide_azole) %>%
+  filter(as.numeric(Year) > 2011) %>%
+  filter(as.numeric(Year) < 2026)
+# # 
+# # (Azole_figure1 <- Azoles_uncount  %>%
+# #   ggplot() +
+# #     geom_point(data = Azoles_uncount[Azoles_uncount$Sector == "Human medicine",],aes(x = Sector, y = Year, colour = Sector), size = 1)+
+# #   geom_jitter(data = Azoles_uncount[Azoles_uncount$Sector == "Agricultural",],
+# #               aes(x = Sector, y = Year, colour = Sector), 
+# #               size = 1,height = 0.3)+
+# #     scale_y_continuous(limits = c(2011.5,2020.5), breaks =seq(2012,2020,by = 1))+
+# #     coord_flip())
+# 
+# 
+# FAO_fungicide_barchart <- FAO_fungicide %>%
+#   filter(!grepl("ungicide",Item)) %>%
+#   ggplot(aes(x=Year,y=Value))+
+#   geom_bar(aes(fill=Item), stat="identity", position = "stack")+
+#   scale_fill_manual(values = BELMAP_colourscheme)+
+#   scale_x_continuous(breaks = seq(2011,2023,by=1))+
+#    labs(y="Agricultural use (tonnes)")
+# 
+# 
+# # human Fungicide for comparison
+# 
+# human_AMC_raw <- read.csv("\\\\sciensano.be/FS/1220_BactDis_Scientist/Scientists/Moira/BELMAP 2023/Data/1.AMC/Combined_AMC/ESAC_OUTPUT_VOLUME.csv") %>%
+#   dplyr::select(-X)
+# 
+# 
+# #azole atc codes:
+# Azole_codes <- c("D01AC", "J02AB", "J02AC")
+# 
+# human_AMC_azole_raw <-human_AMC_raw %>%
+#   filter(grepl(paste(Azole_codes,collapse = "|"),ATCCode)) %>%
+#   mutate(Year = DateUsedForStatisticsYear ) %>%
+#   group_by(Year) %>%
+#   summarise(Volume.mg = sum(TOTAL_VOLUME)) %>%
+#   ungroup %>%
+#   mutate(Volume.tonnes = round(Volume.mg/1000000000)) %>%
+#   dplyr::select(Year, Volume.tonnes) %>%
+#   mutate(Sector = "Human medicine")
+# 
+# # Azole compared to human :
+# 
+# 
+# FAO_fungicide_azole <- FAO_fungicide %>%
+#   filter(Item == "Fung & Bact – Triazoles, diazoles") %>%
+#   mutate(Volume.tonnes = round(Value)) %>%
+#   dplyr::select(Year, Volume.tonnes) %>%
+#   mutate(Sector = "Agricultural")
+# # 
+# # Azoles_uncount <- rbind(human_AMC_azole_raw,FAO_fungicide_azole) %>%
+# #   uncount(data = ., weights = Volume.tonnes) %>%
+# #   filter(as.numeric(Year) > 2011) %>%
+# #   filter(as.numeric(Year) < 2023)
+# 
+# 
+# Azoles <- rbind(human_AMC_azole_raw,FAO_fungicide_azole) %>%
+#   filter(as.numeric(Year) > 2011) %>%
+#   filter(as.numeric(Year) < 2023)
+# # 
+# # (Azole_figure1 <- Azoles_uncount  %>%
+# #   ggplot() +
+# #     geom_point(data = Azoles_uncount[Azoles_uncount$Sector == "Human medicine",],aes(x = Sector, y = Year, colour = Sector), size = 1)+
+# #   geom_jitter(data = Azoles_uncount[Azoles_uncount$Sector == "Agricultural",],
+# #               aes(x = Sector, y = Year, colour = Sector), 
+# #               size = 1,height = 0.3)+
+# #     scale_y_continuous(limits = c(2011.5,2020.5), breaks =seq(2012,2020,by = 1))+
+# #     coord_flip())
+
+
+(Azole_figure2 <- Azoles  %>%
+    ggplot() +
+    geom_bar(aes(x = Year, y = Volume.tonnes, fill = Sector), position = "stack", stat = "identity")+
+    scale_fill_manual(values = BELMAP_colourscheme_AMR)+
+    scale_x_continuous(limits = c(2011.5,2024.5), breaks =seq(2012,2024,by = 1))+
+    ylab("Consumption (tonnes)"))+
+  theme_classic()+
+  theme(text               = element_text(family = "sans", size = 14),   
+        legend.title       = element_text(size = 16),
+        legend.text        = element_text(size = 14),
+        axis.text.x = element_text(angle = 90, size = 14),
+        axis.text.y = element_text(size = 12))
+
+
+# (Azole_figure3 <- Azoles  %>%
+#     ggplot() +
+#     geom_point(aes(x = Year, Sector, size = Volume.tonnes, colour = Sector))+
+#     scale_x_continuous(limits = c(2011.5,2020.5), breaks =seq(2012,2020,by = 1))+
+#     coord_flip())
+# 
+# 
+# Azole_figure1+Azole_figure2
+
+
+```
+
+\FloatBarrier
+
+## 11.3. Biocidal product sales {#paragraph93}
+Aside from phytopharmaceutical pesticides described in 11.2, biocides are a distinct group of pesticides, used to deter, neutralize or destroy potentially harmful micro-organisms. These products are classified into 4 categories:    
+
+1) Disinfectants (e.g., skin or surface disinfectants)   
+2) Preservatives (e.g., wood preservatives)    
+3) Pest control (e.g., insecticides and rodenticides)   
+4) Other    
+
+These products play a vital role in infection prevention and control, and include products that make everything from surgical procedures to food production and housing construction safer. However, the incorrect use of these products can directly threat human, animal, and environmental health. It is hypothesized that, as well as direct product risks (e.g. toxicities), the misuse of biocides might induce resistance in microorganisms. This may be direct resistance (to the biocide product), or indirect resistance to other antimicrobial products, with some active substances (e.g., [chlorhexidine](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10215778/)) posing a greater risk than others. More research is urgently needed to better understand these risks and support the development of optimal use guidelines for biocidal products. 
+
+The Belgian government records the sales of such produces and is working to reduce the risk posed by these products through the [Federal Reduction plan for Biocides](https://biocide.be/en/safety-and-environment/reduction-plan). Figure 58 shows the annual overall and categorized quantity of products from GR1 (Disinfectants) biocides on the market. While a substantial peak in the quantity of disinfectants on the market was observed in 2020, coinciding with the start of the COVID-19 pandemic, a general increase is observed since the start of data collection in 2018, and total sales in 2024 exceed the 2020 volume, although this decreased again in 2025. The biggest contributor to this increase is PT2 biocides that represent surface disinfectants (not intended for skin/food contact). More information is available at the [National Biocides Data app](https://apps.health.belgium.be/files-dwh-ext/files/gau_2026/index.html).
+
+\FloatBarrier
+
+```{r 10.2_environ_biocide_sales, fig.dim=c(10,5), fig.cap="**Figure 58** — Quantities (tonnes) of biocidal substances on the market in Belgium for A) All GR1 disinfectants, B) subcategories of GR1 Disinfectants. GR1 = Disinfectants, PT1 = Human hygiene biocidal products, PT2 = Surface Disinfectants (not for direct application to humans and animals), PT3 = Veterinary hygiene biocidal products, PT4 = Food and feed area disinfectants, PT5 = Drinking water disinfectants. **NB.** As some products can fall into multiple categories, quantities of these products can be included multiple times in different categories, but are only included once in the total GR1 quantities. Sources: National Biocides Data"}
+
+GR1_sales <- tibble(
+  Year = c(2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025),
+  `Quantity (tonnes)` = c(7840.66, 10986.23, 19009.53, 15019.98, 18059.37, 16289.44, 19095.42, 20388.69),
+  Category = rep("Total GR1", 8)
+)
+
+PT1_sales <- tibble(
+  Year = c(2018,2019,2020,2021,2022, 2023, 2024,2025),
+  `Quantity (tonnes)` = c(985,	1048.25,	6324.21,	3911.86,	1641.22, 1044.91,	1047.29,	1305.56),
+  Subcategory = rep("PT1",8)
+  )
+
+PT2_sales <- tibble(
+  Year = c(2018,2019,2020,2021,2022, 2023, 2024,2025),
+  `Quantity (tonnes)` = c(5233.27, 8980.90, 11046.93, 9572.50, 14574.42, 13233.71, 15944.02, 16840.16),
+  Subcategory = rep("PT2",8)
+  )
+
+PT3_sales <- tibble(
+  Year = c(2018,2019,2020,2021,2022, 2023, 2024,2025),
+  `Quantity (tonnes)` = c(575.36, 872.81, 1542.43, 1008.73, 6546.33, 5543.18, 7592.12, 10895.49),
+  Subcategory = rep("PT3",8)
+  )
+
+PT4_sales <- tibble(
+  Year = c(2018,2019,2020,2021,2022, 2023, 2024,2025),
+  `Quantity (tonnes)` = c(4584.30,6739.26, 8498.76, 6589.16, 6894.78, 6194.10, 7412.59, 4983.48),
+  Subcategory = rep("PT4",8)
+  )
+
+PT5_sales <- tibble(
+  Year = c(2018,2019,2020,2021,2022, 2023, 2024,2025),
+  `Quantity (tonnes)` = c(2948.61, 6316.02, 4908.92, 4542.97, 4534.51, 4325.53, 4910.65, 2316.32),
+  Subcategory = rep("PT5",8)
+  )
+combined_PT <- rbind(PT1_sales,PT2_sales,PT3_sales,PT4_sales,PT5_sales)
+combined_PT$`Quantity (tonnes)` <- combined_PT$`Quantity (tonnes)`
+
+
+
+
+GR1_graph <- GR1_sales %>%
+  ggplot()+
+  geom_bar(aes(x=Year, y=`Quantity (tonnes)`, fill = Category), stat = "identity")+
+  ylab(expression("Quantity (tonnes)"))+
+ # geom_line(aes(x=Year, y=`Quantity (tonnes)`), size = 2)+
+  scale_fill_manual(values = "#cab2d6") +
+  theme_classic()+
+  scale_y_continuous(
+    limits = c(0,37000),
+    labels = scales::label_number(big.mark = "\u00A0")
+    )+
+  scale_x_continuous(limits = c(2017,2026), breaks =seq(2018,2025,1))+
+  theme(text               = element_text(family = "sans", size = 14),   
+        legend.title       = element_text(size = 16),
+        legend.text        = element_text(size = 14),
+        axis.text.x = element_text(angle = 90, size = 14),
+        axis.text.y = element_text(size = 12))
+
+
+GR1_subgraph <- combined_PT %>%
+  ggplot()+
+  geom_bar(aes(x=Year, y=`Quantity (tonnes)`, fill = Subcategory), stat = "identity")+
+   ylab(expression("Quantity (tonnes)"))+
+ # geom_line(aes(x=Year, y=`Quantity (tonnes)`, colour = Subcategory), size = 2)+
+  scale_fill_manual(values = BELMAP_colourscheme_AMR) +
+  theme_classic()+
+ 
+  scale_x_continuous(limits = c(2017,2026), breaks =seq(2018,2025,1))+
+  scale_y_continuous(
+    limits = c(0,37000),
+    labels = scales::label_number( big.mark = "\u00A0")
+  )+
+  theme(text               = element_text(family = "sans", size = 14),   
+        legend.title       = element_text(size = 16),
+        legend.text        = element_text(size = 14),
+        axis.text.x = element_text(angle = 90, size = 14),
+        axis.text.y = element_text(size = 12))
+
+
+GR1_graph + GR1_subgraph + 
+  plot_layout(guides = "collect")+
+  plot_annotation(tag_level = "A")
+
+
+
+
+```
+
+\FloatBarrier
+
+
+## 11.4 Recent research highlights {#paragraph94}
+### 11.4.1 The PARRTAE project {#subparagraph91}
+The Flanders Research Institute for Agriculture, Fisheries and Food (ILVO) participated in the [PARRTAE project](https://pureportal.ilvo.be/en/projects/onderzoeken-van-antibioticaresiduen-en-resistentietransfer-in-aqu/) (2021–2024), funded by the EU and BELSPO under the ERA-NET AquaticPollutants Joint Transnational Call. The project aimed to study antibiotic resistance in the aquatic environment, covering a wide variety of water samples. In Belgium, this included freshwater surface water and groundwater associated with agricultural run-off, as well as harbor water and sediments, representing environments where antibiotic pollution and the spread of antibiotic resistance are likely to occur. 
+
+Sampling locations for surface water and groundwater were selected as representatives of high-risk regions associated with intensive livestock production and the use of antibiotics in veterinary medicine. The application of manure on arable land can lead to the dissemination of antibiotic residues and resistant bacteria into the environment. Results suggest that fertilization with manure can lead to the entry of antibiotics and antibiotic-resistant bacteria in nearby water bodies, even groundwater. Antibiotic susceptibility test results on *Escherichia coli* as indicator showed that sulfamethoxazole resistance increased in the fall, following the fertilization period (Figure 57, A). Furthermore, sulfonamides were the main group of antibiotics that were detected, also at concentrations that could theoretically select for antibiotic resistance. Interested readers are referred to [the full article](https://doi.org/10.1016/j.envpol.2025.126265).
+
+In the harbors of Ostend and Nieuwpoort, ‘high’ concentrations of quinolones (ciprofloxacin and ofloxacin) were detected in sediments, reaching up to 25 µg/kg. These concentrations coincided with higher levels of resistance to ciprofloxacin and nalidixic acid in ESBL-producing *E. coli* isolated from sediments, compared with isolates originating from water (Figure 57, B).  
+
+As both sampling campaigns highlighted the occurrence and resistance phenotypes of ESBL-producing *E. coli*, whole-genome sequencing was performed to investigate strain diversity, gene mobility, and potential virulence. In addition to ESBL-producing strains, the detection of indicator bacteria resistant to carbapenems and colistin is noteworthy and calls for action to limit the spread of antibiotic resistance. The findings of these studies contribute to the development of a framework for environmental surveillance of antibiotic residues and AMR.
+
+\FloatBarrier
+
+  ![**Figure 59** - Phenotypic resistance to antibiotics tested under the EUVSEC3 panel (ThermoFisher). A. Both generic *E. coli*, isolated on Rapid *E. coli*’2, and presumed ESBL *E. coli*¸ isolated on Brilliance ESBL agar, are tested. Isolates originated from surface water samples collected before (spring) and after (fall) the fertilization period, as well as from groundwater samples. B. Only ESBL-producing *E. coli* were tested in harbor water and sediment samples.](www/Parrtae.png)
+
+\FloatBarrier
+
+Since 2024, ILVO has taken part in EU HORIZON Nutritive project that aims to characterize manure-derived pollutants across soil, water, and air. Both antibiotic residues and AMR determinants are measured.
+
+\FloatBarrier
+
+\newpage
+

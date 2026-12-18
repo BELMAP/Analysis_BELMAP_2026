@@ -1,0 +1,6 @@
+Year;Year_simple;Sample_size;Year_recent;fit;Percent_resistant_predict;CI_upper;CI_lower;p.value;icon;signif_level_raw;recent_years_sign;category
+2021;0;200;NA;175,959440924393;87,9797204621965;142,918246966265;54,1598527613713;0,980170401872583;equals;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Tetracycline
+2022;1;200;NA;176,077147443338;88,0385737216689;135,763741616198;57,0902832426133;0,980170401872583;equals;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Tetracycline
+2023;2;200;NA;176,194932701022;88,0974663505112;128,992465547525;60,1675729232417;0,980170401872583;equals;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Tetracycline
+2024;3;200;NA;176,312796750118;88,1563983750590;122,593976378142;63,3925972879020;0,980170401872583;equals;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Tetracycline
+2025;4;200;NA;176,430739643332;88,2153698216658;116,564720137148;66,7607785925033;0,980170401872583;equals;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Tetracycline

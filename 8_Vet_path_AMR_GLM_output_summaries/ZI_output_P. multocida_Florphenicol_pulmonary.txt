@@ -1,0 +1,92 @@
+ZI check for veterinary pathogen: 
+P. multocida_Florphenicol_pulmonary
+=======================================
+Output from ZI NB model
+=======================================
+
+Call:
+zeroinfl(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)) | Year_simple, data = dataset_analysis, dist = "negbin", 
+    link = "logit")
+
+Pearson residuals:
+    Min      1Q  Median      3Q     Max 
+-1.0794 -0.7680 -0.2654  0.4974  1.6181 
+
+Count model coefficients (negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -3.2043     0.6113  -5.242 1.59e-07 ***
+Year_simple  -0.2379     0.0898  -2.649  0.00808 ** 
+Log(theta)   10.3699   151.7121   0.068  0.94551    
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)   2.8097     2.1844   1.286    0.198
+Year_simple  -0.8151     0.5689  -1.433    0.152
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta = 31884.0621 
+Number of iterations in BFGS optimization: 639 
+Log-likelihood: -16.26 on 5 Df
+
+=======================================
+Output from ZI Poisson model
+=======================================
+
+Call:
+zeroinfl(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)) | Year_simple, data = dataset_analysis, dist = "poisson", 
+    link = "logit")
+
+Pearson residuals:
+    Min      1Q  Median      3Q     Max 
+-1.0795 -0.7680 -0.2654  0.4973  1.6179 
+
+Count model coefficients (poisson with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -3.2044     0.6112  -5.243 1.58e-07 ***
+Year_simple  -0.2379     0.0898  -2.649  0.00808 ** 
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)   2.8100     2.1845   1.286    0.198
+Year_simple  -0.8152     0.5689  -1.433    0.152
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Number of iterations in BFGS optimization: 16 
+Log-likelihood: -16.26 on 4 Df
+
+=======================================
+Model Comparisons
+=======================================
+AIC of ZI NB model: 42.5170443914748
+AIC of ZI Poisson model: 40.516957116218
+
+Vuong Test NB vs ZI NB model----------
+
+NULL
+
+Vuong Test Poisson vs ZI Poisson model----------
+NULL
+
+LR Test ZI Poisson vs ZI NB model
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   4 -16.259                    
+2   5 -16.259  1 1e-04     0.9925
+
+LR Test ZI NB vs ZI Poisson model
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   5 -16.259                    
+2   4 -16.259 -1 1e-04     0.9925

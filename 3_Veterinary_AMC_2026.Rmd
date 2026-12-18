@@ -1,0 +1,291 @@
+---
+title: "![](BELMAP-logo.png){width=6in}"
+subtitle: 4. Veterinary AMC
+date: "Last compiled on `r format(Sys.time(), '%B %d, %Y')`"
+output:
+  pdf_document: 
+      latex_engine: lualatex
+      fig_caption: true
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+header-includes: 
+- \usepackage{placeins}   
+- \usepackage{caption}
+- \captionsetup[figure]{labelformat=empty}
+- \captionsetup[table]{labelformat=empty}
+---
+
+```{r setup2, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+```{r load_data_and_themes2, include=FALSE}
+
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+library(knitr)
+library(flextable)
+
+BELMAP_Indicator_colourscheme <- c("MDR"="#e31a1c",
+                                    "pan-S" = "#33a02c",
+                                    "MRSA" = "#1f78b4",
+                                    "ESBL producers" = "#a6cee3",
+                                    "Ciprofloxacin resistance" = "#b2df8a",
+                                    "Colistin resistance" = "#1f78b4")
+
+BELMAP_colourscheme <- c("#a6cee3","#1f78b4","#b2df8a","#33a02c","#fb9a99","#e31a1c",
+                         "#fdbf6f","#ff7f00","#cab2d6")
+#-----------------------------------------------------------------------------------
+#2. Load data-----
+
+Vet_AMC_Data <- read.csv2(paste0(DATA_ROOT,"/Data/1.AMC/Veterinary_AMC/Veterinary_AMC_2026.csv"),sep = ";", header = TRUE)%>%
+  mutate(Year_simple= Year - 2011) 
+
+Vet_AMC_sales <-  Vet_AMC_Data %>%
+  filter(grepl("mg/kg biomass", Unit))
+  
+Vet_AMC_use <-  Vet_AMC_Data %>%
+  filter(grepl("Median BD100", Unit))
+
+
+#load graph data --------------------------------------------------
+
+graph_data_complete_use <- read.csv(paste0(DATA_ROOT,"3_v02_vet_AMC_analysis_outcomes_use.csv"), header = TRUE,
+                                sep = ",") %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate
+  )) %>%
+  mutate(label = if_else(signif == "", label_icon, paste(label_icon,signif,sep=" ")))
+
+
+graph_data_complete <- read.csv(paste0(DATA_ROOT, "3_v02_vet_AMC_analysis_outcomes.csv"), header = TRUE,
+                                sep = ",") %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate
+  )) %>%
+  mutate(label = if_else(signif == "", label_icon, paste(label_icon,signif,sep=" ")))
+
+
+
+```
+
+\newpage
+
+# 5. Veterinary antibacterial sales and use data
+
+<!--
+**Contents**
+
+5.1 [Methodology](#paragraph25)\
+5.2 [Antibacterial sales](#paragraph26)\
+5.3 [Antibacterial use](#paragraph27a)\
+5.3 [Comparison of use vs sales data](#paragraph27)
+-->
+## 5.1 Methodology {#paragraph25}
+
+Veterinary antimicrobial consumption (AMC) was assessed using antibacterial sales and use data (ASU). ‘Sales’ data are collected since 2007 by the Belgian Federal Agency for Medicines and Health Products (FAMHP) and are summarized in the Belgian Veterinary Surveillance of Antibacterial Consumption report ([BelVet-SAC](https://www.fagg-afmps.be/nl/DIERGENEESKUNDIG_gebruik/geneesmiddelen/geneesmiddelen/goed_gebruik/Antibiotica_0)). Until and including 2021, sales data for antibacterial veterinary medicinal products (VMPs) were collected from wholesale distributors, while data for antibacterial premixes were collected from manufacturers of medicated feed (MMFs). Since 2022, following the implementation of [Regulation (EU) 2019/6](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32019R0006) , sales data are collected from marketing authorization holders (MAHs) for antibacterial VMPs and from MMFs for antibacterial premixes. Sales data provide an overview of the total national volume of antibacterial VMPs sold, but do not distinguish between animal species or production categories.
+
+Farm-level ASU data are obtained from SANITEL-MED, a secure online data collection system developed and maintained by the FAMHP and linked to the SANITEL database of the Belgian Federal Agency for the Safety of the Food Chain (FASFC). Since February 2017, veterinarians are legally required to register all antibacterial products prescribed, administered and delivered on farms keeping pigs, broilers, laying hens or veal calves ([Royal Decree (RD) of 21.07.2016](https://www.afmps.be/fr/usage_veterinaire/medicaments/medicaments/bon_usage/antibiotiques_problematique_de_resistance_0)). This obligation was extended to include all food-producing chickens, turkeys, and all cattle in August 2023. Data can be submitted through the SANITEL-MED web application or via .xml-based data transfer. Farmers and veterinarians access the system using secure login credentials provided by Dierengezondheidszorg Vlaanderen ([DGZ](https://www.dgz.be/contact)) or the Association Régionale de Santé et d’Identification Animales ([ARSIA](https://www.arsia.be/contact/)), allowing them to verify submitted data and consult their own data. 
+
+The antibacterial use data are also reported in the BelVet-SAC reports, since 2018. They are as well processed into benchmark reports for individual farmers and veterinarians and a trimestral SANITEL-MED Barometer (sectoral trends) to provide insights, promoting responsible use of antibacterials. 
+
+For detailed information on the methodology for ASU data collection and analysis, the reader is referred to the BelVet-SAC report (available on the [French](https://www.afmps.be/fr/rapports_belvet_sac) and [Dutch](https://www.fagg-afmps.be/nl/DIERGENEESKUNDIG_gebruik/geneesmiddelen/geneesmiddelen/goed_gebruik/Antibiotica_0) website of FAMHP).
+
+
+\FloatBarrier
+
+## 5.2 Antibacterial sales {#paragraph26}
+
+In veterinary medicine, 2011 serves as the reference year for monitoring reductions in antibacterial sales data. Since then, total antibacterial sales (mg sold/kg biomass) have declined significantly, reaching a cumulative reduction of 64.9% in 2025, thereby virtually achieving the 65% reduction target set out in the [AMCRA Vision 2024](https://amcra.be/en/vision-2024/) and representing an important step towards the 70% reduction target of the [AMCRA Vision 2030](https://www.amcra.be/en/vision-2030/) (Figure 8 – black and red lines showing targets for 2024 and 2030, respectively). Sales decreased by 12.9% between 2024 and 2025 (expressed as mg sold/kg biomass).
+
+In addition to total antibacterial sales, targets exist for the sales of antibacterial premixes, polymyxins, and the critically important antibacterials quinolones and 3^rd^- and 4^th^-generation cephalosporins (Figure 8). Sales of antibacterial premixes declined by 91.5% compared with 2011, making the complete phase-out of antibacterial premixes by the end of 2026 (a goal set by the sector) appear challenging but achievable. In contrast, overall sales of quinolones and 3^rd^- and 4^th^-generation cephalosporins increased by 34.8% compared to 2024, reducing the cumulative decline since 2011 to 74.6%. Consequently, the 2024 target of a 75% reduction was narrowly missed, while progress towards the 2030 target of a 90% reduction slowed. This highlights the need for targeted action in the broiler sector, as its persistent flumequine use is driving this increase. Polymyxin sales remained below the NAP AMR target of 1 mg/kg, reaching 0.63 mg/kg in 2025. After increasing for two consecutive years, sales declined again in 2025, by 8.7% compared with 2024.
+
+
+
+```{r 3.2_vet_ams, fig.dim=c(18,10), fig.cap="**Figure 8** - Evolution of antibacterial sales in the animal sector in the period 2011–2025, indicating total sales, sales of antibacterial premixes, sales of polymyxins, and sales of (fluoro)quinolones + 3^rd^- and 4^th^-generation cephalosporins, expressed as mg sold/kg biomass. Black lines indicate the targets set in the AMCRA vision 2024 and the Belgian NAP on AMR; red lines indicate the targets set in the AMCRA Vision 2030 and the Belgian NAP on AMR. Source: BelVet-SAC reports"}
+
+(Sales_graph <- graph_data_complete %>%
+  group_by(Measurement) %>%
+
+  mutate(ycoord = min(Value)) %>%
+  ungroup()%>%
+  mutate(Measurement = fct_relevel(Measurement, c("Total sales (mg/kg biomass)",
+                                                  "Sales (fluoro)quinolones+ 3rd- and 4th-generation cephalosporins (mg/kg biomass)",
+                                                  "Sales premixes (mg/kg biomass)",                                                  
+                                                  "Sales polymyxins (mg/kg biomass)" )))%>%
+  ggplot()+
+  geom_bar(aes(x = Year, y = Value,fill = Measurement), stat="identity", position = "dodge")+
+  geom_hline(aes(yintercept=Target_2024), colour = "black", linetype = "dashed", linewidth = 1.0)+
+  geom_hline(aes(yintercept=Target_2030), colour = "red", linetype = "dashed", linewidth = 1.0)+
+  scale_fill_manual(values = BELMAP_colourscheme)+
+  scale_colour_manual(values = BELMAP_colourscheme)+
+  facet_wrap( ~ Measurement, nrow = 2, scales = "free_y", labeller = label_wrap_gen(width=55))+
+  # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+  scale_x_continuous(limits = c(2010,2026.5), breaks = seq(2011,2025,1))+
+  geom_richtext(aes(x = 2026, y = ycoord, 
+                    label = label, 
+                    fill = Measurement), stat = "unique", 
+                colour= "white", show.legend = FALSE)+
+  labs(y= "Sales (mg/kg biomass)", x= "")&
+  moiras_graph_theme()+
+   theme(legend.position = "none")
+ )
+
+
+
+```
+
+\FloatBarrier
+
+## 5.3 Antibacterial use {#paragraph27a}
+
+In the veterinary sector, antibacterial use is expressed per production
+sector using the indicator BD~100~. This indicator represents the number
+of treatment days with antibacterials per 100 days that an animal is present
+at the farm, corresponding to the percentage of time an animal is
+treated with antibacterials.
+
+Between 2018 and 2025, the BD~100~-species, calculated as the total
+amount of antibacterials used in a sector relative to the sector's
+average animal biomass present (kg), decreased by 56.2% in pigs, 55.0% in
+poultry, and 43.8% in veal calves. 
+
+At farm level, BD~100~ is calculated
+for each animal category. The median BD~100~ among farms in the
+benchmark reference population (excluding farms without registered
+antibacterial use in a given year) decreased in most sectors compared
+with the previous year (Figure 9). Exceptions were laying hens, and some
+of the newer poultry categories -- namely turkeys, chicken
+propagation-selection meat, and chicken propagation-selection lay. As
+the latter three categories have only been monitored through SANITEL-MED
+since August 2023, further data collection is needed to assess long-term
+trends. Nevertheless, the median BD~100~ for turkeys (4.00) remained the
+highest of all poultry categories and the third highest
+across all animal categories, after weaned piglets and veal calves. 
+
+
+```{r 3.4_vet_am_use, fig.dim=c(18,8), fig.cap="**Figure 9** - Evolution of the median antibacterial use in the benchmark reference groups (excluding, per year, farms with zero registrations of antibacterial use in that year), expressed as  treatment days per 100 production days (BD~100~), by production category in the porcine (breeders, suckling piglets, weaned piglets, and fattening pigs), poultry (laying hens and broilers) and veal calf sectors in the period 2018–2025. Source: BelVet-SAC reports"}
+
+use_graph <- graph_data_complete_use %>%
+    group_by(Measurement) %>%
+    filter(!Measurement=="") %>%
+    mutate(ycoord = min(Value)+2) %>%
+    ungroup()%>%
+    mutate(Measurement1 = case_when(
+      Measurement == "Breeding pigs" ~ "Breeding pigs",
+      Measurement == "Sucklers" ~ "Suckling piglets",
+      Measurement == "Weaners" ~ "Weaned piglets",
+      Measurement == "Fatteners" ~ "Fattening pigs",
+      Measurement == "Laying hens" ~ "Laying hens",
+      Measurement == "Broilers" ~ "Broilers",
+      Measurement == "Veal calves" ~ "Veal calves"
+    )) %>%
+    mutate(Measurement = fct_relevel(Measurement1, c("Breeding pigs", "Suckling piglets",
+                                                    "Weaned piglets","Fattening pigs",
+                                                    "Laying hens",  "Broilers", "Veal calves" )))%>%
+    
+    ggplot()+
+    geom_bar(aes(x = Year, y = Value,fill = Measurement), stat="identity", position = "dodge")+
+    scale_fill_manual(values = BELMAP_colourscheme)+
+    scale_colour_manual(values = BELMAP_colourscheme)+
+    facet_wrap( ~ Measurement, nrow = 1)+   #, scales = "free_y"
+    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2017,2026), breaks = seq(2018,2025,1))+
+    geom_richtext(aes(x = 2025.5, y = ycoord, 
+                      label = label, 
+                      fill = Measurement), stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+    #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(y= "Antimicrobial Use - BD100", x= "")+
+    moiras_graph_theme()+
+    theme(legend.position = "none")
+use_graph
+
+```
+
+
+Species-specific analyses showed particular reductions in the pig
+sector. The median BD~100~ of the two categories with the highest historical use, weaned piglets and fattening pigs, decreased for the first time in three years, showing both a reduction of approximately 15% in 2025 compared to 2024.
+
+Bovine categories (except veal calves), now in their second full year of
+obligatory national antibacterial use registration, showed overall low use
+and a further decrease compared with the previous year. Use remained
+highest in the youngest animals (0-3 months) and varied substantially
+between average- and high-use farms. Despite the encouraging trend,
+stakeholders indicate that the data may be incomplete. This concern is
+supported by a continued 20-30% discrepancy between sales and use data for
+intramammary tubes. The sector should therefore continue to take efforts to improve
+the completeness and quality of the monitoring data. Farmers and veterinarians have a shared responsibility to ensure that data are submitted correctly and on time.
+
+\FloatBarrier
+
+## 5.4 Comparison of use vs sales data {#paragraph27}
+
+Antibacterial use data for animals from herds registered in SANITEL is collected through SANITEL-MED and gradually increases, due to the gradual extensions of the RD of 21.07.2016. Comparison of antibacterial use with antibacterial sales data showed that, in 2025, 86.6% of total antibacterial sales (in tonnes) was covered by use data from the animal sectors for which registration in SANITEL-MED was obligatory (pigs, poultry, and bovines). The gap between sales and use decreased from 18.9 tonnes in 2024 to 13.6 tonnes in 2025.
+
+As in previous years, pig farms accounted for the largest share of antibacterial use, representing 50.3% of the total use recorded in SANITEL-MED (Table 1). This is consistent with pigs being the largest livestock sector, accounting for 48% of meat production by weight. However, their contribution to total antibacterial use continues to decline. Overall, the ranking of the most used antibacterial classes matched that of the most sold classes, comprising aminopenicillins, tetracyclines, macrolides, sulfonamides and trimethoprim, aminoglycosides, penicillins, and lincosamides, suggesting correspondence of sales and use data. Nevertheless, use data covered only a limited proportion of sales for some antibacterial classes, particularly aminopenicillins combined with beta-lactamase inhibitors, the “other antibacterials” category, and 1^st^- and 2^nd^-generation cephalosporins. In contrast, recorded use of pleuromutilins and aminopenicillins exceeded reported sales. This difference may be explained by stockpiling or purchases from other European Union Member States, which have been permitted since January 2022 under Regulation (EU) 2019/6.
+
+ASU data collection continues to gradually expand. 
+In 2026, registration of the antibacterial use in SANITEL-MED was extended to all food-producing animals, i.e., all poultry, goats and sheep, and also to camelids, deer and rabbits destined for the food chain. From January 2029 on, the antibacterial use in all animals of herds registered in SANITEL, whether or not they are destined for the food chain, will have to be registered in SANITEL-MED.
+To fulfill the other European requirements for data collection, [VAMREG](https://www.famhp.be/en/VAMREG) (Veterinary
+Antimicrobial Medicinal products Register) was developed by the FAMHP with financial support from the European Commission. VAMREG integrates data on antibacterial sales (corresponding to data in the ingoing register) and use (corresponding to data in the outgoing register) at the level of veterinarians holding a veterinary depot and of pharmacists in charge of a public pharmacy. The first phase, launched on 1 July 2026, extended use monitoring to aquaculture (Atlantic salmon, common carp, European seabass, gilthead seabream, rainbow trout and other food-producing fish) and horses (both food- and non-food-producing). 
+
+Future phases will include sales data for products acquired outside Belgium (from January 2028), use data for cats, dogs, fur animals, and other non-food-producing animals (e.g., pet rabbits and birds) (from January 2029), and complete sales data (from January 2030).
+
+Hence, data collection in SANITEL-MED and VAMREG will result in complete ASU data across all animal sectors.
+
+
+\newpage
+
+```{r 3.3_vet_ams_table, fig.dim=c(18,10), fig.cap=""}
+
+belvetsac_table <- readxl::read_xlsx(paste0(DATA_ROOT, "Data/1.AMC/Veterinary_AMC/Vet_AMC_Sales_versus_Use_2026.xlsx"))
+belvetsac_table$`% sales` <- belvetsac_table$`% sales`*100
+belvetsac_table$`% sales (poultry)` <- belvetsac_table$`% sales (poultry)`*100
+belvetsac_table$`% sales (pig)` <- belvetsac_table$`% sales (pig)`*100
+belvetsac_table$`% sales (veal)`<- belvetsac_table$`% sales (veal)`*100
+belvetsac_table$`% sales (bovines)`<- belvetsac_table$`% sales (bovines)`*100
+
+names(belvetsac_table) <- c("Group","tonnes","tonne",   "% sales" ,"tonne ","% sales " ,"tonne  ", "% sales  ", " tonne " ,   "% sales   "," tonne  " ,   "% sales    ")
+
+#print(belvetsac_table)
+
+#belvet_ft <- 
+
+belvet_ft <- flextable(belvetsac_table) %>%
+    add_header_row(values = c("Antibacterial","Sales 2025", "Total Use 2025","Pig", "Poultry", "Veal", "Cattle"), colwidths = c(1,1,2,2,2,2,2) ) %>%
+    add_footer_row(values = "G= Generation, BLI = beta-lactamase inhibitor", colwidths = 12, top = TRUE ) %>%
+  fontsize( size = 7, part = "all" ) %>%
+  set_caption("Table 1. Total tonnes per antibacterial class sold in 2025 (Sales 2025) and total tonnes used in pigs, poultry, veal calves, and other bovines (Use 2025). Next to the tonnes used by each species, the proportion this covers of the sales data (% sales) is shown. Source: BelVet-SAC report") %>%
+
+  font(fontname = "Gill Sans MT", part = "all") %>%
+  align(align = "center", part = "all") %>%
+  autofit()
+
+
+set_table_properties(belvet_ft,  layout = "autofit")
+
+
+```
+
+\FloatBarrier
+
+\newpage

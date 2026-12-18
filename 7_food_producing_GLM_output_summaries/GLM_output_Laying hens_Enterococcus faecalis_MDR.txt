@@ -1,0 +1,140 @@
+====================================================
+Analysis for AMR Veterinary pathogens for: Laying hens_Enterococcus faecalis_MDR
+====================================================
+SELECTED MODEL----------------------------
+
+Call:  glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+(Intercept)  Year_simple  
+   -4.53175     -0.03881  
+
+Degrees of Freedom: 5 Total (i.e. Null);  4 Residual
+Null Deviance:	    4.427 
+Residual Deviance: 4.406 	AIC: 17.02
+
+MODEL SUMMARY----------------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -4.53175    0.79129  -5.727 1.02e-08 ***
+Year_simple -0.03881    0.27200  -0.143    0.887    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 4.4265  on 5  degrees of freedom
+Residual deviance: 4.4062  on 4  degrees of freedom
+AIC: 17.02
+
+Number of Fisher Scoring iterations: 5
+
+
+TESTS FOR DISPERSION--------------------
+Dispersion parameter = 0.875389427264513 (>1 indicates overdispersion)
+
+Overdispersion test:
+
+	Overdispersion test
+
+data:  poisson_model
+z = -1.0798, p-value = 0.8599
+alternative hypothesis: true dispersion is greater than 1
+sample estimates:
+dispersion 
+ 0.5958166 
+
+
+Underdispersion test:
+
+	Underdispersion test
+
+data:  poisson_model
+z = -1.0798, p-value = 0.1401
+alternative hypothesis: true dispersion is less than 1
+sample estimates:
+dispersion 
+ 0.5958166 
+
+
+MODEL COMPARISON: POISSON VS NEGATIVE BINOMIAL--------------------
+Likelihood ratio test:
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size))
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size))
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   2 -6.5099                    
+2   3 -6.5100  1 1e-04     0.9923
+
+AIC Poisson: 21.0198599525488
+AIC NB: 31.0199538831948
+Delta AIC: 10.000093930646
+
+POISSON MODEL--------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -4.53175    0.79129  -5.727 1.02e-08 ***
+Year_simple -0.03881    0.27200  -0.143    0.887    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 4.4265  on 5  degrees of freedom
+Residual deviance: 4.4062  on 4  degrees of freedom
+AIC: 17.02
+
+Number of Fisher Scoring iterations: 5
+
+
+NEGATIVE BINOMIAL MODEL--------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 24400.28363, link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -4.53175    0.79131  -5.727 1.02e-08 ***
+Year_simple -0.03881    0.27200  -0.143    0.887    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(24400.28) family taken to be 1)
+
+    Null deviance: 4.4264  on 5  degrees of freedom
+Residual deviance: 4.4060  on 4  degrees of freedom
+AIC: 19.02
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  24400 
+          Std. Err.:  1370427 
+Warning while fitting theta: iteration limit reached 
+
+ 2 x log-likelihood:  -13.02 
+
+ZERO INFLATION CHECK--------------------
+
+Poisson ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 2"       "  Predicted zeros: 3"       "            Ratio: 1.50"   
+[6] ""                          
+
+NB ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 2"       "  Predicted zeros: 3"       "            Ratio: 1.32"   
+[6] ""                          
+
+

@@ -1,0 +1,409 @@
+Year;Bacteria;Antibiotic;Source;Year_recent;Percent_resistant;Percent_resistant_predict;CI_upper;CI_lower;Sample_size.x;p.value;recent_years_sign;icon;signif_level_raw;category
+2018;A. pleuropneumoniae;Benzylpenicilline;Swine_inner_organs;NA;39,285714285714285;64,3666752600326362;81,870623772699261;50,6050728956587292;224;4,37289896492464e-02;Non;upward_arrow;*;A. pleuropneumoniae_Benzylpenicilline_Swine_inner_organs
+2019;A. pleuropneumoniae;Benzylpenicilline;Swine_inner_organs;NA;85,573770491803302;68,3270473697038057;83,011560738332506;56,2401834243061032;305;4,37289896492464e-02;Non;upward_arrow;*;A. pleuropneumoniae_Benzylpenicilline_Swine_inner_organs
+2020;A. pleuropneumoniae;Benzylpenicilline;Swine_inner_organs;NA;78,136200716845877;72,5310944429130728;84,866702713020217;61,9885007065282281;279;4,37289896492464e-02;Non;upward_arrow;*;A. pleuropneumoniae_Benzylpenicilline_Swine_inner_organs
+2021;A. pleuropneumoniae;Benzylpenicilline;Swine_inner_organs;NA;87,837837837837839;76,9938093859357338;88,106578413256642;67,2826795741946881;296;4,37289896492464e-02;Non;upward_arrow;*;A. pleuropneumoniae_Benzylpenicilline_Swine_inner_organs
+2022;A. pleuropneumoniae;Benzylpenicilline;Swine_inner_organs;NA;85,514018691588788;81,7311075930831663;93,611483075534053;71,3584886055286773;214;4,37289896492464e-02;Non;upward_arrow;*;A. pleuropneumoniae_Benzylpenicilline_Swine_inner_organs
+2023;A. pleuropneumoniae;Benzylpenicilline;Swine_inner_organs;NA;86,666666666666671;86,7598837058237251;101,749049234852222;73,9788477361981194;150;4,37289896492464e-02;Non;upward_arrow;*;A. pleuropneumoniae_Benzylpenicilline_Swine_inner_organs
+2024;A. pleuropneumoniae;Benzylpenicilline;Swine_inner_organs;NA;88,965517241379317;92,0980718641952762;112,237517368162770;75,5723668876205323;145;4,37289896492464e-02;Non;upward_arrow;*;A. pleuropneumoniae_Benzylpenicilline_Swine_inner_organs
+2025;A. pleuropneumoniae;Benzylpenicilline;Swine_inner_organs;NA;85,714285714285708;97,7647096653856238;124,787241436018959;76,5938756716382869;154;4,37289896492464e-02;Non;upward_arrow;*;A. pleuropneumoniae_Benzylpenicilline_Swine_inner_organs
+2014;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;N;0,000000000000000;0,5898543412045590;2,237720776224162;0,1554832700909825;88;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2015;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;N;0,847457627118644;0,5491077287288516;1,724723628090742;0,1748218049772635;118;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2016;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;N;0,000000000000000;0,5111758559477863;1,348641152127411;0,1937511363135877;133;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2017;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;N;0,621118012422360;0,4758642831504956;1,079836678412877;0,2097046900751345;161;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2018;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;N;0,892857142857143;0,4429920023481420;0,898973294564000;0,2182955993588142;224;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2019;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;N;0,000000000000000;0,4123905094225222;0,794068873099548;0,2141702540208337;305;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2020;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;N;1,075268817204301;0,3839029403698233;0,754656236307345;0,1952961633839502;279;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2021;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;Y;0,337837837837838;0,3573832672118882;0,767095231863240;0,1665018818756192;296;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2022;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;Y;0,000000000000000;0,3326955494532172;0,817870034467418;0,1353348624614362;214;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2023;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;Y;0,000000000000000;0,3097132372466490;0,898245475523968;0,1067885026304700;150;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2024;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;Y;0,689655172413793;0,2883185226957399;1,004358360612473;0,0827668427818547;145;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2025;A. pleuropneumoniae;Florphenicol;Swine_inner_organs;Y;0,000000000000000;0,2684017359685947;1,135549388845425;0,0634402101560740;154;5,28456042518474e-01;Non;oscilate;NA;A. pleuropneumoniae_Florphenicol_Swine_inner_organs
+2014;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;N;7,954545454545454;3,9953056207035682;6,249817488178654;2,5540693041065694;88;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2015;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;N;7,627118644067797;4,0559489534712645;5,979437188067920;2,7512157742859760;118;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2016;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;N;1,503759398496241;4,1175127699661909;5,738328032840364;2,9545037010445681;133;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2017;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;N;5,590062111801243;4,1800110418857059;5,534085434994123;3,1572501934648898;161;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2018;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;N;1,339285714285714;4,2434579529986243;5,380659474932670;3,3466037913675266;224;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2019;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;N;3,278688524590164;4,3078679023641762;5,301331699157315;3,5005781409922747;305;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2020;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;N;3,942652329749104;4,3732555075998283;5,325495005579054;3,5912837613623267;279;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2021;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;Y;3,716216216216216;4,4396356081986985;5,470695276411220;3,6028993277278354;296;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2022;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;Y;6,542056074766355;4,5070232688973295;5,728021494943428;3,5462958308229244;214;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2023;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;Y;4,666666666666667;4,5754337830945779;6,075310336997369;3,4458477250118169;150;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2024;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;Y;3,448275862068965;4,6448826763224007;6,494632416404443;3,3219639994258912;145;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2025;A. pleuropneumoniae;TMP-SMX;Swine_inner_organs;Y;7,142857142857142;4,7153857097693210;6,976115179747724;3,1872843006443587;154;6,60836409119446e-01;Non;oscilate;NA;A. pleuropneumoniae_TMP-SMX_Swine_inner_organs
+2021;B. hyodysenteriae;Lincomycine;Swine_inner_organs;NA;89,090909090909093;NA;NA;NA;55;NA;NA;NA;NA;B. hyodysenteriae_Lincomycine_Swine_inner_organs
+2025;B. hyodysenteriae;Lincomycine;Swine_inner_organs;NA;33,333333333333329;NA;NA;NA;6;NA;NA;NA;NA;B. hyodysenteriae_Lincomycine_Swine_inner_organs
+2014;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;71,428571428571431;NA;NA;NA;21;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2015;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;62,500000000000000;NA;NA;NA;16;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2016;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;60,000000000000000;NA;NA;NA;35;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2017;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;40,000000000000000;NA;NA;NA;25;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2018;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;59,677419354838712;NA;NA;NA;62;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2019;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;65,517241379310349;NA;NA;NA;87;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2020;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;75,000000000000000;NA;NA;NA;40;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2021;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;47,826086956521742;NA;NA;NA;23;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2024;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;100,000000000000000;NA;NA;NA;10;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2025;B. hyodysenteriae;Tiamuline;Swine_inner_organs;NA;46,153846153846153;NA;NA;NA;13;NA;NA;NA;NA;B. hyodysenteriae_Tiamuline_Swine_inner_organs
+2014;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;66,666666666666657;NA;NA;NA;21;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2015;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;50,000000000000000;NA;NA;NA;16;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2016;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;68,571428571428569;NA;NA;NA;35;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2017;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;44,000000000000000;NA;NA;NA;25;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2018;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;59,677419354838712;NA;NA;NA;62;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2019;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;57,471264367816090;NA;NA;NA;87;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2020;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;70,000000000000000;NA;NA;NA;40;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2021;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;56,521739130434781;NA;NA;NA;23;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2024;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;55,555555555555557;NA;NA;NA;9;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2025;B. hyodysenteriae;Tylvalosine;Swine_inner_organs;NA;58,333333333333336;NA;NA;NA;12;NA;NA;NA;NA;B. hyodysenteriae_Tylvalosine_Swine_inner_organs
+2016;E. cecorum;Ampicillin;poultry_inner_organs;NA;6,451612903225806;NA;NA;NA;31;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2017;E. cecorum;Ampicillin;poultry_inner_organs;NA;2,173913043478261;NA;NA;NA;46;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2018;E. cecorum;Ampicillin;poultry_inner_organs;NA;2,941176470588235;NA;NA;NA;68;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2019;E. cecorum;Ampicillin;poultry_inner_organs;NA;4,615384615384616;NA;NA;NA;65;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2020;E. cecorum;Ampicillin;poultry_inner_organs;NA;18,518518518518519;NA;NA;NA;54;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2021;E. cecorum;Ampicillin;poultry_inner_organs;NA;12,195121951219512;NA;NA;NA;41;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2022;E. cecorum;Ampicillin;poultry_inner_organs;NA;0,000000000000000;NA;NA;NA;46;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2023;E. cecorum;Ampicillin;poultry_inner_organs;NA;0,000000000000000;NA;NA;NA;14;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2024;E. cecorum;Ampicillin;poultry_inner_organs;NA;0,000000000000000;NA;NA;NA;12;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2025;E. cecorum;Ampicillin;poultry_inner_organs;NA;0,000000000000000;NA;NA;NA;5;NA;NA;NA;NA;E. cecorum_Ampicillin_poultry_inner_organs
+2014;E. cecorum;Doxycycline;poultry_inner_organs;NA;7,692307692307693;NA;NA;NA;13;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2015;E. cecorum;Doxycycline;poultry_inner_organs;NA;7,407407407407407;NA;NA;NA;27;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2016;E. cecorum;Doxycycline;poultry_inner_organs;NA;6,451612903225806;NA;NA;NA;31;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2017;E. cecorum;Doxycycline;poultry_inner_organs;NA;15,217391304347828;NA;NA;NA;46;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2018;E. cecorum;Doxycycline;poultry_inner_organs;NA;36,764705882352942;NA;NA;NA;68;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2019;E. cecorum;Doxycycline;poultry_inner_organs;NA;36,923076923076927;NA;NA;NA;65;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2020;E. cecorum;Doxycycline;poultry_inner_organs;NA;53,703703703703709;NA;NA;NA;54;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2021;E. cecorum;Doxycycline;poultry_inner_organs;NA;58,536585365853654;NA;NA;NA;41;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2022;E. cecorum;Doxycycline;poultry_inner_organs;NA;58,695652173913047;NA;NA;NA;46;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2023;E. cecorum;Doxycycline;poultry_inner_organs;NA;64,285714285714292;NA;NA;NA;14;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2024;E. cecorum;Doxycycline;poultry_inner_organs;NA;50,000000000000000;NA;NA;NA;12;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2025;E. cecorum;Doxycycline;poultry_inner_organs;NA;80,000000000000000;NA;NA;NA;5;NA;NA;NA;NA;E. cecorum_Doxycycline_poultry_inner_organs
+2014;E. cecorum;TMP-SMX;poultry_inner_organs;NA;84,615384615384613;NA;NA;NA;13;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2015;E. cecorum;TMP-SMX;poultry_inner_organs;NA;100,000000000000000;NA;NA;NA;27;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2016;E. cecorum;TMP-SMX;poultry_inner_organs;NA;83,870967741935488;NA;NA;NA;31;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2017;E. cecorum;TMP-SMX;poultry_inner_organs;NA;86,956521739130437;NA;NA;NA;46;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2018;E. cecorum;TMP-SMX;poultry_inner_organs;NA;94,117647058823522;NA;NA;NA;68;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2019;E. cecorum;TMP-SMX;poultry_inner_organs;NA;89,230769230769255;NA;NA;NA;65;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2020;E. cecorum;TMP-SMX;poultry_inner_organs;NA;81,481481481481481;NA;NA;NA;54;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2021;E. cecorum;TMP-SMX;poultry_inner_organs;NA;97,560975609756099;NA;NA;NA;41;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2022;E. cecorum;TMP-SMX;poultry_inner_organs;NA;93,478260869565219;NA;NA;NA;46;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2023;E. cecorum;TMP-SMX;poultry_inner_organs;NA;92,857142857142861;NA;NA;NA;14;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2024;E. cecorum;TMP-SMX;poultry_inner_organs;NA;100,000000000000000;NA;NA;NA;12;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2025;E. cecorum;TMP-SMX;poultry_inner_organs;NA;100,000000000000000;NA;NA;NA;5;NA;NA;NA;NA;E. cecorum_TMP-SMX_poultry_inner_organs
+2014;E. coli;Amoxicillin;poultry_inner_organs;N;52,100840336134461;59,8435080047103583;64,932094291842105;55,1537031011761130;238;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2015;E. coli;Amoxicillin;poultry_inner_organs;N;55,932203389830505;60,4668343003385615;64,919220871970836;56,3198079273806584;236;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2016;E. coli;Amoxicillin;poultry_inner_organs;N;64,957264957264954;61,0966531242923807;64,952113869604702;57,4700467868363845;234;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2017;E. coli;Amoxicillin;poultry_inner_organs;N;70,370370370370367;61,7330321023470958;65,056788829673053;58,5790863813923295;378;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2018;E. coli;Amoxicillin;poultry_inner_organs;N;59,465478841870819;62,3760395646640546;65,275508277655362;59,6053621707974628;449;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2019;E. coli;Amoxicillin;poultry_inner_organs;N;60,892388451443566;63,0257445531273603;65,668710559821619;60,4891498951773059;381;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2020;E. coli;Amoxicillin;poultry_inner_organs;N;69,023569023569024;63,6822168287569639;66,297180018050696;61,1703957712929522;297;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2021;E. coli;Amoxicillin;poultry_inner_organs;Y;67,507886435331230;64,3455268791994826;67,181420892610902;61,6293429693918213;317;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2022;E. coli;Amoxicillin;poultry_inner_organs;Y;64,345403899721447;65,0157459262965034;68,286889909970810;61,9012994137771244;359;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2023;E. coli;Amoxicillin;poultry_inner_organs;Y;66,987179487179489;65,6929459337317780;69,557790093625982;62,0428443693134213;312;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2024;E. coli;Amoxicillin;poultry_inner_organs;Y;62,080536912751683;66,3771996147585384;70,948225715185771;62,1006738968308625;298;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2025;E. coli;Amoxicillin;poultry_inner_organs;Y;64,794007490636702;67,0685804400067695;72,428451264963968;62,1053522983941377;267;1,02162218231806e-01;Non;oscilate;NA;E. coli_Amoxicillin_poultry_inner_organs
+2014;E. coli;Amoxicillin;Swine_feaces;N;71,335504885993487;78,8782408186211796;84,178108143048675;73,9120539994481049;307;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2015;E. coli;Amoxicillin;Swine_feaces;N;76,382978723404250;77,8410058088532679;82,309736828732809;73,6148895475360661;470;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2016;E. coli;Amoxicillin;Swine_feaces;N;78,181818181818187;76,8174102572467916;80,584802369516751;73,2261461853796902;385;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2017;E. coli;Amoxicillin;Swine_feaces;N;81,265206812652067;75,8072748073229263;79,053329908460967;72,6945078767379300;411;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2018;E. coli;Amoxicillin;Swine_feaces;N;78,947368421052630;74,8104224611092832;77,777520792311321;71,9565145789899532;342;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2019;E. coli;Amoxicillin;Swine_feaces;N;78,025477707006374;73,8266785481254715;76,797950237997966;70,9703637734789368;314;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2020;E. coli;Amoxicillin;Swine_feaces;N;72,340425531914903;72,8558706947774652;76,093269980465607;69,7562070345613847;282;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2021;E. coli;Amoxicillin;Swine_feaces;Y;65,853658536585371;71,8978287941535541;75,593743525945882;68,3826140127478794;246;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2022;E. coli;Amoxicillin;Swine_feaces;Y;67,682926829268297;70,9523849762180276;75,228375855080557;66,9194419870419210;164;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2023;E. coli;Amoxicillin;Swine_feaces;Y;68,098159509202446;70,0193735783968236;74,947150151826378;65,4155984100700465;163;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2024;E. coli;Amoxicillin;Swine_feaces;Y;73,410404624277461;69,0986311165493987;74,719284518799839;63,9007834848799092;173;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2025;E. coli;Amoxicillin;Swine_feaces;Y;64,285714285714292;68,1899962563231696;74,526360114225369;62,3923613377947888;196;3,09707484605170e-02;Non;downward_arrow;*;E. coli_Amoxicillin_Swine_feaces
+2014;E. coli;Apramycin;cattle_feaces;N;7,676348547717843;5,3148346435337137;6,288773806234222;4,4917289376990626;482;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2015;E. coli;Apramycin;cattle_feaces;N;4,715447154471545;5,6261964851195279;6,520342965910933;4,8546659362340847;615;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2016;E. coli;Apramycin;cattle_feaces;N;5,965909090909091;5,9557990064061954;6,767828682743411;5,2411997211386643;704;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2017;E. coli;Apramycin;cattle_feaces;N;6,762028608582575;6,3047108110294614;7,036528688691196;5,6490039576752160;769;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2018;E. coli;Apramycin;cattle_feaces;N;6,134259259259260;6,6740631052116415;7,335288965810786;6,0724422091562147;864;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2019;E. coli;Apramycin;cattle_feaces;N;7,393939393939394;7,0650533652429477;7,678339885446388;6,5007514382555653;825;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2020;E. coli;Apramycin;cattle_feaces;N;6,287425149700598;7,4789492198167951;8,085218608606532;6,9181408865132044;668;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2021;E. coli;Apramycin;cattle_feaces;Y;6,809078771695594;7,9170925598061412;8,574470356170428;7,3101138609023506;749;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2022;E. coli;Apramycin;cattle_feaces;Y;6,905370843989769;8,3809038888050047;9,154259175168921;7,6728819502852588;782;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2023;E. coli;Apramycin;cattle_feaces;Y;9,756097560975610;8,8718869285401869;9,822427599885591;8,0133324346131118;738;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2024;E. coli;Apramycin;cattle_feaces;Y;11,384615384615383;9,3916334940842709;10,574365083330218;8,3411891865026799;650;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2025;E. coli;Apramycin;cattle_feaces;Y;10,072992700729928;9,9418286546759216;11,407837231557089;8,6642152226293891;685;2,98390187618632e-06;Non;upward_arrow;***;E. coli_Apramycin_cattle_feaces
+2014;E. coli;Apramycin;Swine_feaces;N;1,628664495114007;1,3718353095686644;2,123963838549940;0,8860471550514599;307;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2015;E. coli;Apramycin;Swine_feaces;N;1,276595744680851;1,4898107347883012;2,180268429950303;1,0180104408249633;470;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2016;E. coli;Apramycin;Swine_feaces;N;1,818181818181818;1,6179318392003843;2,248592908227945;1,1641517798618697;385;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2017;E. coli;Apramycin;Swine_feaces;N;1,946472019464720;1,7570711333814553;2,335949920352208;1,3216460425217067;411;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2018;E. coli;Apramycin;Swine_feaces;N;1,461988304093567;1,9081761622839439;2,453859114647110;1,4838407977763273;342;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2019;E. coli;Apramycin;Swine_feaces;N;2,229299363057325;2,0722759580605996;2,619085211677421;1,6396288395693803;314;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2020;E. coli;Apramycin;Swine_feaces;N;1,773049645390071;2,2504880478204852;2,850340802891565;1,7768739963463005;282;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2021;E. coli;Apramycin;Swine_feaces;Y;2,439024390243902;2,4440260640396563;3,161427088040816;1,8894199471817952;246;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2022;E. coli;Apramycin;Swine_feaces;Y;3,184713375796179;2,6542080094537988;3,559135002551823;1,9793630060106495;157;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2023;E. coli;Apramycin;Swine_feaces;Y;2,453987730061350;2,8824652327170877;4,047956136684893;2,0525434410035812;163;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2024;E. coli;Apramycin;Swine_feaces;Y;4,046242774566474;3,1303521759519448;4,634465236116888;2,1143981551790683;173;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2025;E. coli;Apramycin;Swine_feaces;Y;3,061224489795918;3,3995569605709264;5,328759118163867;2,1687952620662707;196;1,84338011753779e-02;Non;upward_arrow;*;E. coli_Apramycin_Swine_feaces
+2014;E. coli;Colistin;cattle_feaces;N;0,945378151260504;3,0727124813762257;4,590276735590235;2,0568611735325386;952;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2015;E. coli;Colistin;cattle_feaces;N;5,479452054794520;3,3137050371323618;4,705727104767671;2,3334632095412431;1241;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2016;E. coli;Colistin;cattle_feaces;N;3,585008147745790;3,5735986167499503;4,842359295996800;2,6372696227218575;1841;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2017;E. coli;Colistin;cattle_feaces;N;3,331832507879334;3,8538756257825191;5,012013928467256;2,9633511700041635;2221;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2018;E. coli;Colistin;cattle_feaces;N;4,262877442273535;4,1561347347140627;5,234204305549946;3,3001111391050002;2252;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2019;E. coli;Colistin;cattle_feaces;N;7,445708376421924;4,4820999976067997;5,538074555979168;3,6274738061909249;1934;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2020;E. coli;Colistin;cattle_feaces;N;3,457446808510638;4,8336306859236089;5,958012664975507;3,9214393996254424;1504;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2021;E. coli;Colistin;cattle_feaces;Y;5,250737463126844;5,2127318936162625;6,520982053446284;4,1669450355815210;1695;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2022;E. coli;Colistin;cattle_feaces;Y;3,132769766285430;5,6215659739697443;7,239217297519949;4,3653896133938108;2011;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2023;E. coli;Colistin;cattle_feaces;Y;6,145251396648044;6,0624648734372037;8,117332861501994;4,5277779005429712;1790;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2024;E. coli;Colistin;cattle_feaces;Y;7,494529540481401;6,5379434328164621;9,161795362688595;4,6655379910345607;1828;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2025;E. coli;Colistin;cattle_feaces;Y;7,059545733578883;7,0507137316365460;10,384663072873732;4,7871138212798323;1629;1,50968887830727e-02;Non;upward_arrow;*;E. coli_Colistin_cattle_feaces
+2014;E. coli;Colistin;Swine_feaces;N;3,908794788273615;3,5926014628120937;5,755064022583983;2,2426831777980007;307;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2015;E. coli;Colistin;Swine_feaces;N;3,829787234042553;3,9181923690623504;5,911431786044508;2,5970411224606238;470;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2016;E. coli;Colistin;Swine_feaces;N;2,337662337662338;4,2732909842333449;6,101439552364075;2,9929028517302187;385;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2017;E. coli;Colistin;Swine_feaces;N;3,892944038929441;4,6605715380687043;6,344508791548733;3,4235789995893264;411;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2018;E. coli;Colistin;Swine_feaces;N;8,187134502923977;5,0829506208674369;6,672647282902483;3,8719845241000495;342;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2019;E. coli;Colistin;Swine_feaces;N;9,235668789808916;5,5436091481782066;7,133241977700354;4,3082237338698128;314;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2020;E. coli;Colistin;Swine_feaces;N;3,546099290780142;6,0460163161137634;7,781500701093720;4,6975917241228276;282;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2021;E. coli;Colistin;Swine_feaces;Y;8,536585365853659;6,5939557276917107;8,661741073914300;5,0198051139745399;246;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2022;E. coli;Colistin;Swine_feaces;Y;1,863354037267081;7,1915538869578164;9,799153477034441;5,2778484825476832;161;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2023;E. coli;Colistin;Swine_feaces;Y;4,294478527607362;7,8433112754796612;11,211475085121418;5,4870149821503320;163;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2024;E. coli;Colistin;Swine_feaces;Y;9,826589595375722;8,5541362452461041;12,922083410170282;5,6626508728958038;173;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2025;E. coli;Colistin;Swine_feaces;Y;12,244897959183673;9,3293819832183296;14,965118812884963;5,8160158483913671;196;1,95278775033929e-02;Non;upward_arrow;*;E. coli_Colistin_Swine_feaces
+2014;E. coli;Tetracycline;poultry_inner_organs;N;45,798319327731093;48,1354452119837504;52,605522469382478;44,0452062253434420;238;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2015;E. coli;Tetracycline;poultry_inner_organs;N;41,525423728813557;49,4590843096728534;53,442509102523104;45,7725705965373209;236;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2016;E. coli;Tetracycline;poultry_inner_organs;N;50,427350427350426;50,8191211274456904;54,330514382329405;47,5346700013199523;234;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2017;E. coli;Tetracycline;poultry_inner_organs;N;58,730158730158735;52,2165565378433527;55,293114253887921;49,3111812105622818;378;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2018;E. coli;Tetracycline;poultry_inner_organs;N;54,788418708240542;53,6524189356212062;56,369405066151025;51,0663906114551054;449;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2019;E. coli;Tetracycline;poultry_inner_organs;N;50,393700787401571;55,1277649945603372;57,618541238628985;52,7446618391303375;381;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2020;E. coli;Tetracycline;poultry_inner_organs;N;59,932659932659938;56,6436804450909577;59,108902759387263;54,2812737943444290;297;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2021;E. coli;Tetracycline;poultry_inner_organs;Y;64,668769716088320;58,2012808732981597;60,881117796475294;55,6394037740327931;317;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2022;E. coli;Tetracycline;poultry_inner_organs;Y;60,445682451253482;59,8017125418994269;62,922379713641376;56,8358164331895566;359;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2023;E. coli;Tetracycline;poultry_inner_organs;Y;64,102564102564102;61,4461532337976308;65,190021049888088;57,9172960282058469;312;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2024;E. coli;Tetracycline;poultry_inner_organs;Y;55,704697986577187;63,1358131188297449;67,644687289688648;58,9274791249336971;298;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2025;E. coli;Tetracycline;poultry_inner_organs;Y;62,921348314606739;64,8719356443500459;70,260879195133924;59,8963190107099237;267;5,77486193749843e-05;Non;upward_arrow;***;E. coli_Tetracycline_poultry_inner_organs
+2014;E. coli;TMP-SMX;cattle_feaces;N;57,142857142857139;56,1753554834955509;58,251240199008677;54,1734485466078581;952;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2015;E. coli;TMP-SMX;cattle_feaces;N;58,662369057211926;56,6490016196379500;58,468390920824334;54,8862271384789153;1241;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2016;E. coli;TMP-SMX;cattle_feaces;N;55,241716458446497;57,1266413337532697;58,704719517028067;55,5909844544727036;1841;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2017;E. coli;TMP-SMX;cattle_feaces;N;58,757316524088246;57,6083082979520356;58,970821673452853;56,2772756216468295;2221;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2018;E. coli;TMP-SMX;cattle_feaces;N;58,481349911190051;58,0940364682533854;59,283817599534359;56,9281333393965170;2252;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2019;E. coli;TMP-SMX;cattle_feaces;N;57,497414684591519;58,5838600869785964;59,668040078813675;57,5193798582519307;1934;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2020;E. coli;TMP-SMX;cattle_feaces;N;57,180851063829785;59,0778136851655660;60,147794822555298;58,0268666559712756;1504;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2021;E. coli;TMP-SMX;cattle_feaces;Y;61,592920353982301;59,5759320850026270;60,731054534629749;58,4427804027836544;1695;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2022;E. coli;TMP-SMX;cattle_feaces;Y;58,166862514688603;60,0782504022837855;61,403469898963770;58,7816320044874772;1702;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2023;E. coli;TMP-SMX;cattle_feaces;Y;57,314974182444061;60,5848040488841875;62,141936424118491;59,0666897888475262;1743;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2024;E. coli;TMP-SMX;cattle_feaces;Y;63,482466747279318;61,0956287352562271;62,927312294559897;59,3172616857332216;1654;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2025;E. coli;TMP-SMX;cattle_feaces;Y;63,547400611620795;61,6107604729476321;63,747071291577527;59,5460423380493538;1635;2,80990272603605e-03;Non;upward_arrow;**;E. coli_TMP-SMX_cattle_feaces
+2014;E. coli;TMP-SMX;poultry_inner_organs;N;28,991596638655466;26,2143639520398537;30,467947073474079;22,5546170128504855;238;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2015;E. coli;TMP-SMX;poultry_inner_organs;N;25,423728813559318;29,9324009324729730;33,703259170311505;26,5834417097421678;236;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2016;E. coli;TMP-SMX;poultry_inner_organs;N;30,769230769230766;34,1777747200534634;37,411019507283513;31,2239628911290552;234;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2017;E. coli;TMP-SMX;poultry_inner_organs;N;40,211640211640209;39,0252785752130436;41,850667499983537;36,3906350567426813;378;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2018;E. coli;TMP-SMX;poultry_inner_organs;N;50,779510022271715;44,5603138398415126;47,552896138894710;41,7560596878363626;449;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2019;E. coli;TMP-SMX;poultry_inner_organs;N;44,619422572178479;50,8803945032269667;55,044365582760854;47,0314176100667112;381;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2020;E. coli;TMP-SMX;poultry_inner_organs;N;59,259259259259245;58,0968651636681628;64,451332959454746;52,3689051391497316;297;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2021;E. coli;TMP-SMX;poultry_inner_organs;Y;60,252365930599375;59,5760237038400291;66,548669365385791;53,3339379165200782;317;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2022;E. coli;TMP-SMX;poultry_inner_organs;Y;55,431754874651809;57,3517280201840478;61,989296237386419;53,0611074257913558;359;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2023;E. coli;TMP-SMX;poultry_inner_organs;Y;57,371794871794869;55,2104773432395817;59,054109384519435;51,6170142982027897;312;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2024;E. coli;TMP-SMX;poultry_inner_organs;Y;52,684563758389267;53,1491711530576367;58,023503049982409;48,6843131794999664;298;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2025;E. coli;TMP-SMX;poultry_inner_organs;Y;50,936329588014985;51,1648246888940932;57,961298341940015;45,1652975404630155;267;7,10198128273115e-13;Down;upward_arrow;***;E. coli_TMP-SMX_poultry_inner_organs
+2014;hemolytic E. coli;Amoxicillin;Swine_feaces;N;80,000000000000000;82,8695783444314316;91,006886802747516;75,4598608550197270;130;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2015;hemolytic E. coli;Amoxicillin;Swine_feaces;N;81,502890173410407;82,3249676875300622;89,283826781302409;75,9084881224219146;173;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2016;hemolytic E. coli;Amoxicillin;Swine_feaces;N;86,335403726708066;81,7839361578975570;87,676798363433775;76,2871402506480649;161;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2017;hemolytic E. coli;Amoxicillin;Swine_feaces;N;77,777777777777786;81,2464602338641555;86,228752969061702;76,5520441064624890;180;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2018;hemolytic E. coli;Amoxicillin;Swine_feaces;N;82,162162162162161;80,7125165483421370;85,008020637726048;76,6340667468182772;185;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2019;hemolytic E. coli;Amoxicillin;Swine_feaces;N;78,403755868544607;80,1820818878101846;84,103728958717483;76,4432960995019499;213;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2020;hemolytic E. coli;Amoxicillin;Swine_feaces;N;84,337349397590373;79,6551331913037046;83,582919744574980;75,9119239087858944;249;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2021;hemolytic E. coli;Amoxicillin;Swine_feaces;Y;79,166666666666657;79,1316475494125910;83,430459950980250;75,0543344428833308;240;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2022;hemolytic E. coli;Amoxicillin;Swine_feaces;Y;76,595744680851070;78,6116022032850452;83,559119292420391;73,9570265136590166;188;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2023;hemolytic E. coli;Amoxicillin;Swine_feaces;Y;76,470588235294116;78,0949745436382585;83,874391241516065;72,7137921205288933;153;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2024;hemolytic E. coli;Amoxicillin;Swine_feaces;Y;78,294573643410843;77,5817421097753481;84,308592935142556;71,3916161952550539;129;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2025;hemolytic E. coli;Amoxicillin;Swine_feaces;Y;76,223776223776213;77,0718825886088439;84,820017496653790;70,0315239381629056;143;3,86329084801509e-01;Non;equals;NA;hemolytic E. coli_Amoxicillin_Swine_feaces
+2014;hemolytic E. coli;Apramycin;Swine_feaces;N;3,076923076923077;2,8098792450695225;5,377217995989140;1,4683097054576648;130;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2015;hemolytic E. coli;Apramycin;Swine_feaces;N;2,890173410404624;2,7304393257513828;4,556371253751790;1,6362360519834405;173;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2016;hemolytic E. coli;Apramycin;Swine_feaces;N;2,484472049689441;2,6532453039366133;3,963951404373536;1,7759326300253282;161;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2017;hemolytic E. coli;Apramycin;Swine_feaces;N;3,333333333333333;2,5782336843996525;3,635637903790608;1,8283693556067224;180;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2018;hemolytic E. coli;Apramycin;Swine_feaces;N;1,081081081081081;2,5053427670296604;3,608127395959440;1,7396121842418435;185;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2019;hemolytic E. coli;Apramycin;Swine_feaces;N;1,877934272300469;2,4345125960796641;3,832793409431808;1,5463529982820472;213;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2020;hemolytic E. coli;Apramycin;Swine_feaces;N;3,212851405622489;2,3656849108505154;4,226993116331938;1,3239825434781547;249;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2021;hemolytic E. coli;Apramycin;Swine_feaces;Y;7,500000000000000;7,0841754347819865;10,242755608270713;4,8996132984218850;240;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2022;hemolytic E. coli;Apramycin;Swine_feaces;Y;7,142857142857142;8,6930421047332036;11,317915753018550;6,6769344006213895;182;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2023;hemolytic E. coli;Apramycin;Swine_feaces;Y;12,418300653594772;10,6672938481498605;13,144111070454928;8,6571969327430107;153;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2024;hemolytic E. coli;Apramycin;Swine_feaces;Y;12,403100775193799;13,0899122162100987;16,649336662844334;10,2914491608829071;129;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2025;hemolytic E. coli;Apramycin;Swine_feaces;Y;16,083916083916083;16,0627244610688713;22,460745910963841;11,4872016332403462;143;7,41314357075102e-01;Up;oscilate;NA;hemolytic E. coli_Apramycin_Swine_feaces
+2014;hemolytic E. coli;Colistin;Swine_feaces;N;18,461538461538463;14,8660571917733222;19,795075984738620;11,1643752516766828;130;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2015;hemolytic E. coli;Colistin;Swine_feaces;N;10,982658959537572;14,1113101112179624;17,680783856376092;11,2624572910635870;173;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2016;hemolytic E. coli;Colistin;Swine_feaces;N;13,043478260869565;13,3948814057541590;15,994728646904740;11,2176237456169652;161;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2017;hemolytic E. coli;Colistin;Swine_feaces;N;12,222222222222220;12,7148256582912182;14,837820334552450;10,8955889662763621;180;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2018;hemolytic E. coli;Colistin;Swine_feaces;N;12,432432432432432;12,0692962202182752;14,266869869632073;10,2102221848562902;185;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2019;hemolytic E. coli;Colistin;Swine_feaces;N;12,676056338028168;11,4565401969461096;14,126310175133646;9,2913373454933534;213;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2020;hemolytic E. coli;Colistin;Swine_feaces;N;10,441767068273093;10,8748936880321558;14,209801659651529;8,3226575260236118;249;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2021;hemolytic E. coli;Colistin;Swine_feaces;Y;9,166666666666666;7,7770714213470304;11,067468239965605;5,4649210263214343;240;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2022;hemolytic E. coli;Colistin;Swine_feaces;Y;8,383233532934131;9,8196757425906966;12,646142791039050;7,6249361787968128;167;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2023;hemolytic E. coli;Colistin;Swine_feaces;Y;6,711409395973154;12,3987586670411130;15,088732589979436;10,1883452149997069;149;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2024;hemolytic E. coli;Colistin;Swine_feaces;Y;24,031007751937985;15,6552232999670498;19,497792662600400;12,5699365468144393;129;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2025;hemolytic E. coli;Colistin;Swine_feaces;Y;17,482517482517483;19,7669801593387717;26,809341957935523;14,5745279847883804;143;1,82958843324323e-01;Up;oscilate;NA;hemolytic E. coli_Colistin_Swine_feaces
+2014;M. haemolytica;Doxycycline;pulmonary;N;1,250000000000000;2,2177746534376062;4,584080438439156;1,0729577020915051;80;5,86491464959685e-09;Down;upward_arrow;***;NA
+2015;M. haemolytica;Doxycycline;pulmonary;N;7,017543859649122;3,5163763277009332;6,287898359086010;1,9664602975250425;57;5,86491464959685e-09;Down;upward_arrow;***;NA
+2016;M. haemolytica;Doxycycline;pulmonary;N;3,448275862068965;5,5753646831744543;8,685951352113772;3,5787319189652562;87;5,86491464959685e-09;Down;upward_arrow;***;NA
+2017;M. haemolytica;Doxycycline;pulmonary;N;4,098360655737705;8,8399785613141972;12,194843061522400;6,4080546646033669;122;5,86491464959685e-09;Down;upward_arrow;***;NA
+2018;M. haemolytica;Doxycycline;pulmonary;N;19,310344827586206;14,0161631400227922;17,856554070978000;11,0017211824215000;145;5,86491464959685e-09;Down;upward_arrow;***;NA
+2019;M. haemolytica;Doxycycline;pulmonary;N;27,922077922077921;22,2232246158895350;28,503974259823579;17,3264158824473782;154;5,86491464959685e-09;Down;upward_arrow;***;NA
+2020;M. haemolytica;Doxycycline;pulmonary;N;26,415094339622641;35,2358707154342952;49,347384703782545;25,1597241176518054;106;5,86491464959685e-09;Down;upward_arrow;***;NA
+2021;M. haemolytica;Doxycycline;pulmonary;Y;15,909090909090908;23,3712670637504765;35,421794254646919;15,4203403768427343;44;5,86491464959685e-09;Down;upward_arrow;***;NA
+2022;M. haemolytica;Doxycycline;pulmonary;Y;28,571428571428569;25,4900810387995342;34,056628451065372;19,0783486479925450;140;5,86491464959685e-09;Down;upward_arrow;***;NA
+2023;M. haemolytica;Doxycycline;pulmonary;Y;33,098591549295776;27,8009844135639490;34,281719037308370;22,5453902565998519;142;5,86491464959685e-09;Down;upward_arrow;***;NA
+2024;M. haemolytica;Doxycycline;pulmonary;Y;23,275862068965516;30,3213918067490482;38,153262905704068;24,0971998481664791;116;5,86491464959685e-09;Down;upward_arrow;***;NA
+2025;M. haemolytica;Doxycycline;pulmonary;Y;34,265734265734267;33,0702966276915120;46,117243236570836;23,7144382944435783;143;5,86491464959685e-09;Down;upward_arrow;***;NA
+2014;M. haemolytica;Florphenicol;pulmonary;N;0,000000000000000;1,9145924489550616;3,728474523335801;0,9831538938118140;100;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2015;M. haemolytica;Florphenicol;pulmonary;N;1,265822784810127;1,9251948601222793;3,453335743676387;1,0732739370124127;79;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2016;M. haemolytica;Florphenicol;pulmonary;N;1,503759398496241;1,9358559841098784;3,213579455319592;1,1661570666972447;133;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2017;M. haemolytica;Florphenicol;pulmonary;N;1,015228426395939;1,9465761460510025;3,012121787609297;1,2579699492769203;197;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2018;M. haemolytica;Florphenicol;pulmonary;N;3,608247422680412;1,9573556728792816;2,855274703563443;1,3418117792208346;194;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2019;M. haemolytica;Florphenicol;pulmonary;N;4,455445544554455;1,9681948933387992;2,753699871834189;1,4067586587003995;202;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2020;M. haemolytica;Florphenicol;pulmonary;N;1,398601398601399;1,9790941379941227;2,720570376648313;1,4397031007402696;143;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2021;M. haemolytica;Florphenicol;pulmonary;Y;3,000000000000000;1,9900537392403808;2,764226677704098;1,4327022877711189;100;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2022;M. haemolytica;Florphenicol;pulmonary;Y;0,540540540540541;2,0010740313134012;2,881509189389491;1,3896527880396117;185;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2023;M. haemolytica;Florphenicol;pulmonary;Y;3,208556149732621;2,0121553502999072;3,061641553756228;1,3224177561782955;187;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2024;M. haemolytica;Florphenicol;pulmonary;Y;0,546448087431694;2,0232980341477620;3,294459255875706;1,2426121002058153;183;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2025;M. haemolytica;Florphenicol;pulmonary;Y;1,851851851851852;2,0345024226762796;3,573833107974666;1,1581962511454220;216;9,09791901781732e-01;Non;oscilate;NA;M. haemolytica_Florphenicol_pulmonary
+2014;M. haemolytica;TMP-SMX;pulmonary;N;4,000000000000000;11,0319330183107240;17,175830904889018;7,0857443109696678;100;1,13300632065282e-01;Non;oscilate;NA;NA
+2015;M. haemolytica;TMP-SMX;pulmonary;N;11,392405063291140;10,4384273724399890;15,358634256212159;7,0944306760630544;79;1,13300632065282e-01;Non;oscilate;NA;NA
+2016;M. haemolytica;TMP-SMX;pulmonary;N;13,533834586466165;9,8768516658732537;13,795485618658027;7,0713131473767401;133;1,13300632065282e-01;Non;oscilate;NA;NA
+2017;M. haemolytica;TMP-SMX;pulmonary;N;10,659898477157361;9,3454881036222943;12,477522218728730;6,9996387394807851;197;1,13300632065282e-01;Non;oscilate;NA;NA
+2018;M. haemolytica;TMP-SMX;pulmonary;N;11,855670103092782;8,8427113061461498;11,406098012540165;6,8554156871067473;194;1,13300632065282e-01;Non;oscilate;NA;NA
+2019;M. haemolytica;TMP-SMX;pulmonary;N;6,930693069306932;8,3669833375035001;10,587966892883177;6,6118841207481323;202;1,13300632065282e-01;Non;oscilate;NA;NA
+2020;M. haemolytica;TMP-SMX;pulmonary;N;6,993006993006993;7,9168490009849224;10,018278489966031;6,2562143952347338;143;1,13300632065282e-01;Non;oscilate;NA;NA
+2021;M. haemolytica;TMP-SMX;pulmonary;Y;5,000000000000000;7,4909313878348271;9,662273721769020;5,8075412344016417;100;1,13300632065282e-01;Non;oscilate;NA;NA
+2022;M. haemolytica;TMP-SMX;pulmonary;Y;5,405405405405405;7,0879276654471930;9,463105852612543;5,3089037968165549;185;1,13300632065282e-01;Non;oscilate;NA;NA
+2023;M. haemolytica;TMP-SMX;pulmonary;Y;13,368983957219251;6,7066050921516513;9,367134032420736;4,8017410348136886;187;1,13300632065282e-01;Non;oscilate;NA;NA
+2024;M. haemolytica;TMP-SMX;pulmonary;Y;5,464480874316940;6,3457972463996173;9,336575829665367;4,3130526037677202;183;1,13300632065282e-01;Non;oscilate;NA;NA
+2025;M. haemolytica;TMP-SMX;pulmonary;Y;3,240740740740740;6,0044004588159812;9,347998562024026;3,8567426632148969;216;1,13300632065282e-01;Non;oscilate;NA;NA
+2018;P. multocida;Benzylpenicilline;Swine_inner_organs;NA;24,509803921568626;26,2490255726319184;30,513998310042631;22,5801724346926882;204;2,06930238105313e-19;Non;upward_arrow;***;P. multocida_Benzylpenicilline_Swine_inner_organs
+2019;P. multocida;Benzylpenicilline;Swine_inner_organs;NA;36,654804270462634;30,6726434125927945;34,689919507016164;27,1205891303895719;281;2,06930238105313e-19;Non;upward_arrow;***;P. multocida_Benzylpenicilline_Swine_inner_organs
+2020;P. multocida;Benzylpenicilline;Swine_inner_organs;NA;29,716981132075471;35,8417515847518970;39,596372613848125;32,4431525380127468;212;2,06930238105313e-19;Non;upward_arrow;***;P. multocida_Benzylpenicilline_Swine_inner_organs
+2021;P. multocida;Benzylpenicilline;Swine_inner_organs;NA;44,067796610169488;41,8819838702148672;45,536191555938920;38,5210205985301712;177;2,06930238105313e-19;Non;upward_arrow;***;P. multocida_Benzylpenicilline_Swine_inner_organs
+2022;P. multocida;Benzylpenicilline;Swine_inner_organs;NA;48,648648648648653;48,9401464869028047;53,004994325756137;45,1870237630732419;111;2,06930238105313e-19;Non;upward_arrow;***;P. multocida_Benzylpenicilline_Swine_inner_organs
+2023;P. multocida;Benzylpenicilline;Swine_inner_organs;NA;40,625000000000000;57,1877861751159955;62,549219288384919;52,2859105967785212;128;2,06930238105313e-19;Non;upward_arrow;***;P. multocida_Benzylpenicilline_Swine_inner_organs
+2024;P. multocida;Benzylpenicilline;Swine_inner_organs;NA;79,844961240310070;66,8253595948269776;74,558607089583830;59,8942075139947363;129;2,06930238105313e-19;Non;upward_arrow;***;P. multocida_Benzylpenicilline_Swine_inner_organs
+2025;P. multocida;Benzylpenicilline;Swine_inner_organs;NA;78,518518518518519;78,0871053707802787;89,380868015626788;68,2203715466410188;135;2,06930238105313e-19;Non;upward_arrow;***;P. multocida_Benzylpenicilline_Swine_inner_organs
+2014;P. multocida;Doxycycline;pulmonary;N;2,985074626865671;2,3962566793972422;5,196458696025584;1,1049921512794081;67;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2015;P. multocida;Doxycycline;pulmonary;N;3,030303030303030;3,1065369294859217;5,771015337061531;1,6722484919219900;66;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2016;P. multocida;Doxycycline;pulmonary;N;2,222222222222222;4,0273530699922091;6,462992926771426;2,5096070712362852;90;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2017;P. multocida;Doxycycline;pulmonary;N;3,125000000000000;5,2211105544654597;7,378068168901242;3,6947334719476097;128;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2018;P. multocida;Doxycycline;pulmonary;N;10,795454545454543;6,7687125881921650;8,838384643996724;5,1836927161424473;176;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2019;P. multocida;Doxycycline;pulmonary;N;7,738095238095238;8,7750430916208941;11,612852412646046;6,6307035105304033;168;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2020;P. multocida;Doxycycline;pulmonary;N;10,416666666666668;11,3760748822649678;16,573153433656096;7,8087178909530239;144;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2021;P. multocida;Doxycycline;pulmonary;Y;9,677419354838710;11,9862963501098729;16,978483196101621;8,4619632115102732;155;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2022;P. multocida;Doxycycline;pulmonary;Y;15,183246073298427;10,7345370622193226;13,753233850598219;8,3784139200940064;191;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2023;P. multocida;Doxycycline;pulmonary;Y;7,142857142857142;9,6135021673399521;11,793145756940593;7,8367066621777806;168;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2024;P. multocida;Doxycycline;pulmonary;Y;7,142857142857142;8,6095397859982405;11,050044716685294;6,7080430194785521;196;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2025;P. multocida;Doxycycline;pulmonary;Y;8,527131782945736;7,7104237390728878;10,949078555029669;5,4297385791198813;258;2,30360233054331e-03;Down;upward_arrow;**;P. multocida_Doxycycline_pulmonary
+2014;P. multocida;Florphenicol;pulmonary;N;0,000000000000000;0,8494837724313211;2,374094877494977;0,3039569675435920;90;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2015;P. multocida;Florphenicol;pulmonary;N;0,000000000000000;0,8016081501148655;1,970776892637389;0,3260519385685767;95;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2016;P. multocida;Florphenicol;pulmonary;N;2,027027027027027;0,7564307255587127;1,648212206381407;0,3471564161179818;148;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2017;P. multocida;Florphenicol;pulmonary;N;0,000000000000000;0,7137994324125693;1,394379028119709;0,3654025336278682;201;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2018;P. multocida;Florphenicol;pulmonary;N;0,000000000000000;0,6735707745559560;1,201116000587733;0,3777300344961737;254;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2019;P. multocida;Florphenicol;pulmonary;N;2,155172413793104;0,6356093430930018;1,063721827533123;0,3797978254935614;232;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2020;P. multocida;Florphenicol;pulmonary;N;0,448430493273543;0,5997873605686783;0,979129284242506;0,3674130512563058;223;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2021;P. multocida;Florphenicol;pulmonary;Y;0,836820083682008;0,5659842508723227;0,942082115763144;0,3400321127803289;239;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2022;P. multocida;Florphenicol;pulmonary;Y;0,722021660649820;0,5340862333807453;0,943212774244858;0,3024217996996523;277;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2023;P. multocida;Florphenicol;pulmonary;Y;0,000000000000000;0,5039859399748201;0,972234537393826;0,2612557134343128;250;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2024;P. multocida;Florphenicol;pulmonary;Y;0,925925925925926;0,4755820536404418;1,021457886128173;0,2214269357713678;324;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2025;P. multocida;Florphenicol;pulmonary;Y;0,000000000000000;0,4487789674373852;1,086297946605340;0,1854026901583903;393;4,45471909304668e-01;Non;oscilate;NA;P. multocida_Florphenicol_pulmonary
+2014;P. multocida;Florphenicol;Swine_inner_organs;N;0,000000000000000;0,2712404052525105;1,523683783555937;0,0482851876718456;146;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2015;P. multocida;Florphenicol;Swine_inner_organs;N;0,000000000000000;0,2534283791580141;1,109885592722241;0,0578671745843008;183;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2016;P. multocida;Florphenicol;Swine_inner_organs;N;0,000000000000000;0,2367860470598662;0,833353339992603;0,0672795432520074;155;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2017;P. multocida;Florphenicol;Swine_inner_organs;N;1,069518716577540;0,2212365965821006;0,656977369868434;0,0745012445056257;187;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2018;P. multocida;Florphenicol;Swine_inner_organs;N;0,490196078431373;0,2067082595236547;0,557766027662932;0,0766061438598768;204;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2019;P. multocida;Florphenicol;Swine_inner_organs;N;0,000000000000000;0,1931339806135652;0,521138239996323;0,0715755083869957;281;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2020;P. multocida;Florphenicol;Swine_inner_organs;N;0,000000000000000;0,1804511080186056;0,535862114987695;0,0607667559888801;212;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2021;P. multocida;Florphenicol;Swine_inner_organs;Y;0,000000000000000;0,1686011041749086;0,593380913912709;0,0479057072152140;177;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2022;P. multocida;Florphenicol;Swine_inner_organs;Y;0,900900900900901;0,1575292756089225;0,689897142330934;0,0359698151379908;111;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2023;P. multocida;Florphenicol;Swine_inner_organs;Y;0,000000000000000;0,1471845205006963;0,826804269530837;0,0262012230383287;128;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2024;P. multocida;Florphenicol;Swine_inner_organs;Y;0,000000000000000;0,1375190928243745;1,009881238767764;0,0187264602660748;129;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2025;P. multocida;Florphenicol;Swine_inner_organs;Y;0,000000000000000;0,1284883819772981;1,248749960256479;0,0132206324953582;135;6,73243343952559e-01;Non;oscilate;NA;P. multocida_Florphenicol_Swine_inner_organs
+2014;P. multocida;TMP-SMX;pulmonary;N;12,359550561797752;10,9876303097404158;17,120898369799733;7,0515002902232897;89;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2015;P. multocida;TMP-SMX;pulmonary;N;5,376344086021505;8,8287153898044490;12,450501042561593;6,2604882460323141;93;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2016;P. multocida;TMP-SMX;pulmonary;N;9,558823529411764;7,0939969071467077;9,289208831512031;5,4175541783374390;136;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2017;P. multocida;TMP-SMX;pulmonary;N;6,703910614525140;5,7001262241076409;7,286439438526629;4,4591654462895853;179;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2018;P. multocida;TMP-SMX;pulmonary;N;2,419354838709677;4,5801315388264081;6,087602073811011;3,4459553463913899;248;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2019;P. multocida;TMP-SMX;pulmonary;N;3,964757709251101;3,6802000671899910;5,312091203607662;2,5496310239076858;227;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2020;P. multocida;TMP-SMX;pulmonary;N;3,669724770642202;2,9570924808014643;4,734475266899986;1,8469620067818335;218;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2021;P. multocida;TMP-SMX;pulmonary;Y;6,808510638297872;5,1058938086419525;7,733456845558425;3,3710864501818683;235;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2022;P. multocida;TMP-SMX;pulmonary;Y;3,249097472924187;5,2639233654440876;7,076627370490705;3,9155501267190256;277;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2023;P. multocida;TMP-SMX;pulmonary;Y;5,200000000000000;5,4268440033691441;6,781532079643984;4,3427702606178240;250;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2024;P. multocida;TMP-SMX;pulmonary;Y;6,172839506172839;5,5948071034311218;7,127617842079864;4,3916308671607096;324;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2025;P. multocida;TMP-SMX;pulmonary;Y;5,837563451776650;5,7679687319499529;8,090346334978790;4,1122421606243353;394;8,55516345846940e-04;Up;downward_arrow;***;P. multocida_TMP-SMX_pulmonary
+2014;P. multocida;TMP-SMX;Swine_inner_organs;N;17,808219178082190;25,9247439411740288;31,307514464525156;21,4674451137599540;146;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2015;P. multocida;TMP-SMX;Swine_inner_organs;N;21,311475409836063;22,8344910993076979;26,793160403910317;19,4607122080404125;183;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2016;P. multocida;TMP-SMX;Swine_inner_organs;N;29,677419354838708;20,1125991812110314;23,037260067620615;17,5592342421227343;155;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2017;P. multocida;TMP-SMX;Swine_inner_organs;N;20,320855614973265;17,7151592327938836;19,957989638330968;15,7243726612880863;187;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2018;P. multocida;TMP-SMX;Swine_inner_organs;N;17,156862745098039;15,6034962868655960;17,479851522100553;13,9285563190510864;204;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2019;P. multocida;TMP-SMX;Swine_inner_organs;N;13,523131672597868;13,7435454671795636;15,501204502620633;12,1851848336365727;281;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2020;P. multocida;TMP-SMX;Swine_inner_organs;N;8,962264150943396;12,1053024614379368;13,893292919567743;10,5474165506512989;212;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2021;P. multocida;TMP-SMX;Swine_inner_organs;Y;11,299435028248588;10,6623394984094908;12,542634095735494;9,0639241096889140;177;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2022;P. multocida;TMP-SMX;Swine_inner_organs;Y;9,009009009009008;9,3913790210111774;11,373938932119868;7,7543936575234094;111;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2023;P. multocida;TMP-SMX;Swine_inner_organs;Y;8,593750000000000;8,2719181779426023;10,342284216042232;6,6160075388802140;128;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2024;P. multocida;TMP-SMX;Swine_inner_organs;Y;4,651162790697675;7,2858980762560979;9,420335047305700;5,6350767261483865;129;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2025;P. multocida;TMP-SMX;Swine_inner_organs;Y;7,407407407407407;6,4174124593185331;8,590211401357227;4,7941989723919862;135;6,71367857297020e-11;Non;downward_arrow;***;P. multocida_TMP-SMX_Swine_inner_organs
+2014;S. hyicus;Benzylpenicilline;Swine_blood;NA;38,461538461538467;NA;NA;NA;13;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2015;S. hyicus;Benzylpenicilline;Swine_blood;NA;66,666666666666657;NA;NA;NA;21;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2016;S. hyicus;Benzylpenicilline;Swine_blood;NA;64,285714285714292;NA;NA;NA;14;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2017;S. hyicus;Benzylpenicilline;Swine_blood;NA;58,333333333333336;NA;NA;NA;24;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2018;S. hyicus;Benzylpenicilline;Swine_blood;NA;75,000000000000000;NA;NA;NA;16;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2019;S. hyicus;Benzylpenicilline;Swine_blood;NA;55,000000000000007;NA;NA;NA;20;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2020;S. hyicus;Benzylpenicilline;Swine_blood;NA;86,363636363636346;NA;NA;NA;22;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2021;S. hyicus;Benzylpenicilline;Swine_blood;NA;95,833333333333343;NA;NA;NA;24;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2022;S. hyicus;Benzylpenicilline;Swine_blood;NA;60,000000000000000;NA;NA;NA;10;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2023;S. hyicus;Benzylpenicilline;Swine_blood;NA;88,888888888888886;NA;NA;NA;9;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2024;S. hyicus;Benzylpenicilline;Swine_blood;NA;91,666666666666657;NA;NA;NA;12;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2025;S. hyicus;Benzylpenicilline;Swine_blood;NA;100,000000000000000;NA;NA;NA;12;NA;NA;NA;NA;S. hyicus_Benzylpenicilline_Swine_blood
+2014;S. hyicus;Tetracycline;Swine_blood;NA;46,153846153846153;NA;NA;NA;13;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2015;S. hyicus;Tetracycline;Swine_blood;NA;52,380952380952387;NA;NA;NA;21;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2016;S. hyicus;Tetracycline;Swine_blood;NA;85,714285714285708;NA;NA;NA;14;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2017;S. hyicus;Tetracycline;Swine_blood;NA;62,500000000000000;NA;NA;NA;24;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2018;S. hyicus;Tetracycline;Swine_blood;NA;68,750000000000000;NA;NA;NA;16;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2019;S. hyicus;Tetracycline;Swine_blood;NA;35,000000000000000;NA;NA;NA;20;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2020;S. hyicus;Tetracycline;Swine_blood;NA;50,000000000000000;NA;NA;NA;22;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2021;S. hyicus;Tetracycline;Swine_blood;NA;45,833333333333329;NA;NA;NA;24;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2022;S. hyicus;Tetracycline;Swine_blood;NA;20,000000000000000;NA;NA;NA;10;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2023;S. hyicus;Tetracycline;Swine_blood;NA;22,222222222222221;NA;NA;NA;9;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2024;S. hyicus;Tetracycline;Swine_blood;NA;25,000000000000000;NA;NA;NA;12;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2025;S. hyicus;Tetracycline;Swine_blood;NA;41,666666666666671;NA;NA;NA;12;NA;NA;NA;NA;S. hyicus_Tetracycline_Swine_blood
+2014;S. hyicus;TMP-SMX;Swine_blood;NA;15,384615384615383;NA;NA;NA;13;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2015;S. hyicus;TMP-SMX;Swine_blood;NA;28,571428571428569;NA;NA;NA;21;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2016;S. hyicus;TMP-SMX;Swine_blood;NA;35,714285714285715;NA;NA;NA;14;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2017;S. hyicus;TMP-SMX;Swine_blood;NA;8,333333333333332;NA;NA;NA;24;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2018;S. hyicus;TMP-SMX;Swine_blood;NA;25,000000000000000;NA;NA;NA;16;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2019;S. hyicus;TMP-SMX;Swine_blood;NA;20,000000000000000;NA;NA;NA;20;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2020;S. hyicus;TMP-SMX;Swine_blood;NA;9,090909090909092;NA;NA;NA;22;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2021;S. hyicus;TMP-SMX;Swine_blood;NA;8,333333333333332;NA;NA;NA;24;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2022;S. hyicus;TMP-SMX;Swine_blood;NA;0,000000000000000;NA;NA;NA;10;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2023;S. hyicus;TMP-SMX;Swine_blood;NA;11,111111111111112;NA;NA;NA;9;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2024;S. hyicus;TMP-SMX;Swine_blood;NA;8,333333333333332;NA;NA;NA;12;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2025;S. hyicus;TMP-SMX;Swine_blood;NA;8,333333333333332;NA;NA;NA;12;NA;NA;NA;NA;S. hyicus_TMP-SMX_Swine_blood
+2014;S. suis;Amoxicillin;Swine_inner_organs;N;1,360544217687075;2,8696849348863744;5,075944300630884;1,6223762787330596;147;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2015;S. suis;Amoxicillin;Swine_inner_organs;N;1,659751037344398;2,1109165169303612;3,372550515843490;1,3212458999550227;241;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2016;S. suis;Amoxicillin;Swine_inner_organs;N;1,013513513513514;1,5527727407558911;2,289399495324124;1,0531596557782976;296;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2017;S. suis;Amoxicillin;Swine_inner_organs;N;2,000000000000000;1,1422067926877209;1,612381988204398;0,8091360278186043;400;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2018;S. suis;Amoxicillin;Swine_inner_organs;N;1,761252446183953;0,8401978750778891;1,194655423171407;0,5909088558869865;511;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2019;S. suis;Amoxicillin;Swine_inner_organs;N;0,699300699300699;0,6180426117273162;0,928703547678107;0,4113009699012338;572;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2020;S. suis;Amoxicillin;Swine_inner_organs;N;0,309119010819165;0,4546270363696305;0,745574802544019;0,2772166407622537;647;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2021;S. suis;Amoxicillin;Swine_inner_organs;Y;0,000000000000000;0,3344198899499578;0,609602544455040;0,1834583267596419;501;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2022;S. suis;Amoxicillin;Swine_inner_organs;Y;0,000000000000000;0,2459965066908472;0,503555232842949;0,1201740690141403;367;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2023;S. suis;Amoxicillin;Swine_inner_organs;Y;0,333333333333333;0,1809529968841128;0,418458481811561;0,0782490701098678;300;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2024;S. suis;Amoxicillin;Swine_inner_organs;Y;0,000000000000000;0,1331075287280087;0,349039867445881;0,0507610042764665;255;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2025;S. suis;Amoxicillin;Swine_inner_organs;Y;0,000000000000000;0,0979127978489602;0,291848198712416;0,0328489811652330;305;9,42123006779788e-06;Non;downward_arrow;***;S. suis_Amoxicillin_Swine_inner_organs
+2014;S. suis;Benzylpenicilline;Swine_inner_organs;N;2,721088435374150;5,6517811490842735;8,885424392332975;3,5949470443648037;147;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2015;S. suis;Benzylpenicilline;Swine_inner_organs;N;5,394190871369295;3,6783422250550970;5,289681589579303;2,5578480094676843;241;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2016;S. suis;Benzylpenicilline;Swine_inner_organs;N;2,364864864864865;2,3939712398126929;3,246668158338981;1,7652245371397590;296;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2017;S. suis;Benzylpenicilline;Swine_inner_organs;N;2,250000000000000;1,5580655486628836;2,093417887392987;1,1596195239132667;400;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2018;S. suis;Benzylpenicilline;Swine_inner_organs;N;0,782778864970646;1,0140340090802873;1,423831071297226;0,7221818601237626;511;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2019;S. suis;Benzylpenicilline;Swine_inner_organs;N;0,699300699300699;0,6599625878730755;1,004837035678334;0,4334539850017571;572;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2020;S. suis;Benzylpenicilline;Swine_inner_organs;N;0,309119010819165;0,4295226920319618;0,723460797066677;0,2550100070638385;647;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2021;S. suis;Benzylpenicilline;Swine_inner_organs;Y;0,000000000000000;0,2795457596542796;0,526370567192583;0,1484616287675087;501;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2022;S. suis;Benzylpenicilline;Swine_inner_organs;Y;0,000000000000000;0,1819364452457688;0,385212304165104;0,0859289014155671;367;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2023;S. suis;Benzylpenicilline;Swine_inner_organs;Y;0,666666666666667;0,1184094874113034;0,282890916078960;0,0495625907800240;300;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2024;S. suis;Benzylpenicilline;Swine_inner_organs;Y;0,000000000000000;0,0770643105072632;0,208208244566403;0,0285238846632982;255;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2025;S. suis;Benzylpenicilline;Swine_inner_organs;Y;0,000000000000000;0,0501556765745525;0,153468864895551;0,0163915455709091;305;8,11178737635659e-11;Non;downward_arrow;***;S. suis_Benzylpenicilline_Swine_inner_organs
+2014;S. suis;TMP-SMX;Swine_inner_organs;N;20,408163265306118;40,2019882059820119;56,332167428143542;28,6905320619079127;147;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2015;S. suis;TMP-SMX;Swine_inner_organs;N;34,024896265560166;38,3616321486842935;51,482261219868775;28,5848909166216245;241;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2016;S. suis;TMP-SMX;Swine_inner_organs;N;47,972972972972968;36,6055234276197439;47,212844642397577;28,3813516334221738;296;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2017;S. suis;TMP-SMX;Swine_inner_organs;N;45,750000000000000;34,9298053903573305;43,529165118248898;28,0292833849168517;400;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2018;S. suis;TMP-SMX;Swine_inner_organs;N;53,620352250489233;33,3307979332880677;40,463166718593733;27,4556388182830347;511;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2019;S. suis;TMP-SMX;Swine_inner_organs;N;21,853146853146853;31,8049894196194423;38,060249732008579;26,5777907161598996;572;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2020;S. suis;TMP-SMX;Swine_inner_organs;N;26,893353941267389;30,3490289673456495;36,329132397352659;25,3533045927599439;647;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2021;S. suis;TMP-SMX;Swine_inner_organs;Y;27,345309381237527;28,9597190902573125;35,186802596228191;23,8346558341880588;501;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2022;S. suis;TMP-SMX;Swine_inner_organs;Y;22,888283378746593;27,6340086758289516;34,480450729516811;22,1469969022789215;367;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2023;S. suis;TMP-SMX;Swine_inner_organs;Y;26,666666666666668;26,3689862845629222;34,061727074978002;20,4136283560987550;300;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2024;S. suis;TMP-SMX;Swine_inner_organs;Y;16,078431372549019;25,1618737560742147;33,824958000906605;18,7175366455635093;255;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs
+2025;S. suis;TMP-SMX;Swine_inner_organs;Y;31,803278688524589;24,0100201078742437;33,704171357771358;17,1041459367492621;305;7,91889082837390e-02;Non;oscilate;NA;S. suis_TMP-SMX_Swine_inner_organs

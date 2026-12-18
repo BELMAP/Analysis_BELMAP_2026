@@ -1,0 +1,192 @@
+====================================================
+Analysis for AMR humans for: S. aureus_Methicillin_Incidence
+====================================================
+Check if last 5 years significant in Poisson
+
+Call:
+glm(formula = Number_resistants ~ Year_simple * Year_recent + 
+    offset(log(Sample_size)), family = poisson(link = "log"), 
+    data = data)
+
+Coefficients:
+                          Estimate Std. Error  z value Pr(>|z|)    
+(Intercept)              -7.544615   0.007764 -971.695  < 2e-16 ***
+Year_simple              -0.047661   0.001588  -30.010  < 2e-16 ***
+Year_recentY             -0.478541   0.074751   -6.402 1.54e-10 ***
+Year_simple:Year_recentY  0.020277   0.006372    3.182  0.00146 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 5622.35  on 14  degrees of freedom
+Residual deviance:  389.96  on 11  degrees of freedom
+AIC: 549.95
+
+Number of Fisher Scoring iterations: 4
+
+NULL
+
+Check if last 5 years significant in Negative Binomial
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple * Year_recent + 
+    offset(log(Sample_size)), data = data, init.theta = 155.0692981, 
+    link = log)
+
+Coefficients:
+                          Estimate Std. Error  z value Pr(>|z|)    
+(Intercept)              -7.532683   0.047843 -157.447  < 2e-16 ***
+Year_simple              -0.050863   0.008988   -5.659 1.53e-08 ***
+Year_recentY             -0.502023   0.319328   -1.572    0.116    
+Year_simple:Year_recentY  0.024463   0.027636    0.885    0.376    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(155.0693) family taken to be 1)
+
+    Null deviance: 212.024  on 14  degrees of freedom
+Residual deviance:  15.049  on 11  degrees of freedom
+AIC: 226.42
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  155.1 
+          Std. Err.:  59.0 
+
+ 2 x log-likelihood:  -216.424 
+
+Call:  glm.nb(formula = Number_resistants ~ Year_simple * Year_recent + 
+    offset(log(Sample_size)), data = data, init.theta = 155.0692981, 
+    link = log)
+
+Coefficients:
+             (Intercept)               Year_simple              Year_recentY  Year_simple:Year_recentY  
+                -7.53268                  -0.05086                  -0.50202                   0.02446  
+
+Degrees of Freedom: 14 Total (i.e. Null);  11 Residual
+Null Deviance:	    212 
+Residual Deviance: 15.05 	AIC: 226.4
+
+SELECTED MODEL----------------------------
+
+Call:  glm.nb(formula = Number_resistants ~ Year_simple * Year_recent + 
+    offset(log(Sample_size)), data = data, init.theta = 155.0692981, 
+    link = log)
+
+Coefficients:
+             (Intercept)               Year_simple              Year_recentY  Year_simple:Year_recentY  
+                -7.53268                  -0.05086                  -0.50202                   0.02446  
+
+Degrees of Freedom: 14 Total (i.e. Null);  11 Residual
+Null Deviance:	    212 
+Residual Deviance: 15.05 	AIC: 226.4
+
+TESTS FOR DISPERSION--------------------
+Dispersion parameter = 35.7718642035322 (>1 indicates overdispersion)
+
+Overdispersion test:
+
+	Overdispersion test
+
+data:  poisson_model
+z = 2.4309, p-value = 0.007532
+alternative hypothesis: true dispersion is greater than 1
+sample estimates:
+dispersion 
+   26.2343 
+
+
+Underdispersion test:
+
+	Underdispersion test
+
+data:  poisson_model
+z = 2.4309, p-value = 0.9925
+alternative hypothesis: true dispersion is less than 1
+sample estimates:
+dispersion 
+   26.2343 
+
+
+MODEL COMPARISON: POISSON VS NEGATIVE BINOMIAL--------------------
+Likelihood ratio test:
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple * Year_recent + offset(log(Sample_size))
+Model 2: Number_resistants ~ Year_simple * Year_recent + offset(log(Sample_size))
+  #Df  LogLik Df  Chisq Pr(>Chisq)    
+1   4 -270.97                         
+2   5 -108.21  1 325.52  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+AIC Poisson: 553.947097181469
+AIC NB: 233.090924528081
+Delta AIC: -320.856172653388
+
+POISSON MODEL--------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple * Year_recent + 
+    offset(log(Sample_size)), family = poisson(link = "log"), 
+    data = data)
+
+Coefficients:
+                          Estimate Std. Error  z value Pr(>|z|)    
+(Intercept)              -7.544615   0.007764 -971.695  < 2e-16 ***
+Year_simple              -0.047661   0.001588  -30.010  < 2e-16 ***
+Year_recentY             -0.478541   0.074751   -6.402 1.54e-10 ***
+Year_simple:Year_recentY  0.020277   0.006372    3.182  0.00146 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 5622.35  on 14  degrees of freedom
+Residual deviance:  389.96  on 11  degrees of freedom
+AIC: 549.95
+
+Number of Fisher Scoring iterations: 4
+
+
+NEGATIVE BINOMIAL MODEL--------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple * Year_recent + 
+    offset(log(Sample_size)), data = data, init.theta = 155.0692981, 
+    link = log)
+
+Coefficients:
+                          Estimate Std. Error  z value Pr(>|z|)    
+(Intercept)              -7.532683   0.047843 -157.447  < 2e-16 ***
+Year_simple              -0.050863   0.008988   -5.659 1.53e-08 ***
+Year_recentY             -0.502023   0.319328   -1.572    0.116    
+Year_simple:Year_recentY  0.024463   0.027636    0.885    0.376    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(155.0693) family taken to be 1)
+
+    Null deviance: 212.024  on 14  degrees of freedom
+Residual deviance:  15.049  on 11  degrees of freedom
+AIC: 226.42
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  155.1 
+          Std. Err.:  59.0 
+
+ 2 x log-likelihood:  -216.424 
+
+ZERO INFLATION CHECK--------------------
+
+Poisson ZI test = 
+NULL
+
+NB ZI test = 
+NULL
+
+

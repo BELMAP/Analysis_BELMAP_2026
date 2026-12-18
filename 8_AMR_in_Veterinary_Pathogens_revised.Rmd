@@ -1,0 +1,1078 @@
+---
+title: "![](BELMAP-logo.png){width=6in}"
+subtitle: 9. AMR in Veterinary Pathogens
+date: "Last compiled on `r format(Sys.time(), '%B %d, %Y')`"
+output:
+  pdf_document:  
+    fig_caption: TRUE
+  html_document:
+    df_print: paged
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+header-includes:
+  \usepackage{placeins}
+---
+
+```{r setup8vet, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+```{r load_data_and_themes8vet, include=FALSE}
+
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+
+arrow_right <-  "<span style='font-family:fa-solid'>&#xf061;</span>"
+arrow_trend_up <- "<span style='font-family:fa-solid'>&#xe098;</span>"
+arrow_trend_down <- "<span style='font-family:fa-solid'>&#xe097;</span>"
+
+BELMAP_Vet_AntiB_colourscheme <- c("Amoxicillin" ="#253494",
+                                   "Aminopenicillins" = "#253494",
+                                   "Amoxyclav" ="#253494",
+                                   "Benzylpenicilline"="#1f78b4",
+                                   "Ampicillin" ="#1f78b4",
+                                   "Penicilline G"="#1f78b4",
+                                     "Apramycin" = "#a6cee3",
+                                     "Colistin" = "#b2df8a",
+                                     "Doxycycline" = "#fb9a99",
+                                     "Tetracycline"= "#fb9a99",
+                                     "Florfenicol" = "#33a02c",
+                                     "Tylvalosine" = "#33a02c",
+                                     "Tiamuline" = "#1f78b4",
+                                     "Cefazoline" = "#ff7f00",
+                                   "Cefalexine" = "#fa9c70",
+                                     "TMP-SMX" = "#1a1a1a")
+
+
+
+#-----------------------------------------------------------------------------------
+#2. Load data-----
+
+#load graph data --------------------------------------------------
+
+EU_CAST <- read_csv2("EUCAST_abbreviations.csv") %>%
+  mutate(Code_label = paste(Code,"Resistance", sep = " "))
+
+graph_data_complete1 <- read_csv("8_Vet_AMR_data_and_GLM_predictions_2025_adjusted2.csv") %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate,
+    is.na(icon) ~ NA),
+    label_icon2 = case_when(
+      recent_years_sign == "arrow-right-long" ~ arrow_right,
+      recent_years_sign == "arrow-trend-up" ~ arrow_trend_up,
+      recent_years_sign == "arrow-trend-down" ~ arrow_trend_down,
+      recent_years_sign == "" ~ "",
+      is.na(recent_years_sign) ~ "",
+      .default = ""
+    )) %>%
+  mutate(adjusted_signif = if_else(is.na(adjusted_signif),"",adjusted_signif)) %>%
+  mutate(label = paste(label_icon,adjusted_signif," ",label_icon2, sep=" ")) %>%
+  mutate(Year=as.numeric(Year))  %>%
+  mutate(Antibiotic1= str_to_title(Antibiotic)) %>%
+  mutate(Antibiotic = case_when(
+    grepl("Tmpsmx",Antibiotic1) ~ "TMP-SMX",
+    grepl("Ampramycin",Antibiotic1) ~ "Apramycin",
+    grepl("Tmp-Smx",Antibiotic1) ~ "TMP-SMX",
+    grepl("Amx_clav",Antibiotic1) ~ "Amoxyclav",
+    grepl("Florphenicol",Antibiotic1) ~ "Florfenicol",
+    .default = Antibiotic1))
+  
+graph_data_complete <- left_join(graph_data_complete1, EU_CAST, by = "Antibiotic") %>%
+  mutate(Antibiotic_label = if_else(is.na(Code_label),if_else(grepl("Monoresistant|MDR|ESBL",Antibiotic), Antibiotic, paste(Antibiotic," Resistance", sep = "")), Code_label)) %>%
+  mutate( CI_upper = if_else( CI_upper>100,100, CI_upper))
+
+
+graph_data_complete_mast1 <- read_csv("8_Vet_AMR_data_and_GLM_predictions_mast_adjusted.csv") %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate,
+    is.na(icon) ~ NA)) %>%
+    mutate(adjusted_signif = if_else(is.na(adjusted_signif),"",adjusted_signif)) %>%
+  mutate(label = paste(label_icon,adjusted_signif, sep=" "))%>%
+  mutate(Year=as.numeric(Year))  %>%
+  mutate(Antibiotic1= str_to_title(Antibiotic)) %>%
+  mutate(Antibiotic = case_when(
+    grepl("Tmpsmx",Antibiotic1) ~ "TMP-SMX",
+    grepl("Penicilline_g",Antibiotic1) ~ "Penicilline G",
+    grepl("Tmp-Smx",Antibiotic1) ~ "TMP-SMX",
+    grepl("Amx_clav",Antibiotic1) ~ "Amoxyclav",
+    .default = Antibiotic1)) 
+
+graph_data_complete_mast <- left_join(graph_data_complete_mast1, EU_CAST, by = "Antibiotic") %>%
+  mutate(Antibiotic_label = if_else(is.na(Code_label),if_else(grepl("Monoresistant|MDR|ESBL",Antibiotic), Antibiotic, paste(Antibiotic," Resistance", sep = "")), Code_label)) %>%
+  mutate( CI_upper = if_else( CI_upper>100,100, CI_upper))
+
+
+```
+
+
+# 9. AMR in Veterinary pathogens
+
+**Contents**
+
+
+9.1 [**Pathogens in cattle**](#paragraph1)    
+  9.1.1 [*Escherichia coli*](#subparagraph1)      
+  9.1.2 [*Mannheimia haemolytica & Pasteurella multocida*](#subparagraph2)         
+9.2 [**Pathogens in chickens**](#paragraph2)      
+  9.2.1 [*Escherichia coli*](#subparagraph3)         
+  9.2.2 [*Enterococcus cecorum*](#subparagraph4)        
+9.3 [**Pathogens in swine**](#paragraph3)      
+  9.3.1 [*Escherichia coli*](#subparagraph5)         
+  9.3.2 [*Staphylococcus hyicus*](#subparagraph6)     
+  9.3.3 [*Streptococcus suis*](#subparagraph7)    
+  9.3.4 [*Pasteurella multocida*](#subparagraph8)     
+  9.3.5 [*Actinobacillus pleuropneumonia*](#subparagraph9)   
+  9.3.6 [*Brachyspira hyodysenteriae*](#subparagraph9)    
+9.4 [**Pathogens of bovine mastitis**](#paragraph4)      
+  9.4.1 [*Escherichia coli* and *Staphylococcus aureus*](#subparagraph11)         
+9.5 [**Recent research highlights**](#paragraph105)    
+  9.5.1 [9.5.1 Antimicrobial Resistance Characterization of Methicillin-Resistant *Staphylococcus aureus* and *Staphylococcus pseudintermedius* Isolates from Clinical Cases in Dogs and Cats in Belgium](#paragraph1051) 
+
+\newpage
+
+At both national and European level, a gap in AMR surveillance in veterinary medicine is evident. Current AMR surveillance efforts are of limited help to veterinary practitioners and policymakers seeking to improve antimicrobial stewardship in animal health.
+
+We therefore include in the BELMAP report data on resistance among pathogens isolated from diseased farm animals. The treatment history of these animals is unknown. The selection of bug-drug combination is inspired by ongoing work to create the European Antimicrobial Resistance Surveillance network in Veterinary medicine [(EARS-Vet)](https://eu-jamrai.eu/surveillance/ears-vet/), whose scope was recently defined by expert opinion. In Belgium, aggregated data was provided by ARSIA, DGZ and MCC Vlaanderen. While awaiting official European breakpoints through EARS-VET, antimicrobial susceptibility testing results were interpreted based on clinical breakpoints from the "Comité de l’Antibiogramme de la Société Française de Microbiologie". The [AMCRA-formularies](https://formularium.amcra.be/) are referred to throughout this chapter to reference antibiotic treatment recommendations - these outline the first, second and third choice antibiotics according to the treatment guidelines per indication and per animal species. 
+
+\FloatBarrier   
+
+## 9.1 Pathogens in cattle{#paragraph1}
+
+### 9.1.1 *Escherichia coli*{#subparagraph1}      
+In cattle, *E. coli* is one of the most common causes of [infectious diarrhoea in calves](https://www.sciencedirect.com/science/article/pii/S0749072008000911), with
+observed pathology varying according to the bacterial strain. Intestinal
+overgrowth of *E. coli* can be associated with diarrhoea and poor digestion
+in cattle. This can be associated with nutritional errors and is more
+often seen in intensively fed [cattle](https://www.mdpi.com/1467-3045/11/2/5). One of the more severe manifestations
+of *E. coli* infections is colisepticaemia, this is most often observed
+in immunocompromised individuals – either in young calves due to
+insufficient colostrum intake and failure of passive immune transfer, or
+in older immunocompromised individuals, that may be suffering from
+severe comorbidities. 
+
+Between 2014 and 2024, 18,739 *E. coli* isolates were
+isolated from the faeces of diseased cattle and tested for antibiotic sensitivity. An increase in resistance is observed  for all 3 reported antibiotics. 
+As was observed in commensal *E. coli* (see section 7.2), antibacterial resistance is less common in *E. coli* isolates
+from diseased adult cattle than from diseased young veal calves. The combination therapy
+of trimethoprim and sulfonamide is the first line in older
+cattle and second line in younger cattle antibiotic recommended
+in the AMCRA-formulary for the treatment of pathogenic *E. coli* causing digestive
+disorders. As shown in Figure 43, the majority of isolates were found
+to be resistant to this combination (1,050/1,654 samples from 2024, 63.5%). By contrast,
+aminoglycosides or colistin are recommended as
+potential secondary treatments of choice, and isolates showed low levels
+of resistance to these antibiotics with an average of 7.2% and 5.0% of the isolates collected throughout 2014–2024 resistant to apramycin and colistin, respectively, although both show evidence of increasing.  Notably,  DGZ consistently observed higher resistance levels than ARSIA (see appendix for full dataset). However, the source of this difference  is unknown, and may be due to differences in the populations sampled (e.g. varying proportions of veal calves) rather than true regional differences, which warrants further investigation.
+
+
+```{r 10.1_Ecoli_cattle, fig.dim=c(10,7), fig.cap="**Figure 43** —  Evolution of resistance (%) to trimethoprim-sulfonamide (TRS, black), colistin (COL, green) and apramycin (APR, blue) in *E. coli* isolated from the faeces of diseased cattle (DGZ data) and all non-mammary diseased bovine samples (ARSIA data). Data source: ARSIA & DGZ "}
+
+cat_ec_data <- graph_data_complete %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+       filter(grepl("cattle_feaces", Source)) %>%
+    #filter(!(Matrix == "Urine")) %>%
+  arrange(Antibiotic)   
+
+cattle_ecoli_graph <- graph_data_complete %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+       filter(grepl("cattle_feaces", Source)) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     grepl("Apramycin",Antibiotic) ~ 15,
+     grepl("Colistin",Antibiotic) ~ 5,
+     grepl("TMP-SMX",Antibiotic) ~ 60)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cat_ec_data$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cat_ec_data$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2025.5), breaks = seq(2014,2024,1))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  
+
+cattle_ecoli_graph
+
+```
+
+\FloatBarrier   
+
+### 9.1.2 *Mannheimia haemolytica & Pasteurella multocida*{#subparagraph2}      
+
+*Mannheimia haemolytica* and *Pasteurella multocida* are both Gram-negative
+bacteria that are commensals of the bovine nasopharyngeal tract,
+and also associated with bovine respiratory disease (BRD). BRD is a
+multifactorial syndrome for which no single pathogen is responsible, but
+rather it results from the interaction of the host’s immune system with
+respiratory pathogens (bacterial, viral, parasitic or fungal) and environmental
+influences (e.g. ammonia, dust, temperature). While it may be
+observed at any age, it is more common in calves, and is observed as a
+herd or group problem. As a multifactorial disease, the implementation of actions
+to reduce predisposing conditions, including potential vaccination
+against contributing viral pathogens, is important for reducing disease
+prevalence and supporting animal welfare. 
+
+Since 2014, *M. haemolytica*
+isolates tested for antibacterial resistance have demonstrated low
+(<10%) prevalence of resistance to florfenicol (Figure 44), the first choice
+treatment according to the guidelines in the AMCRA-formulary.
+Resistance to doxycycline, a second choice treatment option, was low from 2014 to 2017, but it increased significantly to 2019 and has remained high (highest observed value of 33.1% recorded in 2023). The prevalence of resistance to trimethoprim -  sulfonamide combinations has oscillated within the study period, with an average of 8.7% (149/1703 isolates) from 2014-2024.  Lower levels of resistance are seen in the ARSIA data compared to the DGZ levels, particularly for trimethoprim - sulphonamide (2.2% vs 11.5% resistant isolates from 2014-2024), although, as noted for *E. coli*, the cause for these differences warrant further investigation.
+
+
+```{r 10.1_M_haem_cattle, fig.dim=c(10,7), fig.cap="**Figure 44** — Evolution of resistance (%) to florfenicol (FLO, green), trimethoprim-sulfonamide (TRS, black) and doxycycline (DOX, pink) in *M. haemolytica* isolated from diseased cattle. Data source: ARSIA & DGZ"}
+
+cattle_mhaem_dat <- graph_data_complete %>% 
+  filter(grepl ("M. haemolytica", Bacteria )) %>%
+       filter(grepl("pulmonary", Source)) %>%
+  arrange(Antibiotic)   
+
+cattle_mhaem_graph <- graph_data_complete %>%
+  filter(grepl ("M. haemolytica", Bacteria )) %>%
+       filter(grepl("pulmonary", Source)) %>%
+   mutate(y_coord = case_when(
+     grepl("Florfenicol",Antibiotic) ~ 5,
+     grepl("TMP-SMX",Antibiotic) ~ 15,
+     grepl("Doxycycline",Antibiotic) ~ 40)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mhaem_dat$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mhaem_dat$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2025.5), breaks = seq(2014,2024,1))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  
+
+cattle_mhaem_graph
+
+```
+
+
+
+
+For *P. multocida*, resistance to florfenicol and to trimethoprim-sulfonamide are low
+(Figure 45), with resistance to trimethoprim-sulfonamide decreasing until 2019. By contrast, resistance to doxycycline increased until 2020 and has sinced decreased. In *P. multocida*, similar resistance patterns are observed in both ARSIA and DGZ samples for florphenicol (0.8% vs 1.0% in 2024), but variable resistance patterns are observed for trimethoprim-sulfonamide (9.4% of ARSIA samples in 2024 vs 4.1% DGZ). However, again the source of this difference  is unknown, and may be due to differences in the populations sampled (e.g. varying proportions of veal calves) rather than regional differences, and warrants further investigation.
+
+```{r 10.1_pmult_cattle, fig.dim=c(10,7), fig.cap="**Figure 45** — Evolution of resistance (%) to florfenicol (FLO, green), trimethoprim-sulfonamide (TRS, black) and doxycycline (DOX, pink) in *P. multocida* isolated from diseased cattle. **Note y axis scale adjusted 0 - 30% to facilitate pattern visualisation.** Data source: ARSIA & DGZ"}
+
+cattle_pmult<-graph_data_complete %>%
+  filter(grepl ("P. multocida", Bacteria )) %>%
+        filter(grepl("pulmonary", Source))%>%
+  arrange(Antibiotic)
+
+cattle_pmult_graph <- graph_data_complete %>%
+  filter(grepl ("P. multocida", Bacteria )) %>%
+        filter(grepl("pulmonary", Source)) %>%
+   mutate(y_coord = case_when(
+     grepl("Florfenicol",Antibiotic) ~ 1,
+     grepl("TMP-SMX",Antibiotic) ~ 7,
+     grepl("Doxycycline",Antibiotic) ~ 15)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_pmult$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_pmult$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2025.5), breaks = seq(2014,2024,1))+
+    scale_y_continuous(limits = c(-2,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  
+
+cattle_pmult_graph
+
+```
+
+\FloatBarrier   
+
+
+## 9.2 Pathogens in chickens{#paragraph2}   
+### 9.2.1 *Escherichia coli*{#subparagraph3}      
+
+Although many *E. coli* are non-pathogenic, avian pathogenic strains of *E. coli* can cause a variety of symptoms in chickens, varying from localized to
+systemic infections. Together these conditions are known as colibacillosis,
+and represent one of the most common causes of mortality and most
+economically devastating bacterial diseases for poultry farming globally. 
+
+Worryingly, *E. coli* isolated from the internal organs of diseased chickens
+displayed very high prevalence of clinical antimicrobial resistance against all
+tested antibiotics. Figure 46 depicts the prevalence of resistance to the
+recommended antibiotic treatments, with combined trimethophrim - sulfonamide
+representing the recommended first choice and tetracyclines
+as the recommended second line treatment. As the use of aminopenicillins can promote the selection of organisms producing extended-spectrum beta-lactamase, or AmpC, amoxicillin was ranked as a third choice treatment option in the AMCRA-formulary. Notably, although use of extended-spectrum penicillins (e.g. amoxicillin) and tetracyclines in the poultry sector has decreased since 2018 (the first year of species-specific antimicrobial usage data), they are still the first and second most used antimicrobial classes in this sector in terms of treatment days. 
+
+```{r 10.2_Ecoli_poult, fig.dim=c(10,7), fig.cap="**Figure 46** — Evolution of resistance (%) to trimethoprim-sulfonamide (TRS, black), tetracycline (TET, pink) and aminopenicillins (blue) in *E. coli* isolated from inner organs of diseased chickens.  Data source: DGZ"}
+
+poult_ecoli <- graph_data_complete %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+       filter(grepl("poultry_inner_organs", Source)) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxicillin",Antibiotic) ~ 70,
+     grepl("Tetracycline",Antibiotic) ~ 60,
+     grepl("TMP-SMX",Antibiotic) ~ 50)) %>%
+  mutate(Antibiotic = if_else(grepl("Amoxicillin",Antibiotic),"Aminopenicillins",Antibiotic)) %>%
+  arrange(Antibiotic)
+
+poult_ecoli_graph <- graph_data_complete %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+       filter(grepl("poultry_inner_organs", Source)) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxicillin",Antibiotic) ~ 70,
+     grepl("Tetracycline",Antibiotic) ~ 60,
+     grepl("TMP-SMX",Antibiotic) ~ 50)) %>%
+  mutate(Antibiotic = if_else(grepl("Amoxicillin",Antibiotic),"Aminopenicillins",Antibiotic)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(poult_ecoli$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(poult_ecoli$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2025.5), breaks = seq(2014,2024,1))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  
+
+poult_ecoli_graph
+
+```
+
+Very high levels of resistance are consistently observed in all three depicted antibiotics since 2020, with peak resistance to first and second line treatments observed in 2021 (60.2% and 64.7% resistant to trimethoprim-sulfonamide and tetracyclines respectively). Yet overall, the highest levels of resistance is observed against amoxicillin, followed by tetracyclines and trimethoprim-sulfamethoxazole, with a statistically significant increase in the prevalence of resistance over time for the latter two antibiotics, although for trimethoprim sulphonamide this has slowed in the last 5 years. However, such high levels of clinical resistance to trimethoprim-sulfamethoxazole might endanger the therapeutic success when treating
+colibacillosis with a first, second, or third line antibiotic. In terms of co-resistance, tetracyclines, amoxicillin
+and trimethoprim-sulfonamides are known to share the same plasmids.
+Co-selection by the use of one of these antimicrobial classes may therefore
+select for resistance to all of them.
+
+
+\FloatBarrier   
+
+### 9.2.2 *Enterococcus cecorum*{#subparagraph4}     
+
+*Enterococcus cecorum* was initially considered a commensal of the
+gastrointestinal tract of chickens, but in recent decades has emerged
+as a significant cause of poultry morbidity and mortality, particularly
+in broilers. *E. cecorum* has been associated with both acute and chronic
+osteomyelitis, arthritis and septicaemia in adult chickens. 
+
+As very few isolates have been analysed each year, no trend analysis or graphical representation are presented here, but the full dataset can be found in the appendix. AMR testing of *E. cecorum* isolates from the internal organs of diseased
+chickens indicates a consistently extremely high prevalence of resistance to trimethoprim-sulfonamide
+since 2014 (minimum 83.9% (26/31 isolates) in 2016, maximum 100% (27/27 isolates) in 2015). This may result in potential therapeutic failure when using this first line antibiotic to treat *E. cecorum* infections. Resistance to ampicillin has oscillated, with no resistant isolates identified in 2022 or 2024. Resistance
+to doxycycline was stable between 2014–2016, but has increased sharply
+since then. This increase in resistance appears at odds with antimicrobial
+consumption data, which indicate decreasing use of tetracyclines
+(doxycycline and tetracycline, expressed in BD~100~) since 2018 when species-
+specific antibiotic use was first recorded. However, many factors may contribute to this increase in resistance, including for example, co-selection of resistance
+due to the use of other antimicrobial classes, shorter treatment periods, or differences in the usage history of the individual farms sampled.
+
+\FloatBarrier   
+
+## 9.3 Pathogens in swine{#paragraph3}  
+
+\FloatBarrier   
+
+### 9.3.1 *Escherichia coli*{#subparagraph5}      
+
+As in other species, *E. coli* may be present in the gastrointestinal tract of
+healthy pigs, but can also be associated with outbreaks of diarrheal and
+other digestive conditions in farmed pigs. Husbandry and environmental
+conditions are thought to contribute to disease development, such that
+a series of preventative methods, to avoide disease development, are preferred and recommended over a first line antimicrobial therapy.
+However, should preventative methods fail and symptoms arise, the AMCRA-formulary 
+recommends second and third choice antimicrobials – including,
+among others, apramycin and colistin. As colistin is listed as a WHO
+Critically Important Antimicrobial (CIA), it should not be selected as a
+first line antimicrobial in veterinary medicine.
+
+Figures 47 and 48 show
+the recorded prevalence of resistance to apramycin and colistin, where
+we see low and stable prevalence of resistance to colistin (<10% throughout study period), and low but increasing resistance to apramycin (<5% throughout study period).
+Resistance to amoxicillin is very or extremely high across the study period (73% in 2024, minimum 65.9% (162/242 isolates) in 2021, maximum 81.3% (334/411 isolates) in 2017), and stable when considering data from the entire study period, although lower rates are observed in the last 5 years. Amoxicillin  is not proposed as therapy due to the high resistance of
+*E. coli* to aminopenicillins and the selective pressure exerted by the use of those
+molecules towards the selection of ESBL-producing *E. coli*.
+.
+
+```{r 10.3_Ecoli_swine, fig.dim=c(10,7), fig.cap="**Figure 47** — Evolution of resistance (%) to Aminopenicillins (dark blue), colistin (COL, green) and apramycin (APR, light blue) in *E. coli*  isolated from faeces of diseased swine.  Data source: DGZ"}
+
+swine_ecoli<- graph_data_complete %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+    filter(!grepl ("hemo", Bacteria )) %>%
+       filter(grepl("Swine_feaces", Source)) %>%
+   mutate(y_coord = case_when(
+     grepl("Apramycin",Antibiotic) ~ 5,
+     grepl("Colistin",Antibiotic) ~ 15,
+     grepl("Amoxicillin",Antibiotic) ~ 70)) %>%
+  arrange(Antibiotic)
+
+swine_ecoli_graph <- graph_data_complete %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+    filter(!grepl ("hemo", Bacteria )) %>%
+       filter(grepl("Swine_feaces", Source)) %>%
+   mutate(y_coord = case_when(
+     grepl("Apramycin",Antibiotic) ~ 5,
+     grepl("Colistin",Antibiotic) ~ 15,
+     grepl("Amoxicillin",Antibiotic) ~ 70)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_ecoli$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_ecoli$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2026), breaks = seq(2014,2024,1))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  
+
+swine_ecoli_graph
+
+```
+
+\FloatBarrier
+
+Hemolytic *E. coli* causes diarrhoea in neonatal pigs and diarrhoea and
+oedema disease in weaned pigs. Effective prevention and rapid treatment
+is essential as gastrointestinal disruption as a neonate can have dramatic
+impacts on overall production. Again, preventative methods to
+optimize hygiene and husbandry, as well as a maternal vaccination, are
+preferred to responsive antimicrobial therapy – thus the AMCRA-formulary does not
+describe a first choice antibiotic. However, if such mechanisms fail and
+the conditions arise then antimicrobials such as apramycin and colistin
+can serve as second line therapeutic options. Due to a high degree of
+observed resistance to trimethoprim-sulfonamides and tetracyclines,
+these molecules are classified as third choice. Again, use of amoxicillin is
+not recommended, and the rate of resistance of
+*E. coli* isolates to amoxicillin remains extremely high (Figure 48). While
+resistance to colistin and apramycin has fluctuated until 2019, both show increases in the last 5 years with apramycin resistance increasing from 1.9% in 2019 to 12.4% in 2024, while colistin resistance jumped from 6.7% in 2023 to 24% in 2024.
+
+```{r 10.3_hemEcoli_swine, fig.dim=c(10,7), fig.cap="**Figure 48** — Evolution of resistance (%) to amoxicillin (AMO, dark blue), colistin (COL, green) and apramycin (APR, light blue) in hemolytic *E. coli* isolated from faeces of diseased swine. Of note, pre-2017 the resistance to amoxcillin was based on resistance to ampicillin. Data source: DGZ"}
+
+
+swine_hemoecoli <- graph_data_complete %>%
+  filter(grepl ("hemolytic E. coli", Bacteria )) %>%
+       filter(grepl("Swine_feaces", Source)) %>%
+   mutate(y_coord = case_when(
+     grepl("Apramycin",Antibiotic) ~ 5,
+     grepl("Colistin",Antibiotic) ~ 15,
+     grepl("Amoxicillin",Antibiotic) ~ 70)) %>%
+  arrange(Antibiotic)
+
+swine_hemoecoli_graph <- graph_data_complete %>%
+  filter(grepl ("hemolytic E. coli", Bacteria )) %>%
+       filter(grepl("Swine_feaces", Source)) %>%
+   mutate(y_coord = case_when(
+     grepl("Apramycin",Antibiotic) ~ 5,
+     grepl("Colistin",Antibiotic) ~ 15,
+     grepl("Amoxicillin",Antibiotic) ~ 70)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_hemoecoli$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_hemoecoli$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2026), breaks = seq(2014,2024,1))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()   
+
+swine_hemoecoli_graph
+
+```
+
+\FloatBarrier
+
+### 9.3.2 *Staphylococcus hyicus*{#subparagraph6}    
+
+*Staphylococcus hyicus* can be a normal inhabitant of porcine skin, but
+when toxin-producing strains penetrate the skin they can cause exudative
+epidermitis (Greasy Pig Disease). With very few isolates analysed each year, no trend analysis or graphical representation are presented here, but the full dataset can be found in the appendix. In addition to the small sample size, as *S. hyicus* is generally associated with porcine skin
+infections, it should be considered that it remains unclear how accurately the resistance profile
+of *S. hyicus* strains isolated from porcine blood (presented here) may represent *S. hyicus*
+present in skin lesions.
+
+Narrow-spectrum penicillins remain the first choice in the treatment of staphylococcal infections in swine. The AMCRA-formulary recommends benzylpenicillin as the first choice antimicrobial for treating exudative epidermitis. Nonetheless, their use is generally marginal in the total antibiotic use in pigs. Since 2015, we consistently observe very to extremely high resistance to benzylpenicillin (91.7% (11/12 isolates) in 2024, minimum 55% (11/20 isolates) in 2019, maximum 95.8% (23/24 isolates) in 2021). Similarly, high or very high resistance is observed most years for tetracyclines (25% (3/12 isolates) in 2024, minimum 20% (2/10 isolates) in 2022, maximum 85.7% (12/14 isolates) in 2016), such that tetracyclines are third choice for treating  *S. hyicus* skin infections. Resistance to trimethoprim-sulfonamide, one of the recommended second choice antibiotics for *S. hyicus* causing skin infections, is generally lower (8.3% (1/12 isolates) in 2024, minimum 0% (0/10 isolates) in 2022, maximum 35.7% (5/14 isolates) in 2016).
+
+
+\FloatBarrier   
+
+### 9.3.3 *Streptococcus suis*{#subparagraph7}    
+
+*Streptococcus suis* is a common commensal of the nasopharynx but, often
+in association with highly stressful conditions, can cause sepsis and
+meningoencephalitis, primarily in piglets after weaning. As with other
+multifactorial conditions, preventative measures such as improved
+husbandry and reducing stress can be important to reducing disease
+development. However, in the face of clinical symptoms rapid treatment
+is essential. 
+
+Figure 49 indicates the results of clinical resistance testing
+of *S. suis* from the internal organs of diseased pigs. Resistance to
+benzylpenicillin and amoxicillin is historically very low to low, which is in line with
+the AMCRA-formulary’s recommendation of benzylpenicillin as the first choice antimicrobial.
+Prevalence of resistance to trimethoprim-sulfonamide in *S. suis* is higher but decreasing across the study period,  and trimethoprim-sulfonamides remain one of the recommended
+second choice treatments for generalized infections with streptococci.
+
+
+```{r 10.3_Ssuis_swine, fig.dim=c(10,7), fig.cap="**Figure 49** — Evolution of resistance (%) to benzylpenicillin (BEN, light blue), trimethoprim-sulfonamide (TRS, black) and amoxicillin (AMO, dark blue) in *S. suis* isolated from inner organs of diseased swine. Data source: DGZ"}
+
+
+swine_ssuis <- graph_data_complete %>%
+  filter(grepl ("S. suis", Bacteria )) %>%
+       filter(grepl("Swine_inner_organs", Source)) %>%
+    mutate(y_coord = case_when(
+     grepl("Amoxicillin",Antibiotic) ~ 5,
+     grepl("Benzylpenicilline",Antibiotic) ~ 12,
+     grepl("TMP-SMX",Antibiotic) ~ 25)) %>%
+  arrange(Antibiotic)
+
+
+swine_ssuis_graph <- graph_data_complete %>%
+  filter(grepl ("S. suis", Bacteria )) %>%
+       filter(grepl("Swine_inner_organs", Source)) %>%
+    mutate(y_coord = case_when(
+     grepl("Amoxicillin",Antibiotic) ~ 5,
+     grepl("Benzylpenicilline",Antibiotic) ~ 12,
+     grepl("TMP-SMX",Antibiotic) ~ 25)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_ssuis$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_ssuis$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2026), breaks = seq(2014,2024,1))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  
+
+swine_ssuis_graph
+
+```
+
+\FloatBarrier   
+
+### 9.3.4 *Pasteurella multocida*{#subparagraph8}    
+
+*Pasteurella multocida* causes progressive atrophic rhinitis in pigs. *P. multocida* infections can lead to lung damage, pneumonia and growth retardation
+among other lesions. First line antibiotic therapy is not recommended,
+as preventative strategies (primarily vaccination) are preferred
+to prevent and limit the disease at the farm level. If an antimicrobial
+therapy has to be applied, florfenicol
+and trimetophrim-sulfametoxazole are recommended as second line options. 
+
+As seen in
+Figure 50, *P. multocida* isolated from the internal organs of diseased swine has retained very low levels of resistance to florfenicol over
+the study period while clinical resistance to trimethoprim-sulfonamide has decreased
+significantly over time, to 4.7% in 2024. The use of benzylpenicillin is less recommended
+due to the selective pressure exerted towards the development
+of ESBL-producing bacteria, furthermore we see that the clinical resistance to
+benzylpenicillin in *P. multocida* has increased significantly, with a notable peak in 2024 (79.8% (103/129 isolates)). 
+
+
+
+```{r 10.3_pmult_swine, fig.dim=c(10,7), fig.cap="**Figure 50** — Evolution of resistance (%) to florfenicol (FLO, green), trimethoprim-sulfonamide (TRS, black) and benzylpenicillin (BEN, blue) in *P. multocida* isolated from inner organs of diseased swine. Data source: DGZ"}
+
+swine_pmult <- graph_data_complete %>%
+  filter(grepl ("P. multocida", Bacteria )) %>%
+       filter(grepl("Swine_inner_organs", Source)) %>%
+    mutate(y_coord = case_when(
+     grepl("Florfenicol",Antibiotic) ~ 10,
+     grepl("Benzylpenicilline",Antibiotic) ~ 40,
+     grepl("TMP-SMX",Antibiotic) ~ 20)) %>%
+  arrange(Antibiotic)
+
+
+swine_pmult_graph <- graph_data_complete %>%
+  filter(grepl ("P. multocida", Bacteria )) %>%
+       filter(grepl("Swine_inner_organs", Source)) %>%
+    mutate(y_coord = case_when(
+     grepl("Florfenicol",Antibiotic) ~ 10,
+     grepl("Benzylpenicilline",Antibiotic) ~ 40,
+     grepl("TMP-SMX",Antibiotic) ~ 20)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.4)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_pmult$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_pmult$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2026), breaks = seq(2014,2024,1))+
+    scale_y_continuous(limits = c(-5,120), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  
+
+swine_pmult_graph
+
+```
+
+
+\FloatBarrier   
+
+### 9.3.5 *Actinobacillus pleuropneumoniae*{#subparagraph9}     
+
+*Actinobacillus pleuropneumoniae* causes a range of respiratory conditions,
+ranging from acute death to haemorrhagic necrotizing pneumonia and fibrinous pleuritis,
+dyspnoea and chronic pulmonary abscesses. First choice antimicrobials
+include trimethoprim-sulfonamide, benzylpenicillin and florfenicol, selected not only for
+their effective activity against *Actinobacillus* but also their successful distribution
+across pulmonary tissue. 
+
+Similar to that observed in *P. multocida*,
+clinical resistance to benzylpenicillin in *A. pleuropneumoniae* isolated
+from the internal organs of diseased swine has increased significantly, more than doubling
+between 2018 and 2024 (39.3% (88/224 isolates) in 2018 to 89.0% (129/145 isolates) in 2024). This might compromise the use of benzylpenicillin
+as a first choice antibiotic for treating pleuropneumonia caused by
+*A. pleuropneumoniae*. Yet, resistance to trimethoprim-sulfonamide and florfenicol, also
+both first choice antibiotics, is low (<10%, trimethoprim-sulfonamide) or very low (0.1-1%, florfenicol), making them both acceptable alternatives for benzylpenicillin.
+
+
+```{r 10.3_apleu_swine, fig.dim=c(10,7), fig.cap="**Figure 51** — Evolution of resistance (%) to florfenicol (FLO, green), trimethoprim-sulfonamide (TRS, black) and benzylpenicillin (BEN, blue) in *A. pleuropneumoniae* isolated from inner organs of diseased swine. Data source: DGZ"}
+
+swine_apleu <- graph_data_complete %>%
+  filter(grepl ("A. pleuropneumoniae", Bacteria )) %>%
+       filter(grepl("Swine_inner_organs", Source)) %>%
+    mutate(y_coord = case_when(
+     grepl("Florfenicol",Antibiotic) ~ 5,
+     grepl("Benzylpenicilline",Antibiotic) ~ 40,
+     grepl("TMP-SMX",Antibiotic) ~ 20))%>%
+  arrange(Antibiotic)
+
+
+swine_apleu_graph <- graph_data_complete %>%
+  filter(grepl ("A. pleuropneumoniae", Bacteria )) %>%
+       filter(grepl("Swine_inner_organs", Source)) %>%
+    mutate(y_coord = case_when(
+     grepl("Florfenicol",Antibiotic) ~ 5,
+     grepl("Benzylpenicilline",Antibiotic) ~ 40,
+     grepl("TMP-SMX",Antibiotic) ~ 20)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.4)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_apleu$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(swine_apleu$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2026), breaks = seq(2014,2024,1))+
+    scale_y_continuous(limits = c(-5,135), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  
+
+swine_apleu_graph
+
+```
+
+
+\FloatBarrier   
+
+
+### 9.3.6 *Brachyspira hyodysenteriae*{#subparagraph10}    
+
+Swine dysentery (SD) is caused by a small, spiral shaped bacterium called
+*Brachyspira hyodysenteriae*. Pigs of all ages can be affected, showing watery,
+haemorrhagic diarrhoea, reduced body condition and dehydration.
+The Brachyspira can survive in manure and rodent hosts, often causing
+repeated waves of infection on affected farms. 
+
+The antimicrobial susceptibility
+of this bacteria against the recommended first line antimicrobials,
+pleuromutilins, has been monitored since 2014. As very few isolates were analysed each year (range 10-87), no trend analysis or graphical representation are presented here, but the full dataset can be found in the appendix. The observed rate of resistance against both pleuromutilin molecules fluctuates between very high (50-70%) to extremely high (>70%) throughout the study period. With very high prevalence of resistance against
+the second choice antimicrobial (lincomycin), and nearly 100% resistance
+against the recommended third choice (tylosin), a combination of
+tiamulin- doxycycline may be associated with beneficial effects. A [recent study](https://doi.org/10.1128/spectrum.04123-22) found 77% of 92 *B. hyodysenteriae* isolates from Belgian farms were multidrug resistant, and illustrated the potential sequencing-based workflows to speed up swine dysentery diagnostics and support effective antimicrobial treatments.
+
+
+\FloatBarrier   
+
+
+## 9.4 Pathogens of bovine mastitis{#paragraph4}  
+### 9.4.1 *Escherichia coli* and *Staphylococcus aureus*{#subparagraph11}      
+
+Mastitis describes the inflammation of the mammary tissue (udder),
+most often in response to bacterial intramammary infection. Mastitis
+symptoms can range from subclinical (no clinical symptoms but detectable
+increased numbers of somatic cells in milk samples) to chronic or acute,
+local or systemic symptoms. Bovine mastitis is most commonly observed
+in early lactation, and is frequently caused by *E. coli* or *S. aureus* infections.
+Since the cure rate of mild and moderate mastitis (milk and udder
+symptoms only) caused by gram-negative coliforms is little influenced by
+the administration of antibiotics, no first choice of topical antibiotic is
+suggested in the AMCRA-formulary. By contrast, cases of severe mastitis
+(milk and udder abnormalities with symptoms of generalized disease)
+should be immediately treated with antimicrobials. The AMCRA-formulary recommends
+trimethoprim-sulfonamide or the first generation cephalosporins, cefalexin or cefazoline, as
+first choice antimicrobials. 
+
+As shown in Figure 52, occurrence of clinical
+resistance of *E. coli* isolated from mammary samples of diseased cattle is
+most common for trimethoprim-sulfonamide (10.9% (127/1169) in 2024, minimum 7.3% (82/1110) in 2017, maximum 12.1% (82/678) in 2022), with a significant increase observed when considering all samples and samples only from clinical mastitis. Trimethoprim-sulfonamide is also the most common resistance observed in subclinical cases (Figure 52B).  Resistance
+to amoxicillin - clavulanic acid (recommended as an intramammary
+(local) preparation as a second choice antimicrobial) increased over the
+study period when considering both all isolates and only isolates from clinical cases. 
+
+
+```{r 10.4_Ecoli_mast, fig.dim=c(10,7), fig.cap="**Figure 52** — Evolution of resistance (%) to trimethoprim-sulfonamide (TRS, black), amoxicillin - clavulanic acid (AMC, blue), cefazoline (CZO, orange) and cefalexin (CLE, peach), in *E. coli* isolated from A) all samples (Data source:MCC and ARSIA), B) clinical mastitis cases (Data source:MCC) and C) subclinical mastitis cases (Data source:MCC). **Note y axis scale adjusted 0 - 30% to facilitate pattern visualisation.**"}
+
+cattle_mast_ecoli <- graph_data_complete_mast %>%
+  filter(grepl("Cattle_udder",category)) %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+        grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+  arrange(Antibiotic)
+
+
+cattle_mast_ecoli_graph <- graph_data_complete_mast %>%
+  filter(grepl("Cattle_udder",category)) %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+        grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_ecoli$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_ecoli$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2018,2025.5), breaks = seq(2019,2024,1))+
+    scale_y_continuous(limits = c(0,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance", fill = "", colour = "")&
+    moiras_graph_theme()  
+
+
+
+cattle_mast_ecoli_clin<- graph_data_complete_mast %>%
+  filter(grepl("Clinical",category)) %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+        grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+  arrange(Antibiotic)
+
+
+cattle_mast_ecoli_clin_graph <- graph_data_complete_mast %>%
+  filter(grepl("Clinical",category)) %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+        grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_ecoli_clin$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_ecoli_clin$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2018,2025.5), breaks = seq(2019,2024,1))+
+    scale_y_continuous(limits = c(0,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance", fill = "", colour = "")&
+
+    moiras_graph_theme()  +
+      theme(legend.position = "none",
+            axis.text.x = element_text(size = 14))
+
+
+cattle_mast_ecoli_subclin <- graph_data_complete_mast %>%
+  filter(grepl("Subclinical",category)) %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+    grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+  arrange(Antibiotic)
+
+
+cattle_mast_ecoli_subclin_graph <- graph_data_complete_mast %>%
+  filter(grepl("Subclinical",category)) %>%
+  filter(grepl ("E. coli", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+    grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_ecoli_subclin$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_ecoli_subclin$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2018,2025.5), breaks = seq(2019,2024,1))+
+    scale_y_continuous(limits = c(0,30), breaks = seq(0,30,15))+
+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  +
+    theme(legend.position = "none",
+            axis.text.x = element_text(size = 14))
+
+
+
+
+
+
+
+cattle_mast_ecoli_graph + cattle_mast_ecoli_clin_graph + cattle_mast_ecoli_subclin_graph +
+  plot_annotation(tag_levels = "A") + plot_layout(widths = c(2,1,1)) 
+
+```
+
+
+As shown in Figure 53, *S. aureus* isolated from diseased cattle udders,
+displayed only low levels of resistance to first choice antimicrobials
+trimethoprim-sulfonamide and cefalexin throughout the study period. By contrast,
+resistance to penicillin G has shown moderate (10-20%) resistant rates, but is decreasing when considering both all samples and isolates from clinical cases.
+
+
+```{r 10.4_saur_mast, fig.dim=c(10,7), fig.cap="**Figure 53** — Evolution of resistance (%) to trimethoprim-sulfonamide (TRS, black), cefalexin (CLE, peach), cefazoline (CZO, orange) and penicillin G (PEG, blue) in *S. aureus* isolated from A) all samples (Data source:MCC and ARSIA), B) clinical mastitis cases (Data source:MCC) and C) subclinical mastitis cases (Data source:MCC). **Note y-axis scale adjusted 0 - 30% to facilitate pattern visualisation.**"}
+
+cattle_mast_staur <- graph_data_complete_mast %>%
+  filter(grepl("Cattle_udder",category)) %>%
+  filter(grepl ("S. aureus", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+        grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+  arrange(Antibiotic)
+
+cattle_mast_staur_graph <- graph_data_complete_mast %>%
+  filter(grepl("Cattle_udder",category)) %>%
+  filter(grepl ("S. aureus", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+        grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_staur$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_staur$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2018,2025.5), breaks = seq(2019,2024,1))+
+    scale_y_continuous(limits = c(0,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance", fill = "", colour = "")&
+    moiras_graph_theme()  +
+      theme(legend.text =  element_text(size = 8))
+
+
+
+
+cattle_mast_staur_clin_graph <- graph_data_complete_mast %>%
+  filter(grepl("Clinical",category)) %>%
+  filter(grepl ("S. aureus", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+        grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_staur$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_staur$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2018,2025.5), breaks = seq(2019,2024,1))+
+    scale_y_continuous(limits = c(0,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme()  +
+      theme(legend.position = "none",
+            axis.text.x = element_text(size = 14))
+
+cattle_mast_staur_subclin_graph <- graph_data_complete_mast %>%
+  filter(grepl("Subclinical",category)) %>%
+  filter(grepl ("S. aureus", Bacteria )) %>%
+     mutate(y_coord = case_when(
+     grepl("Amoxyclav",Antibiotic) ~ 6,
+    grepl("Cefazoline",Antibiotic) ~ 4,
+     grepl("Cefalexine",Antibiotic) ~ 2,
+     grepl("TMP-SMX",Antibiotic) ~ 10,
+    grepl("Penicilline G", Antibiotic) ~ 12)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", width = 0.5)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_staur$Antibiotic_label ) )+
+    scale_colour_manual(values = BELMAP_Vet_AntiB_colourscheme, labels = unique(cattle_mast_staur$Antibiotic_label ))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2018,2025.5), breaks = seq(2019,2024,1))+
+    scale_y_continuous(limits = c(0,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2025, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance", fill = "", colour = "")&
+    moiras_graph_theme()  +
+      theme(legend.position = "none",
+            axis.text.x = element_text(size = 14))
+
+
+
+
+
+
+
+cattle_mast_staur_graph + cattle_mast_staur_clin_graph + cattle_mast_staur_subclin_graph +
+  plot_annotation(tag_levels = "A") + plot_layout(widths = c(2,1,1)) 
+
+
+```
+
+\FloatBarrier
+
+## 9.5 Recent research highlights {#paragraph105}    
+### 9.5.1 Antimicrobial Resistance Characterization of Methicillin-Resistant *Staphylococcus aureus* and *Staphylococcus pseudintermedius* Isolates from Clinical Cases in Dogs and Cats in Belgium {#paragraph1051}    
+[Dewulf et al. (2025) *antibiotics*](https://www.mdpi.com/2079-6382/14/7/631). 
+
+**Background and objectives:**    
+Methicillin-resistant *Staphylococcus aureus* (MRSA) and methicillin-resistant *Staphylococcus pseudintermedius* (MRSP) represent important antimicrobial resistance threats related to companion animals, which can directly or indirectly lead to adverse
+health effects in humans and animals living in close contact. Characterizing the phenotypic
+resistance of MRSA and MRSP to a panel of antimicrobials relevant to both veterinary and
+human medicine is crucial within a “One Health” framework.     
+**Methods:**    
+In this study, a
+total of 79 presumptive MRSA isolates (34 from cats, 45 from dogs) and 110 presumptive
+MRSP isolates (105 from dogs, 5 from cats) from clinical cases were analysed. Real-time
+PCR was used to detect the presence of *mecA* and *mecC* genes, and susceptibility testing
+was performed using the Sensititre EUST2 panel.     
+**Results:**    
+Most of the isolates (88.9%,
+168/189) were positive for the *mecA* gene, while a minority (1.1%, 2/189) were *mecC*-positive
+(2 MRSA, 1 dog, 1 cat). MRSP isolates exhibited acquired resistance to a broader range of antibiotics
+compared to MRSA strains. Furthermore, several isolates demonstrated acquired
+resistance to antibiotics considered critically important for human medicine. Resistance
+to vancomycin was found in an MRSP isolate from a dog, and resistance to linezolid in
+an MRSP isolate from a cat. This study reveals that 83.3% (30/36) of MRSA isolates from
+dogs and 89.3% (25/28) from cats were multidrug-resistant organisms, while MRSP isolates
+exhibited multidrug resistance in 99% (101/102) of cases for dogs and 100% (4/4) for cats.    
+**Conclusions:**    
+The extremely high level of multidrug resistance, with some isolates resistant
+to critically important antibiotics used in human medicine, highlight the importance of
+monitoring antimicrobial susceptibility in MRSA and MRSP isolates collected from cats
+and dogs in a One Health perspective.
+For more details read the full manuscript in [*Antibiotics*](https://www.mdpi.com/2079-6382/14/7/631).

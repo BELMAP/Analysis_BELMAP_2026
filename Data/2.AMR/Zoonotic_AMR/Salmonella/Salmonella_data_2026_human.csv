@@ -1,0 +1,57 @@
+Year;Sample_size;Number_resistant;Source;Antibiotic;S.Species
+2014;468;12;human;Cipofloxacin;Salmonella Typhimurium
+2015;485;45;human;Cipofloxacin;Salmonella Typhimurium
+2016;455;34;human;Cipofloxacin;Salmonella Typhimurium
+2017;502;94;human;Cipofloxacin;Salmonella Typhimurium
+2018;464;52;human;Cipofloxacin;Salmonella Typhimurium
+2019;427;46;human;Cipofloxacin;Salmonella Typhimurium
+2020;325;42;human;Cipofloxacin;Salmonella Typhimurium
+2021;378;52;human;Cipofloxacin;Salmonella Typhimurium
+2022;337;44;human;Cipofloxacin;Salmonella Typhimurium
+2023;68;10;human;Cipofloxacin;Salmonella Typhimurium
+2024;101;17;human;Cipofloxacin;Salmonella Typhimurium
+2025;114;17;human;Cipofloxacin;Salmonella Typhimurium
+2018;40;6;human;Cipofloxacin;Salmonella derby
+2019;33;1;human;Cipofloxacin;Salmonella derby
+2020;37;0;human;Cipofloxacin;Salmonella derby
+2021;27;1;human;Cipofloxacin;Salmonella derby
+2022;20;0;human;Cipofloxacin;Salmonella derby
+2023;31;0;human;Cipofloxacin;Salmonella derby
+2024;20;2;human;Cipofloxacin;Salmonella derby
+2025;28;0;human;Cipofloxacin;Salmonella derby
+2014;274;55;human;Cipofloxacin;Salmonella Enteritidis
+2015;285;35;human;Cipofloxacin;Salmonella Enteritidis
+2016;287;48;human;Cipofloxacin;Salmonella Enteritidis
+2017;281;70;human;Cipofloxacin;Salmonella Enteritidis
+2018;191;51;human;Cipofloxacin;Salmonella Enteritidis
+2019;254;82;human;Cipofloxacin;Salmonella Enteritidis
+2020;183;48;human;Cipofloxacin;Salmonella Enteritidis
+2021;255;27;human;Cipofloxacin;Salmonella Enteritidis
+2022;366;69;human;Cipofloxacin;Salmonella Enteritidis
+2023;66;19;human;Cipofloxacin;Salmonella Enteritidis
+2024;117;33;human;Cipofloxacin;Salmonella Enteritidis
+2025;163;40;human;Cipofloxacin;Salmonella Enteritidis
+2014;55;15;human;Cipofloxacin;Salmonella Infantis
+2015;67;8;human;Cipofloxacin;Salmonella Infantis
+2016;63;18;human;Cipofloxacin;Salmonella Infantis
+2017;44;19;human;Cipofloxacin;Salmonella Infantis
+2018;55;27;human;Cipofloxacin;Salmonella Infantis
+2019;58;23;human;Cipofloxacin;Salmonella Infantis
+2020;44;29;human;Cipofloxacin;Salmonella Infantis
+2021;47;21;human;Cipofloxacin;Salmonella Infantis
+2022;33;20;human;Cipofloxacin;Salmonella Infantis
+2023;41;11;human;Cipofloxacin;Salmonella Infantis
+2024;53;21;human;Cipofloxacin;Salmonella Infantis
+2025;27;16;human;Cipofloxacin;Salmonella Infantis
+2014;NA;NA;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2015;NA;NA;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2016;NA;NA;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2017;13;4;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2018;30;8;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2019;25;6;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2020;15;1;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2021;12;1;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2022;13;1;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2023;11;3;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2024;20;3;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2025;24;2;human;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,

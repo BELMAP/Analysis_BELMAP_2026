@@ -1,0 +1,6 @@
+Year;Year_simple;Sample_size;Year_recent;fit;Percent_resistant_predict;CI_upper;CI_lower;p.value;icon;signif_level_raw;recent_years_sign;category
+2021;0;200;NA;202,762297703743;101,3811488518716;182,941340811264;56,1826938457232;0,0627773381799747;oscilate;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Ciprofloxacin
+2022;1;200;NA;190,621942367610;95,3109711838052;161,303632796223;56,3172761240678;0,0627773381799747;oscilate;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Ciprofloxacin
+2023;2;200;NA;179,208488577557;89,6042442887787;142,260950473384;56,4379794163212;0,0627773381799747;oscilate;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Ciprofloxacin
+2024;3;200;NA;168,478413237014;84,2392066185070;125,513099621790;56,5378749556715;0,0627773381799747;oscilate;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Ciprofloxacin
+2025;4;200;NA;158,390799186824;79,1953995934118;110,801596431786;56,6048822285827;0,0627773381799747;oscilate;NA;Non;Veal_calf_caecum_Campylobacter jejuni_Ciprofloxacin

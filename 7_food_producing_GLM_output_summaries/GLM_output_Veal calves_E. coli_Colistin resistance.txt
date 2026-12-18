@@ -1,0 +1,150 @@
+====================================================
+Analysis for AMR Veterinary pathogens for: Veal calves_E. coli_Colistin resistance
+====================================================
+Check if last 5 years significant in Poisson
+Length  Class   Mode 
+     0   NULL   NULL 
+NULL
+
+Check if last 5 years significant in Negative Binomial
+Length  Class   Mode 
+     0   NULL   NULL 
+NULL
+
+SELECTED MODEL----------------------------
+
+Call:  glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+(Intercept)  Year_simple  
+    -2.6093      -0.2007  
+
+Degrees of Freedom: 14 Total (i.e. Null);  13 Residual
+Null Deviance:	    46.51 
+Residual Deviance: 13.5 	AIC: 59.67
+
+MODEL SUMMARY----------------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -2.60927    0.20981 -12.436  < 2e-16 ***
+Year_simple -0.20075    0.03846  -5.219  1.8e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 46.511  on 14  degrees of freedom
+Residual deviance: 13.503  on 13  degrees of freedom
+AIC: 59.666
+
+Number of Fisher Scoring iterations: 5
+
+
+TESTS FOR DISPERSION--------------------
+Dispersion parameter = 0.999109017263024 (>1 indicates overdispersion)
+
+Overdispersion test:
+
+	Overdispersion test
+
+data:  poisson_model
+z = -1.044, p-value = 0.8518
+alternative hypothesis: true dispersion is greater than 1
+sample estimates:
+dispersion 
+ 0.7878583 
+
+
+Underdispersion test:
+
+	Underdispersion test
+
+data:  poisson_model
+z = -1.044, p-value = 0.1482
+alternative hypothesis: true dispersion is less than 1
+sample estimates:
+dispersion 
+ 0.7878583 
+
+
+MODEL COMPARISON: POISSON VS NEGATIVE BINOMIAL--------------------
+Likelihood ratio test:
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size))
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size))
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   2 -27.833                    
+2   3 -27.833  1 5e-04     0.9825
+
+AIC Poisson: 60.6656680266995
+AIC NB: 63.8479675575456
+Delta AIC: 3.1822995308461
+
+POISSON MODEL--------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -2.60927    0.20981 -12.436  < 2e-16 ***
+Year_simple -0.20075    0.03846  -5.219  1.8e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 46.511  on 14  degrees of freedom
+Residual deviance: 13.503  on 13  degrees of freedom
+AIC: 59.666
+
+Number of Fisher Scoring iterations: 5
+
+
+NEGATIVE BINOMIAL MODEL--------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 43022.88395, link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -2.60927    0.20983 -12.435  < 2e-16 ***
+Year_simple -0.20074    0.03846  -5.219  1.8e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(43022.88) family taken to be 1)
+
+    Null deviance: 46.507  on 14  degrees of freedom
+Residual deviance: 13.502  on 13  degrees of freedom
+AIC: 61.666
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  43023 
+          Std. Err.:  1067414 
+Warning while fitting theta: iteration limit reached 
+
+ 2 x log-likelihood:  -55.666 
+
+ZERO INFLATION CHECK--------------------
+
+Poisson ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 2"       "  Predicted zeros: 2"       "            Ratio: 1.00"   
+[6] ""                          
+
+NB ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 2"       "  Predicted zeros: 2"       "            Ratio: 0.94"   
+[6] ""                          
+
+

@@ -1,0 +1,6 @@
+Year;Year_simple;Sample_size;Year_recent;fit;Percent_resistant_predict;CI_upper;CI_lower;p.value;icon;signif_level_raw;recent_years_sign;category
+2021;0;200;NA;5,78640208906792;2,89320104453396;94,8854392912633;0,0882180906429458;0,731709270432918;oscilate;NA;Non;Pork_caecum_Campylobacter coli_Gentamicin
+2022;1;200;NA;5,40505806782464;2,70252903391232;60,3464642847171;0,1210288500860644;0,731709270432918;oscilate;NA;Non;Pork_caecum_Campylobacter coli_Gentamicin
+2023;2;200;NA;5,04884594379479;2,52442297189740;38,4383486727446;0,1657904556540422;0,731709270432918;oscilate;NA;Non;Pork_caecum_Campylobacter coli_Gentamicin
+2024;3;200;NA;4,71610943754992;2,35805471877496;24,5393041078491;0,2265924914699724;0,731709270432918;oscilate;NA;Non;Pork_caecum_Campylobacter coli_Gentamicin
+2025;4;200;NA;4,40530142423601;2,20265071211800;15,7223190357244;0,3085848944147459;0,731709270432918;oscilate;NA;Non;Pork_caecum_Campylobacter coli_Gentamicin

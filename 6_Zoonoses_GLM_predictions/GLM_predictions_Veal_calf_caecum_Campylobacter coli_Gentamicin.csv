@@ -1,0 +1,6 @@
+Year;Year_simple;Sample_size;Year_recent;fit;Percent_resistant_predict;CI_upper;CI_lower;p.value;icon;signif_level_raw;recent_years_sign;category
+2021;0;200;NA;60,0844545154295;30,0422272577148;158,4135335203052;5,69733783817463;0,373299597969605;oscilate;NA;Non;Veal_calf_caecum_Campylobacter coli_Gentamicin
+2022;1;200;NA;55,2859257251586;27,6429628625793;121,6537066040389;6,28121754077792;0,373299597969605;oscilate;NA;Non;Veal_calf_caecum_Campylobacter coli_Gentamicin
+2023;2;200;NA;50,8706221590619;25,4353110795310;93,4877204949696;6,92021418735226;0,373299597969605;oscilate;NA;Non;Veal_calf_caecum_Campylobacter coli_Gentamicin
+2024;3;200;NA;46,8079382755532;23,4039691377766;71,9155043636034;7,61651852752930;0,373299597969605;oscilate;NA;Non;Veal_calf_caecum_Campylobacter coli_Gentamicin
+2025;4;200;NA;43,0697127854510;21,5348563927255;55,4087999826291;8,36960988147547;0,373299597969605;oscilate;NA;Non;Veal_calf_caecum_Campylobacter coli_Gentamicin

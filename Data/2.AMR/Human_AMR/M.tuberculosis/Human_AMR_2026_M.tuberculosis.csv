@@ -1,0 +1,29 @@
+"";"Year";"Pathogen";"Antibiotic";"Sample_size";"Percent_resistant";"Number_resistants";"Region";"Surveillance";"Matrix"
+"1";2011;"M. tuberculosis";"Monoresistant isoniazid";754;4,5;34;"Belgium";NA;NA
+"2";2012;"M. tuberculosis";"Monoresistant isoniazid";735;5;37;"Belgium";NA;NA
+"3";2013;"M. tuberculosis";"Monoresistant isoniazid";728;4,9;36;"Belgium";NA;NA
+"4";2014;"M. tuberculosis";"Monoresistant isoniazid";701;4,3;30;"Belgium";NA;NA
+"5";2015;"M. tuberculosis";"Monoresistant isoniazid";745;5,8;43;"Belgium";NA;NA
+"6";2016;"M. tuberculosis";"Monoresistant isoniazid";769;4,6;35;"Belgium";NA;NA
+"7";2017;"M. tuberculosis";"Monoresistant isoniazid";729;5,9;43;"Belgium";NA;NA
+"8";2018;"M. tuberculosis";"Monoresistant isoniazid";695;5;35;"Belgium";NA;NA
+"9";2019;"M. tuberculosis";"Monoresistant isoniazid";707;3,4;24;"Belgium";NA;NA
+"10";2020;"M. tuberculosis";"Monoresistant isoniazid";613;6,2;38;"Belgium";NA;NA
+"11";2021;"M. tuberculosis";"Monoresistant isoniazid";624;5,1;32;"Belgium";NA;NA
+"12";2022;"M. tuberculosis";"Monoresistant isoniazid";635;6,3;40;"Belgium";NA;NA
+"13";2023;"M. tuberculosis";"Monoresistant isoniazid";687;3,6;24;"Belgium";NA;NA
+"14";2024;"M. tuberculosis";"Monoresistant isoniazid";687;5,38573508005822;37;"Belgium";NA;NA
+"15";2011;"M. tuberculosis";"MDR";754;2;15;"Belgium";NA;NA
+"16";2012;"M. tuberculosis";"MDR";735;2,7;20;"Belgium";NA;NA
+"17";2013;"M. tuberculosis";"MDR";728;1,8;13;"Belgium";NA;NA
+"18";2014;"M. tuberculosis";"MDR";701;1,5;11;"Belgium";NA;NA
+"19";2015;"M. tuberculosis";"MDR";745;2;15;"Belgium";NA;NA
+"20";2016;"M. tuberculosis";"MDR";769;1,3;10;"Belgium";NA;NA
+"21";2017;"M. tuberculosis";"MDR";729;0,7;5;"Belgium";NA;NA
+"22";2018;"M. tuberculosis";"MDR";695;1;7;"Belgium";NA;NA
+"23";2019;"M. tuberculosis";"MDR";707;2,1;15;"Belgium";NA;NA
+"24";2020;"M. tuberculosis";"MDR";613;2,3;14;"Belgium";NA;NA
+"25";2021;"M. tuberculosis";"MDR";624;1,4;9;"Belgium";NA;NA
+"26";2022;"M. tuberculosis";"MDR";635;1,6;10;"Belgium";NA;NA
+"27";2023;"M. tuberculosis";"MDR";687;1,6;11;"Belgium";NA;NA
+"28";2024;"M. tuberculosis";"MDR";687;1,6;11;"Belgium";NA;NA

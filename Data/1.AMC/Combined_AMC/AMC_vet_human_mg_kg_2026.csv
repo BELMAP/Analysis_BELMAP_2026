@@ -1,0 +1,625 @@
+Year;Measurement;Value;Unit;Sector;kg active product;tonnes of biomass
+2012;1st and 2nd gen cephalosporins;5,619547687;mg/kg biomass;COM;3861,88053;687222,6636
+2013;1st and 2nd gen cephalosporins;5,5209435;mg/kg biomass;COM;3815,370052;691072,106
+2014;1st and 2nd gen cephalosporins;5,104983582;mg/kg biomass;COM;3541,391805;693712,6728
+2015;1st and 2nd gen cephalosporins;5,164828298;mg/kg biomass;COM;3601,22628;697259,6323
+2016;1st and 2nd gen cephalosporins;4,582448718;mg/kg biomass;COM;3217,031126;702033,1974
+2017;1st and 2nd gen cephalosporins;3,92383229;mg/kg biomass;COM;2765,468253;704787,577
+2018;1st and 2nd gen cephalosporins;4,150576451;mg/kg biomass;COM;2938,98486;708090,7663
+2019;1st and 2nd gen cephalosporins;3,839417046;mg/kg biomass;COM;2734,15484;712127,5983
+2020;1st and 2nd gen cephalosporins;2,577743677;mg/kg biomass;COM;1848,119968;716952,5753
+2021;1st and 2nd gen cephalosporins;2,606947728;mg/kg biomass;COM;1876,39315;719766,3113
+2022;1st and 2nd gen cephalosporins;3,098412417;mg/kg biomass;COM;2244,343988;724352,8896
+2023;1st and 2nd gen cephalosporins;2,655014809;mg/kg biomass;COM;1945,741505;732855,2363
+2024;1st and 2nd gen cephalosporins;2,343352309;mg/kg biomass;COM;1731,007943;738688,7306
+2025;1st and 2nd gen cephalosporins;2,007547835;mg/kg biomass;COM;1493,653145;744018,7072
+2012;3rd and 4th gen cephalosporins;0,025354606;mg/kg biomass;COM;17,42426;687222,6636
+2013;3rd and 4th gen cephalosporins;0,013232349;mg/kg biomass;COM;9,144507;691072,106
+2014;3rd and 4th gen cephalosporins;0,009274964;mg/kg biomass;COM;6,43416;693712,6728
+2015;3rd and 4th gen cephalosporins;0,005599134;mg/kg biomass;COM;3,90405;697259,6323
+2016;3rd and 4th gen cephalosporins;0,022446863;mg/kg biomass;COM;15,758443;702033,1974
+2017;3rd and 4th gen cephalosporins;0,021149521;mg/kg biomass;COM;14,90592;704787,577
+2018;3rd and 4th gen cephalosporins;0,017965854;mg/kg biomass;COM;12,721455;708090,7663
+2019;3rd and 4th gen cephalosporins;0,01588763;mg/kg biomass;COM;11,31402;712127,5983
+2020;3rd and 4th gen cephalosporins;0,017407804;mg/kg biomass;COM;12,48057;716952,5753
+2021;3rd and 4th gen cephalosporins;0,015110015;mg/kg biomass;COM;10,87568;719766,3113
+2022;3rd and 4th gen cephalosporins;0,012772228;mg/kg biomass;COM;9,2516;724352,8896
+2023;3rd and 4th gen cephalosporins;0,009014031;mg/kg biomass;COM;6,60598;732855,2363
+2024;3rd and 4th gen cephalosporins;0,005231243;mg/kg biomass;COM;3,86426;738688,7306
+2025;3rd and 4th gen cephalosporins;0,004094198;mg/kg biomass;COM;3,04616;744018,7072
+2012;Aminoglycosides;0,027311274;mg/kg biomass;COM;18,7689264;687222,6636
+2013;Aminoglycosides;0,020520189;mg/kg biomass;COM;14,18093026;691072,106
+2014;Aminoglycosides;0,016516093;mg/kg biomass;COM;11,45742336;693712,6728
+2015;Aminoglycosides;0,010782614;mg/kg biomass;COM;7,51828128;697259,6323
+2016;Aminoglycosides;0,022420461;mg/kg biomass;COM;15,73990804;702033,1974
+2017;Aminoglycosides;0,022758981;mg/kg biomass;COM;16,04024712;704787,577
+2018;Aminoglycosides;0,024779119;mg/kg biomass;COM;17,54586544;708090,7663
+2019;Aminoglycosides;0,014788686;mg/kg biomass;COM;10,5314316;712127,5983
+2020;Aminoglycosides;0,013192526;mg/kg biomass;COM;9,45841568;716952,5753
+2021;Aminoglycosides;0,0121379;mg/kg biomass;COM;8,73645152;719766,3113
+2022;Aminoglycosides;0,010603782;mg/kg biomass;COM;7,68088032;724352,8896
+2023;Aminoglycosides;0,007921996;mg/kg biomass;COM;5,80567648;732855,2363
+2024;Aminoglycosides;0,006958991;mg/kg biomass;COM;5,14052832;738688,7306
+2025;Aminoglycosides;0,006579909;mg/kg biomass;COM;4,89557504;744018,7072
+2012;Carbapenems;0,00358549;mg/kg biomass;COM;2,46403;687222,6636
+2013;Carbapenems;0,002044759;mg/kg biomass;COM;1,413076;691072,106
+2014;Carbapenems;0,002579728;mg/kg biomass;COM;1,78959;693712,6728
+2015;Carbapenems;0,001595259;mg/kg biomass;COM;1,11231;697259,6323
+2016;Carbapenems;0,002787202;mg/kg biomass;COM;1,956708;702033,1974
+2017;Carbapenems;0,002425483;mg/kg biomass;COM;1,70945;704787,577
+2018;Carbapenems;0,003143721;mg/kg biomass;COM;2,22604;708090,7663
+2019;Carbapenems;0,006393629;mg/kg biomass;COM;4,55308;712127,5983
+2020;Carbapenems;0,002559681;mg/kg biomass;COM;1,83517;716952,5753
+2021;Carbapenems;0,00173159;mg/kg biomass;COM;1,24634;719766,3113
+2022;Carbapenems;0,001059704;mg/kg biomass;COM;0,7676;724352,8896
+2023;Carbapenems;0,001718484;mg/kg biomass;COM;1,2594;732855,2363
+2024;Carbapenems;0,000957101;mg/kg biomass;COM;0,707;738688,7306
+2025;Carbapenems;0,000692321;mg/kg biomass;COM;0,5151;744018,7072
+2012;Macrolides;8,331499619;mg/kg biomass;COM;5725,59536;687222,6636
+2013;Macrolides;7,962510413;mg/kg biomass;COM;5502,66884;691072,106
+2014;Macrolides;7,913411701;mg/kg biomass;COM;5489,633982;693712,6728
+2015;Macrolides;8,2051677;mg/kg biomass;COM;5721,132213;697259,6323
+2016;Macrolides;7,831046532;mg/kg biomass;COM;5497,654636;702033,1974
+2017;Macrolides;7,140570759;mg/kg biomass;COM;5032,585564;704787,577
+2018;Macrolides;7,244891013;mg/kg biomass;COM;5130,04043;708090,7663
+2019;Macrolides;6,962307711;mg/kg biomass;COM;4958,051469;712127,5983
+2020;Macrolides;4,985934186;mg/kg biomass;COM;3574,678355;716952,5753
+2021;Macrolides;4,951601629;mg/kg biomass;COM;3563,99604;719766,3113
+2022;Macrolides;6,361190157;mg/kg biomass;COM;4607,746471;724352,8896
+2023;Macrolides;6,79760718;mg/kg biomass;COM;4981,662016;732855,2363
+2024;Macrolides;6,920417342;mg/kg biomass;COM;5112,034302;738688,7306
+2025;Macrolides;5,343054332;mg/kg biomass;COM;3975,332377;744018,7072
+2012;Penicillins;101,9420293;mg/kg biomass;COM;70056,87289;687222,6636
+2013;Penicillins;87,89706576;mg/kg biomass;COM;60743,21035;691072,106
+2014;Penicillins;88,27880005;mg/kg biomass;COM;61240,12234;693712,6728
+2015;Penicillins;89,84455485;mg/kg biomass;COM;62644,98128;697259,6323
+2016;Penicillins;90,93274833;mg/kg biomass;COM;63837,80806;702033,1974
+2017;Penicillins;86,70642241;mg/kg biomass;COM;61109,60936;704787,577
+2018;Penicillins;89,83846894;mg/kg biomass;COM;63613,79032;708090,7663
+2019;Penicillins;87,069589;mg/kg biomass;COM;62004,65729;712127,5983
+2020;Penicillins;62,0975249;mg/kg biomass;COM;44520,98039;716952,5753
+2021;Penicillins;66,71306716;mg/kg biomass;COM;48017,81826;719766,3113
+2022;Penicillins;85,56892021;mg/kg biomass;COM;61982,09462;724352,8896
+2023;Penicillins;88,01169795;mg/kg biomass;COM;64499,8337;732855,2363
+2024;Penicillins;81,99609172;mg/kg biomass;COM;60569,58891;738688,7306
+2025;Penicillins;74,59744884;mg/kg biomass;COM;55501,89745;744018,7072
+2012;Polymyxins;0,19532152;mg/kg biomass;COM;134,229375;687222,6636
+2013;Polymyxins;0,204208987;mg/kg biomass;COM;141,1231345;691072,106
+2014;Polymyxins;0,194620987;mg/kg biomass;COM;135,0110454;693712,6728
+2015;Polymyxins;0,197729363;mg/kg biomass;COM;137,8687029;697259,6323
+2016;Polymyxins;0,20007216;mg/kg biomass;COM;140,4572979;702033,1974
+2017;Polymyxins;0,228951958;mg/kg biomass;COM;161,3624959;704787,577
+2018;Polymyxins;0,233680854;mg/kg biomass;COM;165,4672547;708090,7663
+2019;Polymyxins;0,223751488;mg/kg biomass;COM;159,3396099;712127,5983
+2020;Polymyxins;0,223223152;mg/kg biomass;COM;160,0404136;716952,5753
+2021;Polymyxins;0,229907527;mg/kg biomass;COM;165,4796928;719766,3113
+2022;Polymyxins;0,253402426;mg/kg biomass;COM;183,5527793;724352,8896
+2023;Polymyxins;0,029852157;mg/kg biomass;COM;21,87730927;732855,2363
+2024;Polymyxins;0,030154172;mg/kg biomass;COM;22,27454698;738688,7306
+2025;Polymyxins;0,030974588;mg/kg biomass;COM;23,04567265;744018,7072
+2012;Quinolones;10,84758557;mg/kg biomass;COM;7454,706651;687222,6636
+2013;Quinolones;10,43782563;mg/kg biomass;COM;7213,290142;691072,106
+2014;Quinolones;10,22112506;mg/kg biomass;COM;7090,523982;693712,6728
+2015;Quinolones;10,21257933;mg/kg biomass;COM;7120,819308;697259,6323
+2016;Quinolones;9,662389714;mg/kg biomass;COM;6783,318345;702033,1974
+2017;Quinolones;8,927901992;mg/kg biomass;COM;6292,274413;704787,577
+2018;Quinolones;4,701059091;mg/kg biomass;COM;3328,776534;708090,7663
+2019;Quinolones;2,43443718;mg/kg biomass;COM;1733,629903;712127,5983
+2020;Quinolones;2,048254822;mg/kg biomass;COM;1468,50157;716952,5753
+2021;Quinolones;1,994417062;mg/kg biomass;COM;1435,514212;719766,3113
+2022;Quinolones;2,045287855;mg/kg biomass;COM;1481,510168;724352,8896
+2023;Quinolones;1,992139727;mg/kg biomass;COM;1459,950031;732855,2363
+2024;Quinolones;5,133561072;mg/kg biomass;COM;3792,103712;738688,7306
+2025;Quinolones;4,625193338;mg/kg biomass;COM;3441,230368;744018,7072
+2012;Tetracyclines;3,939779549;mg/kg biomass;COM;2707,505796;687222,6636
+2013;Tetracyclines;4,065770904;mg/kg biomass;COM;2809,740861;691072,106
+2014;Tetracyclines;4,070189254;mg/kg biomass;COM;2823,541866;693712,6728
+2015;Tetracyclines;3,811194721;mg/kg biomass;COM;2657,39223;697259,6323
+2016;Tetracyclines;3,752345748;mg/kg biomass;COM;2634,271283;702033,1974
+2017;Tetracyclines;3,616550731;mg/kg biomass;COM;2548,900027;704787,577
+2018;Tetracyclines;3,438280246;mg/kg biomass;COM;2434,614494;708090,7663
+2019;Tetracyclines;3,482696063;mg/kg biomass;COM;2480,123983;712127,5983
+2020;Tetracyclines;3,260096916;mg/kg biomass;COM;2337,33488;716952,5753
+2021;Tetracyclines;3,509631733;mg/kg biomass;COM;2526,114687;719766,3113
+2022;Tetracyclines;3,111260412;mg/kg biomass;COM;2253,65047;724352,8896
+2023;Tetracyclines;3,152777275;mg/kg biomass;COM;2310,529335;732855,2363
+2024;Tetracyclines;3,308142558;mg/kg biomass;COM;2443,687627;738688,7306
+2025;Tetracyclines;3,063078404;mg/kg biomass;COM;2278,987634;744018,7072
+2012;Total;141,5475992;mg/kg biomass;COM;97274,71818;687222,6636
+2013;Total;127,0694418;mg/kg biomass;COM;87814,14676;691072,106
+2014;Total;125,9141321;mg/kg biomass;COM;87348,22908;693712,6728
+2015;Total;128,1451215;mg/kg biomass;COM;89350,42031;697259,6323
+2016;Total;127,6160202;mg/kg biomass;COM;89590,68272;702033,1974
+2017;Total;120,9385831;mg/kg biomass;COM;85236,01094;704787,577
+2018;Total;120,7571796;mg/kg biomass;COM;85507,04383;708090,7663
+2019;Total;115,5250068;mg/kg biomass;COM;82268,54561;712127,5983
+2020;Total;86,2315854;mg/kg biomass;COM;61823,95722;716952,5753
+2021;Total;91,31789947;mg/kg biomass;COM;65727,54765;719766,3113
+2022;Total;112,124133;mg/kg biomass;COM;81217,4397;724352,8896
+2023;Total;114,6922767;mg/kg biomass;COM;84052,83551;732855,2363
+2024;Total;111,8026438;mg/kg biomass;COM;82587,35301;738688,7306
+2025;Total;101,4089284;mg/kg biomass;COM;75450,13983;744018,7072
+2012;Trimethoprim & Sulphonam;2,65120293;mg/kg biomass;COM;1821,966739;687222,6636
+2013;Trimethoprim & Sulphonam;2,749725441;mg/kg biomass;COM;1900,258551;691072,106
+2014;Trimethoprim & Sulphonam;1,716374122;mg/kg biomass;COM;1190,67048;693712,6728
+2015;Trimethoprim & Sulphonam;2,274934207;mg/kg biomass;COM;1586,219789;697259,6323
+2016;Trimethoprim & Sulphonam;2,291425963;mg/kg biomass;COM;1608,657096;702033,1974
+2017;Trimethoprim & Sulphonam;2,091875193;mg/kg biomass;COM;1474,327649;704787,577
+2018;Trimethoprim & Sulphonam;2,371612825;mg/kg biomass;COM;1679,317142;708090,7663
+2019;Trimethoprim & Sulphonam;2,413231477;mg/kg biomass;COM;1718,528736;712127,5983
+2020;Trimethoprim & Sulphonam;2,501871755;mg/kg biomass;COM;1793,723398;716952,5753
+2021;Trimethoprim & Sulphonam;2,708541645;mg/kg biomass;COM;1949,517029;719766,3113
+2022;Trimethoprim & Sulphonam;2,855102849;mg/kg biomass;COM;2068,101998;724352,8896
+2023;Trimethoprim & Sulphonam;3,201509806;mg/kg biomass;COM;2346,243226;732855,2363
+2024;Trimethoprim & Sulphonam;3,263531161;mg/kg biomass;COM;2410,73369;738688,7306
+2025;Trimethoprim & Sulphonam;3,374511512;mg/kg biomass;COM;2510,699693;744018,7072
+2012;1st and 2nd gen cephalosporins;3,037841926;mg/kg biomass;HOSP;2087,67382;687222,6636
+2013;1st and 2nd gen cephalosporins;3,15092836;mg/kg biomass;HOSP;2177,518698;691072,106
+2014;1st and 2nd gen cephalosporins;3,120666156;mg/kg biomass;HOSP;2164,84566;693712,6728
+2015;1st and 2nd gen cephalosporins;3,116385338;mg/kg biomass;HOSP;2172,929695;697259,6323
+2016;1st and 2nd gen cephalosporins;3,091175995;mg/kg biomass;HOSP;2170,108168;702033,1974
+2017;1st and 2nd gen cephalosporins;3,045292199;mg/kg biomass;HOSP;2146,28411;704787,577
+2018;1st and 2nd gen cephalosporins;3,087537575;mg/kg biomass;HOSP;2186,256848;708090,7663
+2019;1st and 2nd gen cephalosporins;3,036794755;mg/kg biomass;HOSP;2162,585355;712127,5983
+2020;1st and 2nd gen cephalosporins;2,604404778;mg/kg biomass;HOSP;1867,234713;716952,5753
+2021;1st and 2nd gen cephalosporins;2,921363013;mg/kg biomass;HOSP;2102,69868;719766,3113
+2022;1st and 2nd gen cephalosporins;2,972311761;mg/kg biomass;HOSP;2153,002613;724352,8896
+2023;1st and 2nd gen cephalosporins;2,996990959;mg/kg biomass;HOSP;2196,360518;732855,2363
+2024;1st and 2nd gen cephalosporins;3,166587113;mg/kg biomass;HOSP;2339,122215;738688,7306
+2025;1st and 2nd gen cephalosporins;3,346998598;mg/kg biomass;HOSP;2490,22957;744018,7072
+2012;3rd and 4th gen cephalosporins;1,926895532;mg/kg biomass;HOSP;1324,20628;687222,6636
+2013;3rd and 4th gen cephalosporins;1,885743237;mg/kg biomass;HOSP;1303,18455;691072,106
+2014;3rd and 4th gen cephalosporins;1,831222378;mg/kg biomass;HOSP;1270,34217;693712,6728
+2015;3rd and 4th gen cephalosporins;1,928573558;mg/kg biomass;HOSP;1344,71649;697259,6323
+2016;3rd and 4th gen cephalosporins;1,82541169;mg/kg biomass;HOSP;1281,499605;702033,1974
+2017;3rd and 4th gen cephalosporins;1,810671054;mg/kg biomass;HOSP;1276,138465;704787,577
+2018;3rd and 4th gen cephalosporins;1,781813116;mg/kg biomass;HOSP;1261,685415;708090,7663
+2019;3rd and 4th gen cephalosporins;1,884033716;mg/kg biomass;HOSP;1341,672405;712127,5983
+2020;3rd and 4th gen cephalosporins;1,695478072;mg/kg biomass;HOSP;1215,57737;716952,5753
+2021;3rd and 4th gen cephalosporins;1,657574912;mg/kg biomass;HOSP;1193,06658;719766,3113
+2022;3rd and 4th gen cephalosporins;1,677323866;mg/kg biomass;HOSP;1214,974389;724352,8896
+2023;3rd and 4th gen cephalosporins;1,749801907;mg/kg biomass;HOSP;1282,35149;732855,2363
+2024;3rd and 4th gen cephalosporins;1,734472785;mg/kg biomass;HOSP;1281,2355;738688,7306
+2025;3rd and 4th gen cephalosporins;1,775432133;mg/kg biomass;HOSP;1320,95472;744018,7072
+2012;Aminoglycosides;0,16672318;mg/kg biomass;HOSP;114,5759478;687222,6636
+2013;Aminoglycosides;0,141814176;mg/kg biomass;HOSP;98,00382156;691072,106
+2014;Aminoglycosides;0,129512656;mg/kg biomass;HOSP;89,8445706;693712,6728
+2015;Aminoglycosides;0,122494987;mg/kg biomass;HOSP;85,41080962;697259,6323
+2016;Aminoglycosides;0,112517306;mg/kg biomass;HOSP;78,99088417;702033,1974
+2017;Aminoglycosides;0,103584119;mg/kg biomass;HOSP;73,00480021;704787,577
+2018;Aminoglycosides;0,099196982;mg/kg biomass;HOSP;70,24046717;708090,7663
+2019;Aminoglycosides;0,099832958;mg/kg biomass;HOSP;71,0938043;712127,5983
+2020;Aminoglycosides;0,089101744;mg/kg biomass;HOSP;63,88172508;716952,5753
+2021;Aminoglycosides;0,093491854;mg/kg biomass;HOSP;67,29228692;719766,3113
+2022;Aminoglycosides;0,093994417;mg/kg biomass;HOSP;68,08512722;724352,8896
+2023;Aminoglycosides;0,086459104;mg/kg biomass;HOSP;63,3620068;732855,2363
+2024;Aminoglycosides;0,083574772;mg/kg biomass;HOSP;61,73574222;738688,7306
+2025;Aminoglycosides;0,079561661;mg/kg biomass;HOSP;59,19536438;744018,7072
+2012;Carbapenems;0,901749017;mg/kg biomass;HOSP;619,7023614;687222,6636
+2013;Carbapenems;0,880199312;mg/kg biomass;HOSP;608,2811922;691072,106
+2014;Carbapenems;0,928777535;mg/kg biomass;HOSP;644,3047464;693712,6728
+2015;Carbapenems;0,928158374;mg/kg biomass;HOSP;647,1673662;697259,6323
+2016;Carbapenems;0,892176616;mg/kg biomass;HOSP;626,3376026;702033,1974
+2017;Carbapenems;0,86168018;mg/kg biomass;HOSP;607,301486;704787,577
+2018;Carbapenems;0,867381425;mg/kg biomass;HOSP;614,1847778;708090,7663
+2019;Carbapenems;0,827028042;mg/kg biomass;HOSP;588,9494932;712127,5983
+2020;Carbapenems;0,788588614;mg/kg biomass;HOSP;565,3806374;716952,5753
+2021;Carbapenems;0,779127368;mg/kg biomass;HOSP;560,789632;719766,3113
+2022;Carbapenems;0,733971312;mg/kg biomass;HOSP;531,6542404;724352,8896
+2023;Carbapenems;0,710814977;mg/kg biomass;HOSP;520,9244782;732855,2363
+2024;Carbapenems;0,654364769;mg/kg biomass;HOSP;483,3718802;738688,7306
+2025;Carbapenems;0,598342995;mg/kg biomass;HOSP;445,1783814;744018,7072
+2012;Macrolides;0,228669943;mg/kg biomass;HOSP;157,147167;687222,6636
+2013;Macrolides;0,221747777;mg/kg biomass;HOSP;153,2437035;691072,106
+2014;Macrolides;0,222174099;mg/kg biomass;HOSP;154,124988;693712,6728
+2015;Macrolides;0,230419616;mg/kg biomass;HOSP;160,6622965;697259,6323
+2016;Macrolides;0,226785329;mg/kg biomass;HOSP;159,2108298;702033,1974
+2017;Macrolides;0,231916651;mg/kg biomass;HOSP;163,4519743;704787,577
+2018;Macrolides;0,23053551;mg/kg biomass;HOSP;163,2400658;708090,7663
+2019;Macrolides;0,231919534;mg/kg biomass;HOSP;165,156301;712127,5983
+2020;Macrolides;0,222550771;mg/kg biomass;HOSP;159,5583485;716952,5753
+2021;Macrolides;0,201644917;mg/kg biomass;HOSP;145,137218;719766,3113
+2022;Macrolides;0,182670913;mg/kg biomass;HOSP;132,318204;724352,8896
+2023;Macrolides;0,203375745;mg/kg biomass;HOSP;149,0449798;732855,2363
+2024;Macrolides;0,217801689;mg/kg biomass;HOSP;160,887653;738688,7306
+2025;Macrolides;0,172640792;mg/kg biomass;HOSP;128,4479793;744018,7072
+2012;Penicillins;16,68210301;mg/kg biomass;HOSP;11464,31926;687222,6636
+2013;Penicillins;16,16348981;mg/kg biomass;HOSP;11170,13694;691072,106
+2014;Penicillins;16,44886593;mg/kg biomass;HOSP;11410,78675;693712,6728
+2015;Penicillins;16,9286329;mg/kg biomass;HOSP;11803,65235;697259,6323
+2016;Penicillins;17,15115518;mg/kg biomass;HOSP;12040,68031;702033,1974
+2017;Penicillins;17,25074355;mg/kg biomass;HOSP;12158,10975;704787,577
+2018;Penicillins;17,78428567;mg/kg biomass;HOSP;12592,88847;708090,7663
+2019;Penicillins;17,24489563;mg/kg biomass;HOSP;12280,56611;712127,5983
+2020;Penicillins;16,30288656;mg/kg biomass;HOSP;11688,3965;716952,5753
+2021;Penicillins;16,80805045;mg/kg biomass;HOSP;12097,86847;719766,3113
+2022;Penicillins;17,51614344;mg/kg biomass;HOSP;12687,86911;724352,8896
+2023;Penicillins;17,90915333;mg/kg biomass;HOSP;13124,8168;732855,2363
+2024;Penicillins;17,81906667;mg/kg biomass;HOSP;13162,74374;738688,7306
+2025;Penicillins;16,94297683;mg/kg biomass;HOSP;12605,89172;744018,7072
+2012;Polymyxins;0,092016119;mg/kg biomass;HOSP;63,2355625;687222,6636
+2013;Polymyxins;0,104777091;mg/kg biomass;HOSP;72,408525;691072,106
+2014;Polymyxins;0,10376807;mg/kg biomass;HOSP;71,985225;693712,6728
+2015;Polymyxins;0,091833109;mg/kg biomass;HOSP;64,03152;697259,6323
+2016;Polymyxins;0,111945455;mg/kg biomass;HOSP;78,58942563;702033,1974
+2017;Polymyxins;0,104021229;mg/kg biomass;HOSP;73,31287;704787,577
+2018;Polymyxins;0,083120154;mg/kg biomass;HOSP;58,85661376;708090,7663
+2019;Polymyxins;0,079625454;mg/kg biomass;HOSP;56,70348314;712127,5983
+2020;Polymyxins;0,08811565;mg/kg biomass;HOSP;63,1747425;716952,5753
+2021;Polymyxins;0,082807336;mg/kg biomass;HOSP;59,60193063;719766,3113
+2022;Polymyxins;0,071615717;mg/kg biomass;HOSP;51,87505188;724352,8896
+2023;Polymyxins;0,007074595;mg/kg biomass;HOSP;5,184653646;732855,2363
+2024;Polymyxins;0,006185564;mg/kg biomass;HOSP;4,569206129;738688,7306
+2025;Polymyxins;0,00610021;mg/kg biomass;HOSP;4,538670499;744018,7072
+2012;Quinolones;0,948108486;mg/kg biomass;HOSP;651,561639;687222,6636
+2013;Quinolones;0,88816635;mg/kg biomass;HOSP;613,78699;691072,106
+2014;Quinolones;0,860777569;mg/kg biomass;HOSP;597,132308;693712,6728
+2015;Quinolones;0,866022405;mg/kg biomass;HOSP;603,842464;697259,6323
+2016;Quinolones;0,830615547;mg/kg biomass;HOSP;583,119688;702033,1974
+2017;Quinolones;0,792537263;mg/kg biomass;HOSP;558,5704175;704787,577
+2018;Quinolones;0,721324261;mg/kg biomass;HOSP;510,763049;708090,7663
+2019;Quinolones;0,674409355;mg/kg biomass;HOSP;480,265514;712127,5983
+2020;Quinolones;0,573903659;mg/kg biomass;HOSP;411,4617065;716952,5753
+2021;Quinolones;0,580691159;mg/kg biomass;HOSP;417,9619335;719766,3113
+2022;Quinolones;0,597478584;mg/kg biomass;HOSP;432,785339;724352,8896
+2023;Quinolones;0,590805811;mg/kg biomass;HOSP;432,9751325;732855,2363
+2024;Quinolones;0,559633649;mg/kg biomass;HOSP;413,3950695;738688,7306
+2025;Quinolones;0,515053031;mg/kg biomass;HOSP;383,2090905;744018,7072
+2012;Tetracyclines;0,020879263;mg/kg biomass;HOSP;14,348703;687222,6636
+2013;Tetracyclines;0,020078764;mg/kg biomass;HOSP;13,875874;691072,106
+2014;Tetracyclines;0,018828092;mg/kg biomass;HOSP;13,061286;693712,6728
+2015;Tetracyclines;0,019267243;mg/kg biomass;HOSP;13,434271;697259,6323
+2016;Tetracyclines;0,018548374;mg/kg biomass;HOSP;13,0215745;702033,1974
+2017;Tetracyclines;0,018268375;mg/kg biomass;HOSP;12,8753235;704787,577
+2018;Tetracyclines;0,017437749;mg/kg biomass;HOSP;12,3475094;708090,7663
+2019;Tetracyclines;0,017772877;mg/kg biomass;HOSP;12,6565565;712127,5983
+2020;Tetracyclines;0,016377507;mg/kg biomass;HOSP;11,7418959;716952,5753
+2021;Tetracyclines;0,016263961;mg/kg biomass;HOSP;11,7062515;719766,3113
+2022;Tetracyclines;0,016538568;mg/kg biomass;HOSP;11,9797595;724352,8896
+2023;Tetracyclines;0,017158232;mg/kg biomass;HOSP;12,5745;732855,2363
+2024;Tetracyclines;0,016597035;mg/kg biomass;HOSP;12,2600426;738688,7306
+2025;Tetracyclines;0,016341956;mg/kg biomass;HOSP;12,1587209;744018,7072
+2012;Total;25,66746045;mg/kg biomass;HOSP;17639,26054;687222,6636
+2013;Total;25,14719627;mg/kg biomass;HOSP;17378,52588;691072,106
+2014;Total;25,36685336;mg/kg biomass;HOSP;17597,30764;693712,6728
+2015;Total;25,94507715;mg/kg biomass;HOSP;18090,45495;697259,6323
+2016;Total;25,97378141;mg/kg biomass;HOSP;18234,45681;702033,1974
+2017;Total;25,93286984;mg/kg biomass;HOSP;18277,1645;704787,577
+2018;Total;26,38054935;mg/kg biomass;HOSP;18679,82341;708090,7663
+2019;Total;25,85549972;mg/kg biomass;HOSP;18412,41492;712127,5983
+2020;Total;23,962354;mg/kg biomass;HOSP;17179,87141;716952,5753
+2021;Total;24,82422718;mg/kg biomass;HOSP;17867,64243;719766,3113
+2022;Total;25,58751011;mg/kg biomass;HOSP;18534,38689;724352,8896
+2023;Total;26,19141514;mg/kg biomass;HOSP;19194,51573;732855,2363
+2024;Total;26,10178834;mg/kg biomass;HOSP;19281,0969;738688,7306
+2025;Total;25,27096368;mg/kg biomass;HOSP;18802,06973;744018,7072
+2012;Trimethoprim & Sulphonam;0,331604454;mg/kg biomass;HOSP;227,886096;687222,6636
+2013;Trimethoprim & Sulphonam;0,335499078;mg/kg biomass;HOSP;231,8540544;691072,106
+2014;Trimethoprim & Sulphonam;0,338329905;mg/kg biomass;HOSP;234,7037424;693712,6728
+2015;Trimethoprim & Sulphonam;0,324863333;mg/kg biomass;HOSP;226,514088;697259,6323
+2016;Trimethoprim & Sulphonam;0,328289204;mg/kg biomass;HOSP;230,4699192;702033,1974
+2017;Trimethoprim & Sulphonam;0,334151008;mg/kg biomass;HOSP;235,5054792;704787,577
+2018;Trimethoprim & Sulphonam;0,329361572;mg/kg biomass;HOSP;233,217888;708090,7663
+2019;Trimethoprim & Sulphonam;0,370714276;mg/kg biomass;HOSP;263,9958672;712127,5983
+2020;Trimethoprim & Sulphonam;0,335635311;mg/kg biomass;HOSP;240,6346008;716952,5753
+2021;Trimethoprim & Sulphonam;0,356626896;mg/kg biomass;HOSP;256,6880256;719766,3113
+2022;Trimethoprim & Sulphonam;0,369491624;mg/kg biomass;HOSP;267,6423254;724352,8896
+2023;Trimethoprim & Sulphonam;0,502988727;mg/kg biomass;HOSP;368,6179224;732855,2363
+2024;Trimethoprim & Sulphonam;0,470661219;mg/kg biomass;HOSP;347,6721384;738688,7306
+2025;Trimethoprim & Sulphonam;0,490510654;mg/kg biomass;HOSP;364,9491024;744018,7072
+2012;1st and 2nd gen cephalosporins;8,657389613;mg/kg biomass;National;5949,55435;687222,6636
+2013;1st and 2nd gen cephalosporins;8,67187186;mg/kg biomass;National;5992,888749;691072,106
+2014;1st and 2nd gen cephalosporins;8,225649738;mg/kg biomass;National;5706,237465;693712,6728
+2015;1st and 2nd gen cephalosporins;8,281213637;mg/kg biomass;National;5774,155975;697259,6323
+2016;1st and 2nd gen cephalosporins;7,673624713;mg/kg biomass;National;5387,139293;702033,1974
+2017;1st and 2nd gen cephalosporins;6,969124489;mg/kg biomass;National;4911,752363;704787,577
+2018;1st and 2nd gen cephalosporins;7,238114026;mg/kg biomass;National;5125,241708;708090,7663
+2019;1st and 2nd gen cephalosporins;6,876211801;mg/kg biomass;National;4896,740195;712127,5983
+2020;1st and 2nd gen cephalosporins;5,182148455;mg/kg biomass;National;3715,35468;716952,5753
+2021;1st and 2nd gen cephalosporins;5,528310742;mg/kg biomass;National;3979,09183;719766,3113
+2022;1st and 2nd gen cephalosporins;6,070724178;mg/kg biomass;National;4397,3466;724352,8896
+2023;1st and 2nd gen cephalosporins;5,652005768;mg/kg biomass;National;4142,102023;732855,2363
+2024;1st and 2nd gen cephalosporins;5,509939422;mg/kg biomass;National;4070,130158;738688,7306
+2025;1st and 2nd gen cephalosporins;5,354546433;mg/kg biomass;National;3983,882715;744018,7072
+2012;3rd and 4th gen cephalosporins;1,952250138;mg/kg biomass;National;1341,63054;687222,6636
+2013;3rd and 4th gen cephalosporins;1,898975585;mg/kg biomass;National;1312,329057;691072,106
+2014;3rd and 4th gen cephalosporins;1,840497341;mg/kg biomass;National;1276,77633;693712,6728
+2015;3rd and 4th gen cephalosporins;1,934172692;mg/kg biomass;National;1348,62054;697259,6323
+2016;3rd and 4th gen cephalosporins;1,847858553;mg/kg biomass;National;1297,258048;702033,1974
+2017;3rd and 4th gen cephalosporins;1,831820576;mg/kg biomass;National;1291,044385;704787,577
+2018;3rd and 4th gen cephalosporins;1,79977897;mg/kg biomass;National;1274,40687;708090,7663
+2019;3rd and 4th gen cephalosporins;1,899921346;mg/kg biomass;National;1352,986425;712127,5983
+2020;3rd and 4th gen cephalosporins;1,712885876;mg/kg biomass;National;1228,05794;716952,5753
+2021;3rd and 4th gen cephalosporins;1,672684927;mg/kg biomass;National;1203,94226;719766,3113
+2022;3rd and 4th gen cephalosporins;1,690096094;mg/kg biomass;National;1224,225989;724352,8896
+2023;3rd and 4th gen cephalosporins;1,758815938;mg/kg biomass;National;1288,95747;732855,2363
+2024;3rd and 4th gen cephalosporins;1,739704028;mg/kg biomass;National;1285,09976;738688,7306
+2025;3rd and 4th gen cephalosporins;1,779526331;mg/kg biomass;National;1324,00088;744018,7072
+2012;Aminoglycosides;0,194034454;mg/kg biomass;National;133,3448742;687222,6636
+2013;Aminoglycosides;0,162334365;mg/kg biomass;National;112,1847518;691072,106
+2014;Aminoglycosides;0,146028749;mg/kg biomass;National;101,301994;693712,6728
+2015;Aminoglycosides;0,133277601;mg/kg biomass;National;92,9290909;697259,6323
+2016;Aminoglycosides;0,134937767;mg/kg biomass;National;94,73079221;702033,1974
+2017;Aminoglycosides;0,1263431;mg/kg biomass;National;89,04504733;704787,577
+2018;Aminoglycosides;0,123976101;mg/kg biomass;National;87,78633261;708090,7663
+2019;Aminoglycosides;0,114621644;mg/kg biomass;National;81,6252359;712127,5983
+2020;Aminoglycosides;0,102294271;mg/kg biomass;National;73,34014076;716952,5753
+2021;Aminoglycosides;0,105629754;mg/kg biomass;National;76,02873844;719766,3113
+2022;Aminoglycosides;0,104598199;mg/kg biomass;National;75,76600754;724352,8896
+2023;Aminoglycosides;0,0943811;mg/kg biomass;National;69,16768328;732855,2363
+2024;Aminoglycosides;0,090533763;mg/kg biomass;National;66,87627054;738688,7306
+2025;Aminoglycosides;0,08614157;mg/kg biomass;National;64,09093942;744018,7072
+2012;Carbapenems;0,905334507;mg/kg biomass;National;622,1663914;687222,6636
+2013;Carbapenems;0,882244071;mg/kg biomass;National;609,6942682;691072,106
+2014;Carbapenems;0,931357263;mg/kg biomass;National;646,0943364;693712,6728
+2015;Carbapenems;0,929753633;mg/kg biomass;National;648,2796762;697259,6323
+2016;Carbapenems;0,894963818;mg/kg biomass;National;628,2943106;702033,1974
+2017;Carbapenems;0,864105662;mg/kg biomass;National;609,010936;704787,577
+2018;Carbapenems;0,870525146;mg/kg biomass;National;616,4108178;708090,7663
+2019;Carbapenems;0,833421671;mg/kg biomass;National;593,5025732;712127,5983
+2020;Carbapenems;0,791148295;mg/kg biomass;National;567,2158074;716952,5753
+2021;Carbapenems;0,780858958;mg/kg biomass;National;562,035972;719766,3113
+2022;Carbapenems;0,735031016;mg/kg biomass;National;532,4218404;724352,8896
+2023;Carbapenems;0,712533461;mg/kg biomass;National;522,1838782;732855,2363
+2024;Carbapenems;0,65532187;mg/kg biomass;National;484,0788802;738688,7306
+2025;Carbapenems;0,599035316;mg/kg biomass;National;445,6934814;744018,7072
+2012;Macrolides;8,560169561;mg/kg biomass;National;5882,742527;687222,6636
+2013;Macrolides;8,18425819;mg/kg biomass;National;5655,912544;691072,106
+2014;Macrolides;8,1355858;mg/kg biomass;National;5643,75897;693712,6728
+2015;Macrolides;8,435587315;mg/kg biomass;National;5881,79451;697259,6323
+2016;Macrolides;8,057831861;mg/kg biomass;National;5656,865466;702033,1974
+2017;Macrolides;7,372487409;mg/kg biomass;National;5196,037538;704787,577
+2018;Macrolides;7,475426523;mg/kg biomass;National;5293,280495;708090,7663
+2019;Macrolides;7,194227245;mg/kg biomass;National;5123,20777;712127,5983
+2020;Macrolides;5,208484958;mg/kg biomass;National;3734,236704;716952,5753
+2021;Macrolides;5,153246546;mg/kg biomass;National;3709,133258;719766,3113
+2022;Macrolides;6,54386107;mg/kg biomass;National;4740,064675;724352,8896
+2023;Macrolides;7,000982925;mg/kg biomass;National;5130,706996;732855,2363
+2024;Macrolides;7,138219031;mg/kg biomass;National;5272,921955;738688,7306
+2025;Macrolides;5,515695124;mg/kg biomass;National;4103,780356;744018,7072
+2012;Penicillins;118,6241323;mg/kg biomass;National;81521,19215;687222,6636
+2013;Penicillins;104,0605556;mg/kg biomass;National;71913,34729;691072,106
+2014;Penicillins;104,727666;mg/kg biomass;National;72650,90908;693712,6728
+2015;Penicillins;106,7731878;mg/kg biomass;National;74448,63363;697259,6323
+2016;Penicillins;108,0839035;mg/kg biomass;National;75878,48837;702033,1974
+2017;Penicillins;103,957166;mg/kg biomass;National;73267,71911;704787,577
+2018;Penicillins;107,6227546;mg/kg biomass;National;76206,67878;708090,7663
+2019;Penicillins;104,3144846;mg/kg biomass;National;74285,2234;712127,5983
+2020;Penicillins;78,40041146;mg/kg biomass;National;56209,37689;716952,5753
+2021;Penicillins;83,5211176;mg/kg biomass;National;60115,68673;719766,3113
+2022;Penicillins;103,0850637;mg/kg biomass;National;74669,96373;724352,8896
+2023;Penicillins;105,9208513;mg/kg biomass;National;77624,6505;732855,2363
+2024;Penicillins;99,81515839;mg/kg biomass;National;73732,33264;738688,7306
+2025;Penicillins;91,54042567;mg/kg biomass;National;68107,78916;744018,7072
+2012;Polymyxins;0,287337639;mg/kg biomass;National;197,4649375;687222,6636
+2013;Polymyxins;0,308986078;mg/kg biomass;National;213,5316595;691072,106
+2014;Polymyxins;0,298389057;mg/kg biomass;National;206,9962704;693712,6728
+2015;Polymyxins;0,289562472;mg/kg biomass;National;201,9002229;697259,6323
+2016;Polymyxins;0,312017614;mg/kg biomass;National;219,0467235;702033,1974
+2017;Polymyxins;0,332973187;mg/kg biomass;National;234,6753659;704787,577
+2018;Polymyxins;0,316801008;mg/kg biomass;National;224,3238684;708090,7663
+2019;Polymyxins;0,303376942;mg/kg biomass;National;216,043093;712127,5983
+2020;Polymyxins;0,311338802;mg/kg biomass;National;223,2151561;716952,5753
+2021;Polymyxins;0,312714863;mg/kg biomass;National;225,0816234;719766,3113
+2022;Polymyxins;0,325018143;mg/kg biomass;National;235,4278311;724352,8896
+2023;Polymyxins;0,036926751;mg/kg biomass;National;27,06196291;732855,2363
+2024;Polymyxins;0,036339736;mg/kg biomass;National;26,84375311;738688,7306
+2025;Polymyxins;0,037074798;mg/kg biomass;National;27,58434315;744018,7072
+2012;Quinolones;11,79569406;mg/kg biomass;National;8106,26829;687222,6636
+2013;Quinolones;11,32599198;mg/kg biomass;National;7827,077132;691072,106
+2014;Quinolones;11,08190263;mg/kg biomass;National;7687,65629;693712,6728
+2015;Quinolones;11,07860174;mg/kg biomass;National;7724,661772;697259,6323
+2016;Quinolones;10,49300526;mg/kg biomass;National;7366,438033;702033,1974
+2017;Quinolones;9,720439255;mg/kg biomass;National;6850,844831;704787,577
+2018;Quinolones;5,422383352;mg/kg biomass;National;3839,539583;708090,7663
+2019;Quinolones;3,108846535;mg/kg biomass;National;2213,895417;712127,5983
+2020;Quinolones;2,622158481;mg/kg biomass;National;1879,963276;716952,5753
+2021;Quinolones;2,575108221;mg/kg biomass;National;1853,476146;719766,3113
+2022;Quinolones;2,642766439;mg/kg biomass;National;1914,295507;724352,8896
+2023;Quinolones;2,582945539;mg/kg biomass;National;1892,925163;732855,2363
+2024;Quinolones;5,693194721;mg/kg biomass;National;4205,498782;738688,7306
+2025;Quinolones;5,140246369;mg/kg biomass;National;3824,439459;744018,7072
+2012;Tetracyclines;3,960658813;mg/kg biomass;National;2721,854499;687222,6636
+2013;Tetracyclines;4,085849669;mg/kg biomass;National;2823,616735;691072,106
+2014;Tetracyclines;4,089017346;mg/kg biomass;National;2836,603152;693712,6728
+2015;Tetracyclines;3,830461965;mg/kg biomass;National;2670,826501;697259,6323
+2016;Tetracyclines;3,770894122;mg/kg biomass;National;2647,292858;702033,1974
+2017;Tetracyclines;3,634819106;mg/kg biomass;National;2561,775351;704787,577
+2018;Tetracyclines;3,455717995;mg/kg biomass;National;2446,962003;708090,7663
+2019;Tetracyclines;3,500468941;mg/kg biomass;National;2492,78054;712127,5983
+2020;Tetracyclines;3,276474423;mg/kg biomass;National;2349,076775;716952,5753
+2021;Tetracyclines;3,525895695;mg/kg biomass;National;2537,820938;719766,3113
+2022;Tetracyclines;3,12779898;mg/kg biomass;National;2265,63023;724352,8896
+2023;Tetracyclines;3,169935507;mg/kg biomass;National;2323,103835;732855,2363
+2024;Tetracyclines;3,324739593;mg/kg biomass;National;2455,94767;738688,7306
+2025;Tetracyclines;3,07942036;mg/kg biomass;National;2291,146355;744018,7072
+2012;Total;167,2150597;mg/kg biomass;National;114913,9787;687222,6636
+2013;Total;152,2166381;mg/kg biomass;National;105192,6726;691072,106
+2014;Total;151,2809854;mg/kg biomass;National;104945,5367;693712,6728
+2015;Total;154,0901987;mg/kg biomass;National;107440,8753;697259,6323
+2016;Total;153,5898016;mg/kg biomass;National;107825,1395;702033,1974
+2017;Total;146,8714529;mg/kg biomass;National;103513,1754;704787,577
+2018;Total;147,1377289;mg/kg biomass;National;104186,8672;708090,7663
+2019;Total;141,3805065;mg/kg biomass;National;100680,9605;712127,5983
+2020;Total;110,1939394;mg/kg biomass;National;79003,82862;716952,5753
+2021;Total;116,1421266;mg/kg biomass;National;83595,19008;719766,3113
+2022;Total;137,7116431;mg/kg biomass;National;99751,82658;724352,8896
+2023;Total;140,8836918;mg/kg biomass;National;103247,3512;732855,2363
+2024;Total;137,9044321;mg/kg biomass;National;101868,4499;738688,7306
+2025;Total;126,6798921;mg/kg biomass;National;94252,20956;744018,7072
+2012;Trimethoprim & Sulphonam;2,982807384;mg/kg biomass;National;2049,852835;687222,6636
+2013;Trimethoprim & Sulphonam;3,085224519;mg/kg biomass;National;2132,112606;691072,106
+2014;Trimethoprim & Sulphonam;2,054704027;mg/kg biomass;National;1425,374222;693712,6728
+2015;Trimethoprim & Sulphonam;2,59979754;mg/kg biomass;National;1812,733877;697259,6323
+2016;Trimethoprim & Sulphonam;2,619715167;mg/kg biomass;National;1839,127015;702033,1974
+2017;Trimethoprim & Sulphonam;2,426026201;mg/kg biomass;National;1709,833128;704787,577
+2018;Trimethoprim & Sulphonam;2,700974397;mg/kg biomass;National;1912,53503;708090,7663
+2019;Trimethoprim & Sulphonam;2,783945754;mg/kg biomass;National;1982,524603;712127,5983
+2020;Trimethoprim & Sulphonam;2,837507066;mg/kg biomass;National;2034,357998;716952,5753
+2021;Trimethoprim & Sulphonam;3,065168541;mg/kg biomass;National;2206,205054;719766,3113
+2022;Trimethoprim & Sulphonam;3,224594472;mg/kg biomass;National;2335,744324;724352,8896
+2023;Trimethoprim & Sulphonam;3,704498533;mg/kg biomass;National;2714,861148;732855,2363
+2024;Trimethoprim & Sulphonam;3,73419238;mg/kg biomass;National;2758,405829;738688,7306
+2025;Trimethoprim & Sulphonam;3,865022166;mg/kg biomass;National;2875,648795;744018,7072
+2011;Total;146,5;mg/kg biomass;Veterinary;298654,021;2038594
+2012;Total;136,5;mg/kg biomass;Veterinary;277916,457;2036018
+2013;Total;127,9;mg/kg biomass;Veterinary;259505,9025;2028975
+2014;Total;129,4;mg/kg biomass;Veterinary;268035,925;2071375
+2015;Total;123,2;mg/kg biomass;Veterinary;260227,968;2112240
+2016;Total;117,3;mg/kg biomass;Veterinary;242583,438;2068060
+2017;Total;108,5;mg/kg biomass;Veterinary;222674,55;2052300
+2018;Total;94,8;mg/kg biomass;Veterinary;197917,1832;2087734
+2019;Total;87,3;mg/kg biomass;Veterinary;176561,4564;2022468
+2020;Total;87,8;mg/kg biomass;Veterinary;182098,3414;2074013
+2021;Total;81,2;mg/kg biomass;Veterinary;171650,304;2113920
+2022;Total;70,3;mg/kg biomass;Veterinary;140158,9378;1993726
+2023;Total;55,2;mg/kg biomass;Veterinary;103117,9608;1868079
+2024;Total;59;mg/kg biomass;Veterinary;117545,8695;1994218
+2025;Total;51,4;mg/kg biomass;Veterinary;102500;1992962
+2011;Quinolones;2,01;mg/kg biomass;Veterinary;4097,57394;2038594
+2012;Quinolones;2,07;mg/kg biomass;Veterinary;4214,55726;2036018
+2013;Quinolones;1,64;mg/kg biomass;Veterinary;3327,519;2028975
+2014;Quinolones;1,69;mg/kg biomass;Veterinary;3500,62375;2071375
+2015;Quinolones;1,92;mg/kg biomass;Veterinary;4055,5008;2112240
+2016;Quinolones;0,82;mg/kg biomass;Veterinary;1695,8092;2068060
+2017;Quinolones;0,29;mg/kg biomass;Veterinary;595,167;2052300
+2018;Quinolones;0,44;mg/kg biomass;Veterinary;918,60296;2087734
+2019;Quinolones;0,48;mg/kg biomass;Veterinary;970,78464;2022468
+2020;Quinolones;0,66;mg/kg biomass;Veterinary;1368,84858;2074013
+2021;Quinolones;0,36;mg/kg biomass;Veterinary;761,0112;2113920
+2022;Quinolones;0,59;mg/kg biomass;Veterinary;1176,29834;1993726
+2023;Quinolones;0,53;mg/kg biomass;Veterinary;990,08187;1868079
+2024;Quinolones;0,4;mg/kg biomass;Veterinary;800,994;1994218
+2025;Quinolones;0,58;mg/kg biomass;Veterinary;;1992962
+2011;Polymyxins;4,47;mg/kg biomass;Veterinary;9112,51518;2038594
+2012;Polymyxins;4,74;mg/kg biomass;Veterinary;9650,72532;2036018
+2013;Polymyxins;3,89;mg/kg biomass;Veterinary;7892,71275;2028975
+2014;Polymyxins;2,74;mg/kg biomass;Veterinary;5675,5675;2071375
+2015;Polymyxins;2,25;mg/kg biomass;Veterinary;4752,54;2112240
+2016;Polymyxins;2,03;mg/kg biomass;Veterinary;4198,1618;2068060
+2017;Polymyxins;1,76;mg/kg biomass;Veterinary;3612,048;2052300
+2018;Polymyxins;1,69;mg/kg biomass;Veterinary;3528,27046;2087734
+2019;Polymyxins;1,5;mg/kg biomass;Veterinary;3033,702;2022468
+2020;Polymyxins;1,33;mg/kg biomass;Veterinary;2758,43729;2074013
+2021;Polymyxins;1,17;mg/kg biomass;Veterinary;2473,2864;2113920
+2022;Polymyxins;0,57;mg/kg biomass;Veterinary;1136,42382;1993726
+2023;Polymyxins;0,62;mg/kg biomass;Veterinary;1158,20898;1868079
+2024;Polymyxins;0,69;mg/kg biomass;Veterinary;1381,71465;1994218
+2025;Polymyxins;0,63;mg/kg biomass;Veterinary;;1992962
+2011;Penicillins;43,1;mg/kg biomass;Veterinary;87863,4014;2038594
+2012;Penicillins;40,55;mg/kg biomass;Veterinary;82560,5299;2036018
+2013;Penicillins;39,88;mg/kg biomass;Veterinary;80915,523;2028975
+2014;Penicillins;39,91;mg/kg biomass;Veterinary;82668,57625;2071375
+2015;Penicillins;38,09;mg/kg biomass;Veterinary;80455,2216;2112240
+2016;Penicillins;42,03;mg/kg biomass;Veterinary;86920,5618;2068060
+2017;Penicillins;40,96;mg/kg biomass;Veterinary;84062,208;2052300
+2018;Penicillins;35,78;mg/kg biomass;Veterinary;74699,12252;2087734
+2019;Penicillins;34,63;mg/kg biomass;Veterinary;70038,06684;2022468
+2020;Penicillins;35,37;mg/kg biomass;Veterinary;73357,83981;2074013
+2021;Penicillins;31,59;mg/kg biomass;Veterinary;66778,7328;2113920
+2022;Penicillins;24,8;mg/kg biomass;Veterinary;49444,4048;1993726
+2023;Penicillins;21,4;mg/kg biomass;Veterinary;39976,8906;1868079
+2024;Penicillins;21,05;mg/kg biomass;Veterinary;41972,0856;1994218
+2025;Penicillins;16,53;mg/kg biomass;Veterinary;;1992962
+2011;Macrolides;10,71;mg/kg biomass;Veterinary;21833,34174;2038594
+2012;Macrolides;8,94;mg/kg biomass;Veterinary;18202,00092;2036018
+2013;Macrolides;8,64;mg/kg biomass;Veterinary;17530,344;2028975
+2014;Macrolides;11,27;mg/kg biomass;Veterinary;23344,39625;2071375
+2015;Macrolides;10,8;mg/kg biomass;Veterinary;22812,192;2112240
+2016;Macrolides;9,57;mg/kg biomass;Veterinary;19791,3342;2068060
+2017;Macrolides;9,18;mg/kg biomass;Veterinary;18840,114;2052300
+2018;Macrolides;8,12;mg/kg biomass;Veterinary;16952,40008;2087734
+2019;Macrolides;8,09;mg/kg biomass;Veterinary;16361,76612;2022468
+2020;Macrolides;6,42;mg/kg biomass;Veterinary;13315,16346;2074013
+2021;Macrolides;6,62;mg/kg biomass;Veterinary;13994,1504;2113920
+2022;Macrolides;6,34;mg/kg biomass;Veterinary;12640,22284;1993726
+2023;Macrolides;7,17;mg/kg biomass;Veterinary;13394,12643;1868079
+2024;Macrolides;7,96;mg/kg biomass;Veterinary;15879,70605;1994218
+2025;Macrolides;7,67;mg/kg biomass;Veterinary;;1992962
+2011;Tetracyclines;35,54;mg/kg biomass;Veterinary;72451,63076;2038594
+2012;Tetracyclines;30,98;mg/kg biomass;Veterinary;63075,83764;2036018
+2013;Tetracyclines;30,8;mg/kg biomass;Veterinary;62492,43;2028975
+2014;Tetracyclines;29,92;mg/kg biomass;Veterinary;61975,54;2071375
+2015;Tetracyclines;28,49;mg/kg biomass;Veterinary;60177,7176;2112240
+2016;Tetracyclines;24,16;mg/kg biomass;Veterinary;49964,3296;2068060
+2017;Tetracyclines;27,66;mg/kg biomass;Veterinary;56766,618;2052300
+2018;Tetracyclines;23,96;mg/kg biomass;Veterinary;50022,10664;2087734
+2019;Tetracyclines;19,83;mg/kg biomass;Veterinary;40105,54044;2022468
+2020;Tetracyclines;19,18;mg/kg biomass;Veterinary;39779,56934;2074013
+2021;Tetracyclines;17,32;mg/kg biomass;Veterinary;36613,0944;2113920
+2022;Tetracyclines;13,42;mg/kg biomass;Veterinary;26755,80292;1993726
+2023;Tetracyclines;9,57;mg/kg biomass;Veterinary;17877,51603;1868079
+2024;Tetracyclines;9,33;mg/kg biomass;Veterinary;18603,08565;1994218
+2025;Tetracyclines;9,28;mg/kg biomass;Veterinary;;1992962
+2011;3rd and 4th gen cephalosporins;0,42;mg/kg biomass;Veterinary;856,20948;2038594
+2012;3rd and 4th gen cephalosporins;0,4;mg/kg biomass;Veterinary;814,4072;2036018
+2013;3rd and 4th gen cephalosporins;0,41;mg/kg biomass;Veterinary;831,87975;2028975
+2014;3rd and 4th gen cephalosporins;0,38;mg/kg biomass;Veterinary;787,1225;2071375
+2015;3rd and 4th gen cephalosporins;0,35;mg/kg biomass;Veterinary;739,284;2112240
+2016;3rd and 4th gen cephalosporins;0,25;mg/kg biomass;Veterinary;517,015;2068060
+2017;3rd and 4th gen cephalosporins;0,09;mg/kg biomass;Veterinary;184,707;2052300
+2018;3rd and 4th gen cephalosporins;0,07;mg/kg biomass;Veterinary;146,14138;2087734
+2019;3rd and 4th gen cephalosporins;0,07;mg/kg biomass;Veterinary;141,57276;2022468
+2020;3rd and 4th gen cephalosporins;0,07;mg/kg biomass;Veterinary;145,18091;2074013
+2021;3rd and 4th gen cephalosporins;0,06;mg/kg biomass;Veterinary;126,8352;2113920
+2022;3rd and 4th gen cephalosporins;0,06;mg/kg biomass;Veterinary;119,62356;1993726
+2023;3rd and 4th gen cephalosporins;0,06;mg/kg biomass;Veterinary;112,08474;1868079
+2024;3rd and 4th gen cephalosporins;0,06;mg/kg biomass;Veterinary;120,1491;1994218
+2025;3rd and 4th gen cephalosporins;0,04;mg/kg biomass;Veterinary;;1992962
+2011;Carbapenems;0;mg/kg biomass;Veterinary;0;2038594
+2012;Carbapenems;0;mg/kg biomass;Veterinary;0;2036018
+2013;Carbapenems;0;mg/kg biomass;Veterinary;0;2028975
+2014;Carbapenems;0;mg/kg biomass;Veterinary;0;2071375
+2015;Carbapenems;0;mg/kg biomass;Veterinary;0;2112240
+2016;Carbapenems;0;mg/kg biomass;Veterinary;0;2068060
+2017;Carbapenems;0;mg/kg biomass;Veterinary;0;2052300
+2018;Carbapenems;0;mg/kg biomass;Veterinary;0;2087734
+2019;Carbapenems;0;mg/kg biomass;Veterinary;0;2022468
+2020;Carbapenems;0;mg/kg biomass;Veterinary;0;2074013
+2021;Carbapenems;0;mg/kg biomass;Veterinary;0;2113920
+2022;Carbapenems;0;mg/kg biomass;Veterinary;0;1993726
+2023;Carbapenems;0;mg/kg biomass;Veterinary;0;1868079
+2024;Carbapenems;0;mg/kg biomass;Veterinary;0;1994218
+2025;Carbapenems;0;mg/kg biomass;Veterinary;;1992962
+2012;Trimethoprim & sulfonamides;42,42;mg/kg biomass;Veterinary;86367,88356;2036018
+2013;Trimethoprim & sulfonamides;36,79;mg/kg biomass;Veterinary;74645,99025;2028975
+2014;Trimethoprim & sulfonamides;37,39;mg/kg biomass;Veterinary;77448,71125;2071375
+2015;Trimethoprim & sulfonamides;35,08;mg/kg biomass;Veterinary;74097,3792;2112240
+2016;Trimethoprim & sulfonamides;31,64;mg/kg biomass;Veterinary;65433,4184;2068060
+2017;Trimethoprim & sulfonamides;21,56;mg/kg biomass;Veterinary;44247,588;2052300
+2018;Trimethoprim & sulfonamides;17,49;mg/kg biomass;Veterinary;36514,48515;2087734
+2019;Trimethoprim & sulfonamides;16,69;mg/kg biomass;Veterinary;33754,6905;2022468
+2020;Trimethoprim & sulfonamides;17,06;mg/kg biomass;Veterinary;35408,9683;2074013
+2021;Trimethoprim & sulfonamides;16,36;mg/kg biomass;Veterinary;34594,7742;2113920
+2022;Trimethoprim & sulfonamides;12,23;mg/kg biomass;Veterinary;0;1993726
+2023;Trimethoprim & sulfonamides;7,3;mg/kg biomass;Veterinary;;1868079
+2024;Trimethoprim & sulfonamides;8,7;mg/kg biomass;Veterinary;;1994218
+2025;Trimethoprim & sulfonamides;6,66;mg/kg biomass;Veterinary;;1992962
+2012;Aminoglycosides;4,09;mg/kg biomass;Veterinary;8327,31362;2036018
+2013;Aminoglycosides;3,99;mg/kg biomass;Veterinary;8095,61025;2028975
+2014;Aminoglycosides;4,34;mg/kg biomass;Veterinary;8989,7675;2071375
+2015;Aminoglycosides;4,47;mg/kg biomass;Veterinary;9441,7128;2112240
+2016;Aminoglycosides;4,48;mg/kg biomass;Veterinary;9264,9088;2068060
+2017;Aminoglycosides;4,49;mg/kg biomass;Veterinary;9214,827;2052300
+2018;Aminoglycosides;3,93;mg/kg biomass;Veterinary;8204,79855;2087734
+2019;Aminoglycosides;4,71;mg/kg biomass;Veterinary;9525,7395;2022468
+2020;Aminoglycosides;4,41;mg/kg biomass;Veterinary;9153,19755;2074013
+2021;Aminoglycosides;4,65;mg/kg biomass;Veterinary;9832,86675;2113920
+2022;Aminoglycosides;4,27;mg/kg biomass;Veterinary;;1993726
+2023;Aminoglycosides;3,86;mg/kg biomass;Veterinary;;1868079
+2024;Aminoglycosides;5,55;mg/kg biomass;Veterinary;;1994218
+2025;Aminoglycosides;5,23;mg/kg biomass;Veterinary;;1992962
+2012;1st and 2nd gen cephalosporins;0,35;mg/kg biomass;Veterinary;712,6063;2036018
+2013;1st and 2nd gen cephalosporins;0,35;mg/kg biomass;Veterinary;710,14125;2028975
+2014;1st and 2nd gen cephalosporins;0,39;mg/kg biomass;Veterinary;807,83625;2071375
+2015;1st and 2nd gen cephalosporins;0,37;mg/kg biomass;Veterinary;781,5288;2112240
+2016;1st and 2nd gen cephalosporins;0,44;mg/kg biomass;Veterinary;909,9464;2068060
+2017;1st and 2nd gen cephalosporins;0,41;mg/kg biomass;Veterinary;841,443;2052300
+2018;1st and 2nd gen cephalosporins;0,37;mg/kg biomass;Veterinary;772,46195;2087734
+2019;1st and 2nd gen cephalosporins;0,52;mg/kg biomass;Veterinary;1051,674;2022468
+2020;1st and 2nd gen cephalosporins;0,62;mg/kg biomass;Veterinary;1286,8441;2074013
+2021;1st and 2nd gen cephalosporins;0,6;mg/kg biomass;Veterinary;1268,757;2113920
+2022;1st and 2nd gen cephalosporins;0,49;mg/kg biomass;Veterinary;;1993726
+2023;1st and 2nd gen cephalosporins;0,64;mg/kg biomass;Veterinary;;1868079
+2024;1st and 2nd gen cephalosporins;0,58;mg/kg biomass;Veterinary;;1994218
+2025;1st and 2nd gen cephalosporins;0,56;mg/kg biomass;Veterinary;;1992962

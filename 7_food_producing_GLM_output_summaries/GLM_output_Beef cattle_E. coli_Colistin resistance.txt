@@ -1,0 +1,139 @@
+====================================================
+Analysis for AMR Veterinary pathogens for: Beef cattle_E. coli_Colistin resistance
+====================================================
+SELECTED MODEL----------------------------
+
+Call:  glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+(Intercept)  Year_simple  
+    -4.2824      -0.1389  
+
+Degrees of Freedom: 13 Total (i.e. Null);  12 Residual
+Null Deviance:	    21.16 
+Residual Deviance: 16.88 	AIC: 39.97
+
+MODEL SUMMARY----------------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -4.28244    0.39493 -10.843   <2e-16 ***
+Year_simple -0.13894    0.07115  -1.953   0.0508 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 21.155  on 13  degrees of freedom
+Residual deviance: 16.883  on 12  degrees of freedom
+AIC: 39.969
+
+Number of Fisher Scoring iterations: 5
+
+
+TESTS FOR DISPERSION--------------------
+Dispersion parameter = 1.30095505432682 (>1 indicates overdispersion)
+
+Overdispersion test:
+
+	Overdispersion test
+
+data:  poisson_model
+z = 0.32482, p-value = 0.3727
+alternative hypothesis: true dispersion is greater than 1
+sample estimates:
+dispersion 
+  1.089292 
+
+
+Underdispersion test:
+
+	Underdispersion test
+
+data:  poisson_model
+z = 0.32482, p-value = 0.6273
+alternative hypothesis: true dispersion is less than 1
+sample estimates:
+dispersion 
+  1.089292 
+
+
+MODEL COMPARISON: POISSON VS NEGATIVE BINOMIAL--------------------
+Likelihood ratio test:
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size))
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size))
+  #Df  LogLik Df  Chisq Pr(>Chisq)
+1   2 -17.984                     
+2   3 -17.907  1 0.1557     0.6931
+
+AIC Poisson: 41.0595868239861
+AIC NB: 44.2129433375485
+Delta AIC: 3.15335651356239
+
+POISSON MODEL--------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -4.28244    0.39493 -10.843   <2e-16 ***
+Year_simple -0.13894    0.07115  -1.953   0.0508 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 21.155  on 13  degrees of freedom
+Residual deviance: 16.883  on 12  degrees of freedom
+AIC: 39.969
+
+Number of Fisher Scoring iterations: 5
+
+
+NEGATIVE BINOMIAL MODEL--------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 7.268603231, link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -4.32278    0.44597  -9.693   <2e-16 ***
+Year_simple -0.13238    0.07582  -1.746   0.0808 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(7.2686) family taken to be 1)
+
+    Null deviance: 18.447  on 13  degrees of freedom
+Residual deviance: 14.935  on 12  degrees of freedom
+AIC: 41.813
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  7.3 
+          Std. Err.:  21.1 
+
+ 2 x log-likelihood:  -35.813 
+
+ZERO INFLATION CHECK--------------------
+
+Poisson ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 6"       "  Predicted zeros: 6"       "            Ratio: 1.00"   
+[6] ""                          
+
+NB ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 6"       "  Predicted zeros: 6"       "            Ratio: 0.99"   
+[6] ""                          
+
+

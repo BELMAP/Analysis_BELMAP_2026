@@ -1,0 +1,38 @@
+ZI check for veterinary pathogen: 
+Acinetobacter_Carbapenem_Belgium_Blood_CSF
+=======================================
+Output from ZI Poisson model
+=======================================
+
+Call:
+zeroinfl(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)) | Year_simple, data = dataset_analysis, dist = "poisson", link = "logit")
+
+Pearson residuals:
+     Min       1Q   Median       3Q      Max 
+-1.44062 -0.87685  0.06035  0.54559  2.26985 
+
+Count model coefficients (poisson with log link):
+             Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -3.434263   0.379473  -9.050   <2e-16 ***
+Year_simple -0.004654   0.053582  -0.087    0.931    
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)  -0.7555     2.3995  -0.315    0.753
+Year_simple  -0.3792     0.5646  -0.672    0.502
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Number of iterations in BFGS optimization: 15 
+Log-likelihood: -24.47 on 4 Df
+
+=======================================
+Model Comparisons
+=======================================
+AIC of ZI Poisson model: 56.9361206894689
+
+Vuong Test Poisson vs ZI Poisson model----------
+[1] "Vuong Non-Nested Hypothesis Test-Statistic: "                   "(test-statistic is asymptotically distributed N(0,1) under the"
+[3] " null that the models are indistinguishible)"                   "-------------------------------------------------------------" 
+[5] "              Vuong z-statistic             H_A  p-value"       "Raw                  -0.3516056 model2 > model1 0.362567"      
+[7] "AIC-corrected         1.5912354 model1 > model2 0.055778"       "BIC-corrected         1.9777590 model1 > model2 0.023978"      

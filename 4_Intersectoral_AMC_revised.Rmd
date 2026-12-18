@@ -1,0 +1,335 @@
+---
+title: '![](BELMAP-logo.png){width=6in}'
+subtitle: 5. Intersectoral Antimicrobial Consumption
+date: "Last compiled on `r format(Sys.time(), '%B %d, %Y')`"
+output:
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+  html_document:
+    df_print: paged
+  pdf_document: default
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup3, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+```{r load_data_and_themes3, include=FALSE}
+
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+
+BELMAP_intersect_AMC_colourscheme <- c("Veterinary" = "#99d594",
+                                       "Human - Hospital" = "#9ecae1",
+                                       "Human - Community" = "#4292c6",
+                                       "Human - Ambulatory" = "#4292c6",
+                                       "Human" = "#08519c",
+                                       "Human - Total" = "#08519c")
+
+
+#-----------------------------------------------------------------------------------
+#2. Load data-----
+
+Human_vet_AMC <- read_csv2(paste0(DATA_ROOT, "/Data/1.AMC/Combined_AMC/AMC_vet_human_mg_kg_2026.csv")) %>%
+  mutate(Sector = case_when(
+    grepl("COM",Sector) ~ "Human - Community",
+    grepl("HOSP",Sector) ~ "Human - Hospital",
+    grepl("National",Sector) ~ "Human",
+    grepl("Veterinary",Sector) ~ "Veterinary"
+  ),
+    Category = paste(Sector,Measurement,sep = "_"))
+
+# load graph data ----
+comparative_graph_data <- read_csv(paste0(DATA_ROOT,"4_Intersectoral_AMC_analysis_outcomes_update.csv")) %>%
+    mutate(Sector = gsub("Ambulatory", "Community", Sector)) %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate,
+    .default = ""
+  )) %>%
+    mutate(label_icon_kg = case_when(
+    icon_weight == "upward_arrow" ~ upward_arrow,
+    icon_weight == "downward_arrow" ~ downward_arrow,
+    icon_weight == "equals" ~ equals,
+    icon_weight == "oscilate" ~ oscillate,
+    .default = ""
+  )) %>%
+  mutate(label = if_else((is.na(signif) | signif == ""), label_icon, paste(label_icon,signif,sep=" "))) %>%
+ mutate(label_kg = if_else((is.na(signif_weight) | signif_weight == ""), label_icon_kg, paste(label_icon_kg,signif_weight,sep=" ")))%>%
+  mutate(label = if_else(Year == 2025, label,NA),
+         label_kg = if_else(Year == 2025, label_kg,NA)) %>%
+      filter(Year > 2011) %>%
+ # filter( Year < 2023) %>%
+  mutate(y_coord = case_when(
+    Sector == "Veterinary" ~ 60,
+    Sector == "Human - Community" ~ 90,
+    Sector == "Human - Hospital" ~ 30,
+    Sector == "Human" ~ 120)) %>%
+     mutate(y_coord_kg = case_when(
+    Sector == "Veterinary" ~ 120,
+    Sector == "Human - Community" ~ 60,
+    Sector == "Human - Hospital" ~ 30,
+    Sector == "Human" ~ 90)) %>%
+  mutate(Species = if_else(grepl("Veterinary", Sector), "Veterinary", "Human")) %>%
+  mutate(Sector = case_when(
+    Sector == "Veterinary" ~ "Veterinary",
+    Sector == "Human - Community" ~ "Human - Community",
+    Sector == "Human - Hospital" ~ "Human - Hospital",
+    Sector == "Human" ~ "Human - Total")) %>%    
+  mutate(Sector = factor(Sector, 
+                              levels = c("Human - Total", "Human - Community","Human - Hospital", "Veterinary")))
+
+#make line for 2023 to add icon
+
+add_line <-  tibble(
+  "Year" = c(2025,2025),
+  "Measurement" = c("none","none"),
+  "Value" = c(0,0),
+  "Unit" = c("mg","mg"),
+  "Sector"  =  c("none","none"),
+  "kg.active.product" = c(0,0),
+  "tonnes.of.biomass" = c(0,0),
+  "Category"= c(NA,NA),
+  "Year_simple"= c(NA,NA),
+  "icon"= c(NA,NA),
+  "signif"= c(NA,NA),
+  "label_icon"= c(NA,NA),
+  "label" = c(NA,NA),
+  "y_coord"= c(NA,NA),
+    "icon_weight"= c(NA,NA),
+  "signif_weight"= c(NA,NA),
+  "label_icon_kg"= c(NA,NA),
+  "label_kg" = c(NA,NA),
+  "y_coord_kg"= c(NA,NA),
+  "Species"= c("You","Zoo"))
+
+
+comparative_graph_data1<-rbind(comparative_graph_data,add_line)
+
+
+```
+   
+                 
+              
+\newpage      
+
+
+# 6. Intersectoral antimicrobial consumption
+
+<!--
+**Contents**
+
+6.1 [Methodology](#paragraph48)\
+6.2 [Total consumption](#paragraph49)\
+6.3 [Consumption by class](#paragraph410)
+-->
+
+The BELMAP report is grounded in the “One Health” concept, which underscores the importance of intersectoral exchanges and cooperation to effectively tackle antimicrobial resistance (AMR). Comparing antimicrobial consumption (AMC) across human and veterinary sectors poses challenges due to differing metrics and hard-to-standardize denominators. In this chapter, we use two common metrics to facilitate AMC comparison across both sectors: antibiotic consumption expressed as mg per kg of estimated biomass and tonnes of active product.
+
+## 6.1 Methodology {#paragraph48}
+
+To enable comparisons with previous European reports, the analyses followed the methodology used in the [JIACRA reports](https://data.europa.eu/doi/10.2900/056892), with slight modifications in the selection of veterinary medicinal products included in the total consumption analysis to align with the BelVet-SAC reporting of the sales data. The rationale behind the selection of antimicrobial classes for further analysis can be found in Table 3 of the JIACRA III report.
+
+Data on antimicrobial sales in animals, expressed in mg/kg biomass, were obtained from the [BelVet-SAC reports](https://www.fagg-afmps.be/nl/DIERGENEESKUNDIG_gebruik/geneesmiddelen/geneesmiddelen/goed_gebruik/Antibiotica_0)  and Chapter 5 of this report.
+
+For the human sector, AMC data for Belgium, stratified by sector (community and hospital) were prepared by Sciensano according to the [ESAC-Net protocol](https://www.ecdc.europa.eu/en/about-us/partnerships-and-networks/disease-and-laboratory-networks/esac-net). Community and hospital consumption data were obtained from the National Institute for Health and Disability Insurance (NIHDI) reimbursement data. From 2024 onward, pharmacy sales data from Farmaflux were used to replace NIHDI reimbursement data at the molecule level for fluoroquinolones (J01M) and amphenicols (J01B), as described in [Section 4.1](#paragraph11). For each antimicrobial product, the quantity of active substance was calculated by multiplying the number of packages by the product strength and package size. The resulting quantities were converted to mg of active substance and aggregated by antimicrobial class and sector.
+
+Annual human biomass in Belgium was estimated based on demographic data (population count by age and gender, from [Eurostat](https://ec.europa.eu/eurostat/cache/metadata/en/demo_pop_esms.html)) combined with body mass estimates by age and gender (from the European Food Safety Authority in their report [‘Guidance on selected default values to be used by the EFSA Scientific Committee, Scientific Panels and Units in the absence of actual measured data'](https://www.efsa.europa.eu/en/efsajournal/pub/2579)). For the intersectoral comparison, hospital consumption was expressed per kg of estimated total human biomass, rather than using a specific inpatient denominator as in the BeH-SAC analysis.
+
+
+## 6.2 Total Consumption {#paragraph49}
+
+In 2025, 8.8% more mass of active substance was consumed in the veterinary sector compared to the human sector (102.5 tonnes vs 94.25 tonnes), based on sales and reimbursement data respectively (Figure 10A). Veterinary consumption decreased substantially from 242.5 tonnes in 2016 to 102.5 tonnes in 2025, whereas human consumption declined more modestly over the same time period, from 107.8 to 94.3 tonnes. By 2025, total consumption was therefore broadly similar in the two sectors. These trends in total antimicrobial consumption coincide with a  decrease in the estimated biomass of the domesticated animal population (`r paste0("2", "\u00A0", "068")` thousand tonnes in 2016 to `r paste0("1", "\u00A0", "993")` thousand tonnes in 2025), while human population biomass increased from 702 to 744 thousand tonnes.
+
+Figure 10B shows the population-weighted comparison of AMC in humans, considering both the community and hospital sectors, and animals, expressed as mg per kg of overall estimated biomass for the years 2012-2025. Significant reductions in total AMC (expressed in mg/kg estimated biomass) are observed over time both in humans and animals. The consumption in humans and animals within years also correlates (Spearman’s rank correlation coefficient, rho = 0.80, p = 0.001), indicating that changes in consumption in the two sectors tended to occur in the same direction and during similar periods. Human consumption generally declined more slowly than veterinary consumption; however, human consumption in mg/kg decreased by 8% from 2024-2025, representing the most significant annual decrease to date with the exception of the significant reductions seen during the COVID-19 years in 2020 and 2021. 
+
+These overall reductions in human and veterinary consumption align with patterns observed in Europe as reported in the [JIACRA report](https://data.europa.eu/doi/10.2900/056892). However, there are notable deviations in the Belgian data when compared with the European data. Firstly, Europe-wide reports indicate that 2016 was the first year when average population-weighted consumption (mg/kg estimated biomass) in human medicine exceeded that of animals; in Belgium, this pattern has been consistent throughout the surveillance period (Figure 10B). Secondly, while European reports stated hospital consumption comprises, on average, 10% of total consumption, Belgian hospitals accounted for 19.8% of population-weighted human AMC in 2025. Furthermore, while considerable reductions are observed in community AMC, consumption (in mg/kg) within hospitals has remained stationary, resulting in an overall increase in the relative contribution of hospitals to the total consumption (15.3% in 2012, 19.8% in 2025). A recent [comparative study](https://www.mdpi.com/2079-6382/15/7/664) also reported a decline in veterinary AMC across Europe, whereas human AMC stagnated or increased between 2018 and 2024. In Belgium, a resurgence in human AMC was also observed after the pandemic, with a smaller reduction in human AMC than in animals. Nevertheless, human AMC remained below 2018 levels, with an overall decline of -6.0 % between 2018 and 2024, which further improved with the more promising decline between 2024 and 2025, recording a reduction of -13.7% (in mg/kg) from 2018 to 2025.
+
+
+```{r 4.2_AMC_total, fig.dim=c(18,10), fig.cap="**Figure 10** —A. Total consumption (tonnes) and B. Population-weighted mean of the total consumption of antimicrobials in humans and animals, Belgium, for 2012 - 2025. Source: Human data: Reimbursed consumption ESAC-Net supplemented by pharmacy sales data for J01M and J01B from 2024 onward; Veterinary: Total sales BelVet-SAC report"}
+
+question_fig1 <- comparative_graph_data1 %>%
+  # filter(Measurement == "Total",
+  #        Sector != "Human - Total",
+  #        Year > 2011) %>%
+#  mutate(Species = if_else(Sector == "Veterinary", "Veterinary", "Human")) %>%
+  ggplot()+
+  geom_bar(data = comparative_graph_data1[!(comparative_graph_data1$Sector == "Human - Total"),], aes(x=Species, y = as.numeric(kg.active.product/1000), fill = Sector, colour = Species), stat="identity", position = "stack", size = 1.5)+
+  scale_fill_manual(values = BELMAP_intersect_AMC_colourscheme )+
+  scale_colour_manual(values = BELMAP_intersect_AMC_colourscheme,breaks = NULL)+
+  facet_wrap(~Year, nrow=1, strip.position = "bottom", scales = "free_x")+
+  #  scale_alpha_manual(values = c("Primary" = 1, "Secondary" = 0.5))+
+  # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+  #  scale_x_continuous(limits = c(0,4), breaks ="none")+
+ # scale_y_continuous(limits = c(-1,175), breaks = seq(0,150,50))+
+    geom_richtext(aes(x = 4, y = y_coord_kg,
+                      label = label_kg,
+                      fill = Sector), stat = "unique",
+                  colour= "white", show.legend = FALSE, size = 4)+  # # fill = NA, label.color = NA, # remove background and outline
+  # # label.padding = grid::unit(rep(0, 4), "pt")) +
+  # #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+  labs(y= "Antimicrobial Consumption\n(tonnes active product)", x = "")&
+  moiras_graph_theme()+
+  theme(axis.text.x = element_blank(),
+        strip.background = element_blank(),
+        panel.border = element_blank(),
+        panel.grid = element_blank(),
+        panel.background = element_blank(),
+        axis.ticks.x = element_blank(),
+        strip.text.x.bottom = element_text(size = 14),
+        legend.position = "none"
+  )
+
+
+Comparative_graph_AMC <- comparative_graph_data1 %>%
+     ggplot()+
+    geom_bar(data = comparative_graph_data1[!(comparative_graph_data1$Sector == "Human"),], aes(x=Species, y = as.numeric(Value), fill = Sector, colour = Species), stat="identity", position = "stack", size = 1.5)+
+    scale_fill_manual(values = BELMAP_intersect_AMC_colourscheme )+
+      scale_colour_manual(values = BELMAP_intersect_AMC_colourscheme,breaks = NULL)+
+    facet_wrap(~Year, nrow=1, strip.position = "bottom", scales = "free_x")+
+  #  scale_alpha_manual(values = c("Primary" = 1, "Secondary" = 0.5))+
+    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+  #  scale_x_continuous(limits = c(0,4), breaks ="none")+
+    scale_y_continuous(limits = c(-1,175), breaks = seq(0,150,50))+
+    geom_richtext(aes(x = 4, y = y_coord,
+                      label = label,
+                      fill = Sector), stat = "unique",
+                  colour= "white", show.legend = FALSE, size = 4)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+    #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(y= "Antimicrobial Consumption\n(mg/kg biomass)", x = "")&
+    moiras_graph_theme()+
+    theme(axis.text.x = element_blank(),
+          strip.background = element_blank(),
+          panel.border = element_blank(),
+          panel.grid = element_blank(),
+          panel.background = element_blank(),
+          axis.ticks.x = element_blank(),
+          strip.text.x.bottom = element_text(size = 14)
+          ) 
+
+question_fig1/Comparative_graph_AMC + plot_annotation(tag_levels = "A")
+# # proportion hospital
+# 
+# proportion_hospital <- Human_vet_AMC %>%
+#   filter(grepl("Total", Measurement)) %>%
+#   filter(Sector == "Human"|Sector == "Human - Hospital") %>%
+#   dplyr::select(Year,Value,Sector) %>%
+#   pivot_wider(names_from = Sector, values_from = Value) %>%
+#   filter(Year > 2011) %>%
+#   filter(Year <2023) %>%
+#   mutate(Hosp_contribution = `Human - Hospital`/Human )
+# 
+# proportion_hospital
+# 
+# # 
+# #spearmans rank correlation - 
+# # human and veterinary totals correlate ? 
+# dataset_AMC <- Human_vet_AMC %>%
+#   filter(grepl("Total", Measurement)) %>%
+#   filter(Sector == "Human"|Sector == "Veterinary") %>%
+#   dplyr::select(Year,Value,Sector) %>%
+#   pivot_wider(names_from = Sector, values_from = Value) %>%
+#   filter(Year > 2011) %>%
+#   filter(Year <2023)
+
+  # #Spearman (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <rho> and a p-value of <p-value>.
+  # Scor_Value <- cor(dataset_AMC$Veterinary , dataset_AMC$Human, method = "spearman")
+  # Scortest_Value <- cor.test(dataset_AMC$Veterinary , dataset_AMC$Human, method = "spearman")
+  # Scor_Value
+  # #[1] -0.9818182
+  # 
+  # Scortest_Value
+
+
+#      rho 
+#0.8424242      p-value = 0.004459
+
+```
+
+## 6.3 Consumption by class {#paragraph410}
+
+Figure 11 shows consumption of selected antimicrobial classes in 2025, expressed as mg per kg of estimated biomass. In human medicine, penicillins were by far the most consumed class, followed by 1^st^/2^nd^-generation cephalosporins, macrolides and quinolones, broadly consistent with the pattern observed in European countries. Hospital consumption contributed significantly to total human consumption of penicillins and 1^st^/2^nd^-generation cephalosporins, whereas consumption of macrolides, tetracyclines, quinolones, and trimethoprim and sulfonamides were mainly in the community. Carbapenems and 3^rd^/4^th^-generation cephalosporins were almost exclusively consumed in hospital settings.   
+
+In the veterinary sector, the most sold antimicrobial classes in 2025 (in mg per kg biomass) were penicillins, tetracyclines, macrolides and trimethoprim/sulfonamides.   
+
+Overall, humans exhibited higher population-corrected consumption (mg/kg biomass) for penicillins, cephalosporins (all generations), and quinolones. In contrast, animals had higher consumption of the remaining considered antimicrobial classes (trimethoprim/sulfonamides, tetracyclines, aminoglycosides, macrolides, polymyxins). It should be noted that no medicinal products containing carbapenems have been, nor are, licensed for use in animals. 
+
+
+```{r 4.3_AMC_molecule, fig.dim=c(8,6), fig.cap="**Figure 11** — Comparison of consumption of antimicrobial classes in humans and animals, ordered by total consumption, Belgium, 2025 Source: Human data: Reimbursed consumption ESAC-Net supplemented by pharmacy sales data for J01M and J01B from 2024 onward; Veterinary: Sales data BelVet-SAC report 2025"}
+
+
+category_AMC_2025 <- Human_vet_AMC %>%
+  filter(!grepl("Total",Measurement)) %>%
+  filter(Year == 2025) %>%
+  filter(Sector != "Human") %>% 
+  mutate(Measurement = str_replace(Measurement, "\\n", " "),
+                  Measurement = gsub("Sulphonam$", "sulfonamides", Measurement)) %>%
+  mutate(Species = if_else(grepl("Veterinary", Sector), "Veterinary", "Human")) %>%
+  group_by(Measurement) %>%
+  mutate(total_consumpt = sum(Value)) %>%
+  ungroup()
+
+
+category_AMC_2025_write <- Human_vet_AMC %>%
+  filter(!grepl("Total",Measurement)) %>%
+  filter(Year == 2025) %>%
+  filter(!grepl("Human -",Sector )) %>% 
+  mutate(Measurement = str_replace(Measurement, "\\n", " ")) %>%
+  mutate(Species = if_else(grepl("Veterinary", Sector), "Veterinary", "Human")) %>%
+  arrange(Measurement)
+# category_AMC_2023b <- Human_vet_AMC %>%
+#   filter(!grepl("Total",Measurement)) %>%
+#   filter(Year == 2023) %>%
+#   filter(Sector == "Human - Total"| Sector == "Food producing animal")
+
+(category_graph1<-    category_AMC_2025 %>%
+  mutate(volume = if_else(Species == "Veterinary", -Value, Value),
+         Sector = gsub("Ambulatory", "Community", Sector)) %>%
+  ggplot() +
+  geom_bar(aes(x = fct_reorder(Measurement, total_consumpt), y = volume, fill = Sector), stat = "identity",
+           position = "stack")+  #, colour = Species
+  #geom_vline(yintercept = 0, colour = "black")+
+    scale_fill_manual(values = BELMAP_intersect_AMC_colourscheme)+
+    scale_colour_manual(values = BELMAP_intersect_AMC_colourscheme, guide = 'none')+
+  coord_flip()+
+  scale_y_continuous(limits = c(-50,120),breaks = c(-40,0,40,80,120),labels = c(40,0,40,80,120))+
+  #   geom_text(aes(y = -78, x = -0.1, label = "80"), size = 3.5,  angle = 90, colour = "black", hjust = 1.5)+
+  # geom_text(aes(y = -40, x = -0.1, label = "40"), size = 3.5,  angle = 90, colour = "black", hjust = 1.5)+
+  # geom_text(aes(y = 0, x = -0.1, label = "0"), size = 3.5,  angle = 90, colour = "black", hjust = 1.5)+
+  # geom_text(aes(y = 40, x = -0.1, label = "40"), size = 3.5,  angle = 90, colour = "black", hjust = 1.5)+
+  # geom_text(aes(y = 80, x = -0.1, label = "80"), size = 3.5,  angle = 90, colour = "black", hjust = 1.5)+
+    labs(x = "Antimicrobial group", y = "Consumption (mg/kg)")+
+    #  moiras_graph_theme()+
+    theme(#text = element_text(family = "Gill Sans MT"),
+          panel.background = element_blank(), #transparent panel bg
+          plot.background = element_blank(), #transparent plot bg
+          panel.grid.major.y =  element_line(colour = "#ccc6c4"), #grey y major gridlines
+          panel.grid.major.x =  element_blank(), #remove major gridlines
+          panel.grid.minor = element_blank(), #remove minor gridlines
+  # legend.background = element_rect(fill='#001f3f'), #transparent legend bg
+  legend.title = element_text(size = 14),
+  legend.text = element_text(size = 10),
+  #  legend.box.background = element_rect(fill='#001f3f'),
+  axis.text = element_text(size = 10),
+  #plot.background=element_blank(),#, , size = 10, family = "calibri"
+  axis.title = element_text(size = 14),
+  legend.position = "top",
+  legend.direction = "horizontal")+
+    guides(fill =guide_legend(nrow=2,byrow=TRUE)))
+
+
+```

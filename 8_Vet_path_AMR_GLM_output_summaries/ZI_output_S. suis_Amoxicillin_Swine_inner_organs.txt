@@ -1,0 +1,106 @@
+ZI check for veterinary pathogen: 
+S. suis_Amoxicillin_Swine_inner_organs
+=======================================
+Output from ZI NB model
+=======================================
+
+Call:
+zeroinfl(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)) | Year_simple, data = dataset_analysis, 
+    dist = "negbin", link = "logit")
+
+Pearson residuals:
+    Min      1Q  Median      3Q     Max 
+-0.9943 -0.6580 -0.2685  0.1928  1.6744 
+
+Count model coefficients (negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -3.73855    0.34613 -10.801   <2e-16 ***
+Year_simple -0.22205    0.09504  -2.336   0.0195 *  
+Log(theta)   3.81329    5.83220   0.654   0.5132    
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)  -6.3065     4.1492  -1.520    0.129
+Year_simple   0.7761     0.5418   1.433    0.152
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta = 45.299 
+Number of iterations in BFGS optimization: 32 
+Log-likelihood: -18.98 on 5 Df
+
+=======================================
+Output from ZI Poisson model
+=======================================
+
+Call:
+zeroinfl(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)) | Year_simple, data = dataset_analysis, 
+    dist = "poisson", link = "logit")
+
+Pearson residuals:
+    Min      1Q  Median      3Q     Max 
+-1.0047 -0.6749 -0.2738  0.1797  1.7220 
+
+Count model coefficients (poisson with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -3.74168    0.32773 -11.417   <2e-16 ***
+Year_simple -0.21900    0.08812  -2.485    0.013 *  
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)  -6.2894     4.1019  -1.533    0.125
+Year_simple   0.7787     0.5375   1.449    0.147
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Number of iterations in BFGS optimization: 11 
+Log-likelihood:   -19 on 4 Df
+
+=======================================
+Model Comparisons
+=======================================
+AIC of ZI NB model: 47.9622288241951
+AIC of ZI Poisson model: 45.9962932548066
+
+Vuong Test NB vs ZI NB model----------
+
+[1] "Vuong Non-Nested Hypothesis Test-Statistic: "                  
+[2] "(test-statistic is asymptotically distributed N(0,1) under the"
+[3] " null that the models are indistinguishible)"                  
+[4] "-------------------------------------------------------------" 
+[5] "              Vuong z-statistic             H_A p-value"       
+[6] "Raw                  -0.6079894 model2 > model1 0.27160"       
+[7] "AIC-corrected         0.8908667 model1 > model2 0.18650"       
+[8] "BIC-corrected         1.2542694 model1 > model2 0.10487"       
+
+Vuong Test Poisson vs ZI Poisson model----------
+[1] "Vuong Non-Nested Hypothesis Test-Statistic: "                  
+[2] "(test-statistic is asymptotically distributed N(0,1) under the"
+[3] " null that the models are indistinguishible)"                  
+[4] "-------------------------------------------------------------" 
+[5] "              Vuong z-statistic             H_A p-value"       
+[6] "Raw                  -0.6615591 model2 > model1 0.25413"       
+[7] "AIC-corrected         0.5250249 model1 > model2 0.29978"       
+[8] "BIC-corrected         0.8127161 model1 > model2 0.20819"       
+
+LR Test ZI Poisson vs ZI NB model
+[1] "Likelihood ratio test"                                                 
+[2] ""                                                                      
+[3] "Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size)) | "
+[4] "    Year_simple"                                                       
+[5] "Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size)) | "
+[6] "    Year_simple"                                                       
+[7] "  #Df  LogLik Df  Chisq Pr(>Chisq)"                                    
+[8] "1   4 -18.998                     "                                    
+[9] "2   5 -18.981  1 0.0341     0.8536"                                    
+
+LR Test ZI NB vs ZI Poisson model
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+  #Df  LogLik Df  Chisq Pr(>Chisq)
+1   5 -18.981                     
+2   4 -18.998 -1 0.0341     0.8536

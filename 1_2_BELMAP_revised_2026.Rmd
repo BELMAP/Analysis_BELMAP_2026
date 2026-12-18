@@ -1,0 +1,1583 @@
+---
+output:
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+  pdf_document: 
+      latex_engine: lualatex
+  html_document:
+    df_print: paged
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+header-includes:
+- \usepackage{placeins}
+- \usepackage{caption}
+- \captionsetup[figure]{labelformat=empty}
+- \captionsetup[table]{labelformat=empty}
+- \usepackage{fontspec}
+- \setmainfont{Gill Sans MT}
+- \usepackage{fancyhdr}
+- \pagestyle{fancy}
+- \fancyfoot[LE,RO]{BELMAP2025|\thepage}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+```{r load_data_and_themes, include=FALSE}
+
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+library(officedown)
+library(flextable)
+library(ftExtra)
+library(tidyverse)
+
+
+moiras_graph_theme2<- function(..., base_size = 12){theme(
+   panel.background = element_blank(), #transparent panel bg
+  plot.background = element_blank(), #transparent plot bg
+  panel.grid.major.y =  element_line(colour = "#ccc6c4"), #grey y major gridlines
+  panel.grid.major.x =  element_blank(), #remove major gridlines
+  panel.grid.minor = element_blank(), #remove minor gridlines
+  # legend.background = element_rect(fill='#001f3f'), #transparent legend bg
+  legend.title = element_text(size = 16,family = "Gill Sans MT"),
+  legend.text = element_text(size = 14,family = "Gill Sans MT"),
+  #  legend.box.background = element_rect(fill='#001f3f'),
+ # text = element_text( family = "Gill Sans MT"),
+  axis.text = element_text(size = 14,family = "Gill Sans MT"),
+  #plot.background=element_blank(),#, , size = 10, family = "calibri"
+  axis.title = element_text(size = 16,family = "Gill Sans MT"),
+  axis.ticks.x = element_blank(),
+  axis.text.x = element_text(angle = 90,vjust = 0.5, hjust = 0.5,family = "Gill Sans MT"),
+  # strip.background = element_blank(),
+  # strip.text = element_text(size = 20),
+  legend.position = "top",
+  legend.direction = "horizontal",
+  title = element_text(size = 22,family = "Gill Sans MT")
+)}
+
+arrow_right <-  "<span style='font-family:fa-solid'>&#xf061;</span>"
+arrow_trend_up <- "<span style='font-family:fa-solid'>&#xe098;</span>"
+arrow_trend_down <- "<span style='font-family:fa-solid'>&#xe097;</span>"
+
+BELMAP_Indicator_colourscheme <- c("MDR"="#e31a1c",
+                                    "pan-S" = "#33a02c",
+                                    "MRSA" = "#1f78b4",
+                                    "3GC resistance - ESBL producers"= "#a6cee3",
+                                    "Fluoroquinolone resistance - Ciprofloxacin" = "#b2df8a",
+                                    "Colistin resistance" = "#1f78b4")
+
+
+
+BELMAP_Human_AntiB_colourscheme <- c("Glycopeptides" = "#33a02c",
+                                     "3rd and 4th generation\ncephalosporins" = "#1a1a1a",
+                                     "Fluoroquinolones" = "#fdbf6f",
+                                     "Polymixins" = "#1a1a1a",
+                                     "Piperacillin + inhibitor" = "#1f78b4",
+                                     "Linezolid" = "#ff7f00",
+                                     "Carbapenems" = "#a6cee3")
+
+DATA_ROOT <- "C:/Users/IrPo11708/Documents/BELMAP2026_analysis/"
+
+#-----------------------------------------------------------------------------------
+#2. Load amc data-----
+Human_AMC_Data <- read_csv2(paste0(DATA_ROOT,"Data/1.AMC/Human_AMC/Human_AMC_2026.csv"),
+                            na = c("", "NA", "-"),
+                            trim_ws = TRUE)%>%
+  mutate(Year_simple= Year - 2011)
+
+
+
+#load amc graph data --------------------------------------------------
+
+Hospital_proportions_graph_data <-read_csv("2_Human_AMC_analysis_outcomes_10yr.csv")
+
+
+Community_DID <- Human_AMC_Data %>%
+  filter(Sector == "Ambulant",
+         Unit == "DDD/1000 inhabitants/day",
+         `ATC group` == "J01",
+         Region == "Belgium")
+
+# load vet amc data -----------------------------------
+
+Vet_AMC_Data <- read.csv2("C:/Users/IrPo11708/Documents/BELMAP2026_analysis/Data/1.AMC/Veterinary_AMC/Veterinary_AMC_2026.csv",
+                         sep = ";", header = TRUE)%>%
+  mutate(Year_simple= Year - 2011)# %>%
+  #dplyr::select(-X)
+
+Vet_AMC_sales <-  Vet_AMC_Data %>%
+  filter(grepl("mg/kg biomass", Unit))
+  
+Vet_AMC_use <-  Vet_AMC_Data %>%
+  filter(grepl("Median BD100", Unit))
+
+
+graph_data_vet_complete_use <- read.csv("3_v02_vet_AMC_analysis_outcomes_use.csv", header = TRUE,
+                                sep = ",") %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate
+  )) %>%
+  mutate(label = if_else(signif == "", label_icon, paste(label_icon,signif,sep=" ")))
+
+
+graph_data_vet_complete <- read.csv("3_v02_vet_AMC_analysis_outcomes.csv", header = TRUE,
+                                sep = ",") %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate
+  )) %>%
+  mutate(label = if_else(signif == "", label_icon, paste(label_icon,signif,sep=" ")))
+
+# load Human AMR data -------------------------------
+
+graph_data_complete_human <- read_csv2("5_Human_AMR_graph_data_v02.csv") %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate,
+    .default = "")
+  )%>%
+  mutate(label_icon2 = ifelse(is.na(label_icon2), "", label_icon2),
+         signif_level = ifelse(is.na(adjusted_signif), " " , adjusted_signif),
+         label = paste(label_icon,signif_level," ",label_icon2, sep=" "),
+         Antibiotic = ifelse(Antibiotic== "AG, FQ And 3GC Resistance", "MDR", Antibiotic)
+         
+         )%>%
+  mutate(Year=as.numeric(Year)) %>%
+  mutate(Surveillance = if_else(Surveillance == "AMR", "NSIH-AMR", Surveillance)) %>%
+  mutate(Matrix = if_else(Matrix == "Blood_CSF", "Blood or CSF", Matrix)) %>%
+  mutate(Antibiotic = if_else(Antibiotic == "Carbapenems", 	"Carbapenem Resistance", Antibiotic )) %>%
+  mutate(Category = paste(Pathogen, Antibiotic, sep = "-"))
+
+
+# select primary and secondary 
+
+Primary <- c("K.pneumoniae-Carbapenem Resistance","E.coli-3GC Resistance",
+             "S. aureus-Methicillin Resistance")
+Secondary <- c("K.pneumoniae-MDR", "S. pneumoniae-Macrolide Resistance",
+               "S. pneumoniae-Penicillin Resistance",  
+               "E.coli-Ciprofloxacin Resistance","E. faecium-vancomycin Resistance", "P.aeruginosa-Carbapenem Resistance") #"E.coli-Colistin Resistance",
+
+selected <- c( "E.coli-3GC Resistance_Blood or CSF",
+              "E.coli-Ciprofloxacin Resistance_Urine", "K.pneumoniae-Carbapenem Resistance_Blood or CSF",
+              "K.pneumoniae-MDR_Blood or CSF", "S. aureus-Methicillin Resistance_Blood or CSF",
+              "S. pneumoniae-Penicillin Resistance_NRC_isolates", "S. pneumoniae-Macrolide Resistance_NRC_isolates","P.aeruginosa-Carbapenems Resistance_Blood or CSF","E. faecium-vancomycin Resistance_Blood or CSF") #"E.coli-Colistin Resistance_Blood or CSF",
+Human_indicators <- graph_data_complete_human %>%
+  mutate(Category2 = paste(Category,Matrix, sep = "_")) %>%
+  filter(Category2 %in% selected,
+         Region == "Belgium") %>%
+    mutate(Indicator = if_else(Category %in% Primary, "Primary Indicators", "Secondary Indicators"))
+
+ears_incidence <- read.csv("ears_incidencence_numbers_2026.csv")
+
+
+
+
+# load food prod AMR data -----------------------------------
+
+
+
+graph_data_complete_food_AMR <- read.csv("7_food_producing_data_and_GLM_predictions_adjusted_2026_v01.csv") %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate,
+    is.na(icon) ~ ""),
+    adjusted_signif = ifelse(is.na(adjusted_signif), " ", adjusted_signif),
+    label_icon2 = case_when(
+      recent_years_sign == "arrow-right-long" ~ arrow_right,
+      recent_years_sign == "arrow-trend-up" ~ arrow_trend_up,
+      recent_years_sign == "arrow-trend-down" ~ arrow_trend_down,
+      recent_years_sign == "" ~ "",
+      is.na(recent_years_sign) ~ "",
+      .default = ""
+    )) %>%
+  mutate(Level_indicator = if_else(Indicator %in% c("MDR", "pan-S"),"Primary","Secondary")) %>%
+  mutate(label = paste(label_icon,adjusted_signif," ",label_icon2, sep=" "))%>%
+  mutate( CI_upper = if_else( CI_upper>100,100, CI_upper))
+
+y_coords_last_year <-   graph_data_complete_food_AMR %>%
+
+  # Take the most recent year for each indicator
+  group_by(Host, Pathogen, Level_indicator, Indicator) %>%
+  filter(Year == max(Year, na.rm = TRUE)) %>%
+  ungroup() %>%
+  
+  # Rank indicators separately within each Host/Pathogen/Level
+  group_by(Host, Pathogen, Level_indicator) %>%
+  mutate(
+    rank = rank(
+      Percent_resistant_predict,
+      ties.method = "first"
+    ),
+    y_coord = case_when(
+      rank == 1 ~ 10,
+      rank == 2 ~ 30,
+      rank == 3 ~ 50
+    )
+  ) %>%
+  ungroup() %>%
+  
+  dplyr::select(Host, Pathogen, Indicator, y_coord)
+
+graph_data_food_prod_complete_labels <- left_join(graph_data_complete_food_AMR,y_coords_last_year, by = c("Host","Pathogen","Indicator"))
+
+
+# load vet path data ---------------------
+
+
+
+graph_data_vetpath_ecoli <- read_csv2("Vet_path_indicatorsAMR_data_and_GLM_predictions_2026_adjusted_v01.csv") %>%
+  filter(!grepl("yr", Source)) %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate,
+    is.na(icon) ~ NA),
+    label_icon2 = case_when(
+      recent_years_sign == "arrow-right-long" ~ arrow_right,
+      recent_years_sign == "arrow-trend-up" ~ arrow_trend_up,
+      recent_years_sign == "arrow-trend-down" ~ arrow_trend_down,
+      recent_years_sign == "" ~ "",
+      is.na(recent_years_sign) ~ "",
+      .default = ""
+    )) %>%
+  mutate(adjusted_signif = if_else(is.na(adjusted_signif),"",adjusted_signif)) %>%
+  mutate(label = paste(label_icon,adjusted_signif," ",label_icon2, sep=" ")) %>%
+  mutate(Year=as.numeric(Year))  %>%
+  mutate(Antibiotic1= str_to_title(Antibiotic),
+         Source = str_to_title(Source)) %>%
+  mutate(Antibiotic = case_when(
+    grepl("Fluoroquinolone",Antibiotic1) ~ "Fluoroquinolone resistance - Enrofloxacin",
+    grepl("Colistin",Antibiotic1) ~ "Colistin resistance",
+    grepl("Third Gen Cephalosporin",Antibiotic1) ~ "3GC resistance - Ceftiofur"
+  )) 
+
+graph_data_vetpath_ecoli_other_cattle <- read_csv2("Vet_path_indicatorsAMR_data_and_GLM_predictions_2026_adjusted_v01.csv") %>%
+  filter(grepl("yr", Source)) %>%
+  mutate(Year=as.numeric(Year))  %>%
+  mutate(Antibiotic1= str_to_title(Antibiotic)) %>%
+  mutate(Antibiotic = case_when(
+    grepl("Fluoroquinolone",Antibiotic1) ~ "Fluoroquinolone resistance - Enrofloxacin",
+    grepl("Colistin",Antibiotic1) ~ "Colistin resistance",
+    grepl("Third Gen Cephalosporin",Antibiotic1) ~ "3GC resistance - Ceftiofur"
+  )) %>%
+  mutate(
+    population = Source,
+    Source = "Cattle",
+    label_icon = ""
+  ) 
+
+BELMAP_vetpath_Indicator_colourscheme <- c("3GC resistance - Ceftiofur" = "#a6cee3",
+                                   "Fluoroquinolone resistance - Enrofloxacin" = "#b2df8a",
+                                   "Colistin resistance" = "#1f78b4")
+
+y_coords_last_year_vetpath <-   graph_data_vetpath_ecoli %>%
+  
+  # Take the most recent year for each indicator
+  group_by(Source, Antibiotic) %>%
+  filter(Year == max(Year, na.rm = TRUE)) %>%
+  ungroup() %>%
+  
+  # Rank indicators separately within each Host/Pathogen/Level
+  group_by(Source,) %>%
+  mutate(
+    rank = rank(
+      Percent_resistant_predict,
+      ties.method = "first"
+    ),
+    y_coord = case_when(
+      rank == 1 ~ 10,
+      rank == 2 ~ 30,
+      rank == 3 ~ 50
+    )
+  ) %>%
+  ungroup() %>%
+  
+  dplyr::select(Source, Antibiotic, y_coord)
+
+graph_data_vetpath_ecoli_labels <- left_join(graph_data_vetpath_ecoli,y_coords_last_year_vetpath,
+                                             by = c("Source", "Antibiotic"))
+
+
+
+
+```
+
+\FloatBarrier
+
+\newpage
+
+# Editorial {#paragraph00}
+
+Antimicrobial agents are vital for treating and preventing the spread of diseases.  However, pathogens like bacteria and fungi can develop resistance to these drugs, a severe consequence, especially in the face of antimicrobial overuse and misuse. Antimicrobial resistance (AMR) is a growing, global threat, with the [World Health Organisation (WHO) finding](https://www.who.int/publications/i/item/9789240116337) 1 in 6 bacterial infections globally were resistant to antibiotics in 2023.  
+
+A key step in the fight against antimicrobial resistance is the careful monitoring of drug usage and resistance patterns. This surveillance is key to developing, and monitoring the effect of, interventions such as optimal treatment guidelines and infection prevention and control programs.
+
+In Belgium, antimicrobial consumption (AMC) and resistance is monitored in various settings including human medicine, food-producing animals, and the food supply chain. As the results from these diverse programs are reported separately, it can be challenging to gain a clear overview of the trends in AMR and AMC across sectors in Belgium.
+
+The BELMAP report aims to provide this overview - comprehensively summarising results and trends from existing surveillance programs from all sectors - and directing readers to the detailed sector-specific reporting. Cross-sectoral collaboration also allows the BELMAP network to identify potential gaps and make recommendations for improving future monitoring.
+
+To achieve this, a cross-sectoral editorial board has formulated and
+updated "key indicators" for monitoring AMC and AMR. These indicators, reported in the [editorial summary](#paragraph001),
+draw inspiration from those proposed by the European Centre for Disease
+Prevention and Control (ECDC), the European Food Safety Authority
+(EFSA), and the European Medicines Agency (EMA), with some modifications to better align with the Belgian, One-Health context.
+
+The sixth edition of BELMAP presents data from 2025, and highlights emerging strains that pose particular concern and innovative research projects in AMR and AMC monitoring in humans, animals, and the environment.
+
+We hope you enjoy reading BELMAP 2026.
+
+
+\FloatBarrier
+
+\newpage
+
+# 1. Executive Summary {#paragraph001}
+
+BELMAP makes use of **key outcome indicators** to summarize trends in
+antimicrobial consumption (AMC) and antimicrobial resistance (AMR) in
+humans and food-producing animals in Belgium. The selected indicators,
+slightly modified from those recommended by [ECDC, EFSA and EMA in
+2017](https://www.efsa.europa.eu/en/efsajournal/pub/5017), are divided
+into primary and secondary indicators.
+
+Primary indicators broadly reflect the situation concerning AMC and AMR.
+They do not cover all aspects of AMC and AMR epidemiology and remain
+arbitrary, but can be used to provide a **general assessment of the overall situation**. Secondary indicators are designed to provide
+information on more specific issues that are also considered important
+for public health, but have a more restricted scope, or to encompass
+areas that are not fully covered by the primary indicators. The level of
+statistical significance of up-and downward trends are indicated with
+asterisks, and targets are depicted with lines (see
+Chapter 2 for more details on methods and figure notation). In addition to these
+indicators presented in the executive summary, the BELMAP report brings
+together further AMC and AMR surveillance data to complete the overview
+of the Belgian situation.
+
+The evolution of resistance and consumption are indicated with increasing/decreasing arrows for the entire study period (first icon) and the last 5 years compared to the previous years (second icon, only for resistance data), as shown below:
+
+```{r fig.dim=c(10,2)}
+
+explaining_graphs <- tribble(
+  ~x , ~ y, ~x1, ~Label, ~Label1,
+  1, 5, 2, NA,"First Icons:",
+  1, 4.5, 1.5,  upward_arrow, "represents an increasing trend",
+  1, 4, 1.5, downward_arrow, "represents a decreasing trend",
+  1, 3.2, 1.5, oscillate, "represents data with no significant increasing or decreasing trend, but with notable variation-\nhere defined as data for which the data range is greater than 25% of the mean",
+  1, 2.5, 1.5, equals, "indicate no increasing or decreasing trend, without large variation (range less than 25% of the mean).",
+  1, 2, 2, NA, "Second Icons:",
+  1, 1.5, 1.5, arrow_right, "indicates no significant change in the last 5 years, compared to previous.",
+    1, 1, 1.5, arrow_trend_up, "indicates a significant change in the last 5 years, with increasing resistance.",
+      1,0.5, 1.5, arrow_trend_down, "indicates a significant change in the last 5 years, with decreasing resistance."
+  
+)
+
+
+
+
+ggplot(explaining_graphs)+
+  geom_richtext(aes(x = x, y = y, label = Label), 
+                      fill = "black", stat = "unique", 
+                      colour= "white", show.legend = FALSE)+
+  geom_text(aes(x = x1, y = y, label = Label1, family = "Gill Sans MT"), colour = "black", size = 3.5, hjust = 0)+
+  theme(text = element_blank(),
+        axis.ticks = element_blank(),
+           panel.background = element_blank(), #transparent panel bg
+  plot.background = element_blank(), #transparent plot bg
+  panel.grid.major =  element_blank(), #grey y major gridlines
+  panel.grid.minor = element_blank())+ #remove minor gridlines)
+  ylim(0.5,5.2)+xlim(0.1,7)
+```
+
+Results are indicated as \*, \*\* and \*\*\* for results with adjusted p-values
+0.05\<p\<0.01, 0.01\<p\<0.001 and p\<0.001, respectively. *P*-values were adjusted to correct for multiple testing using the Benjamini & Hochberg (1995) FDR correction. Targets are depicted with black lines (European/international targets) or red dashed lines (national targets). See
+[Chapter 2.3](#subparagraph006) for more details on methods and figure notation. 
+
+\FloatBarrier
+
+## 1.1 Antimicrobial Consumption {#subparagraph001}
+
+### Human Sector
+
+Total systemic antibiotic consumption (J01) across the hospital and community sectors was 19.04 defined daily doses (DDD) per `r paste0("1", "\u00A0", "000")` inhabitants per day (DID) in 2025 (Figure A.A). This represents a 9.8% decrease compared with 2024 and a 10.8% decrease compared with 2019, continuing the downward trend observed in recent years. However, the reduction achieved to date remains below the trajectory required to meet the [European Council target](https://www.consilium.europa.eu/en/press/press-releases/2023/06/13/tackling-antimicrobial-resistance-council-adopts-recommendation/) of 17.5 DID by 2030, corresponding to an 18% reduction from 2019 levels.
+
+In addition to the total AMC, qualitative measures aim to improve the quality of AMC by promoting the use of narrow-spectrum antibiotics and considering the potential impact of resistance to specific antibiotic classes. 
+The [WHO AWaRe classification](https://www.who.int/publications/i/item/WHO-MHP-HPS-EML-2023.04) groups antibiotics into *Access*, *Watch* and *Reserve* categories according to their clinical use and potential to drive AMR. In line with the European Council Recommendation, Belgium uses a target of at least 65% of total human AMC belonging to the *Access* group by 2030 (Figure A, dashed line). This *Access* group includes first- and second- line treatments that provide optimal therapeutic value while minimizing the risk resistance development. At global level, WHO has set a more ambitious target of at least 70% of AMC being from the *Access* group by 2030 (Figure A, solid line). In 2025, 67.8% of total human AMC belonged to the *Access* group, an increase from 62.8% in 2016 and comparable to the level observed in 2019 (67.8%).
+
+
+
+```{r 1.1_humanamc1, fig.dim=c(18,8), fig.cap="**Figure A** — Total national consumption of antibacterials for systemic use (ATC group J01) in Belgium, expressed as (A) Defined Daily Doses per 1\u00A0000 inhabitants per day (DID) and (B) Proportional consumption by AWaRe classification. Red dashed line represents European Council recommended reduction targets for 2030, black line represents World Health Organisation target. Data source: ESAC-Net"}
+Community_DID <- Human_AMC_Data %>%
+  filter(Sector == "Ambulant",
+         Unit == "DDD/1\u00A0000 inhabitants/day",
+         `ATC group` == "J01")
+
+
+# correlation analysis - Belgium
+#make dataset
+Community_DID_Belgium <- Community_DID %>%
+  filter(Region == "Belgium")
+
+Hospital_DID <- Human_AMC_Data %>%
+  filter(Sector == "Hospital",
+         Unit == "DDD/1\u00A0000 inhabitants/day",
+         `ATC group` == "J01")
+
+
+# correlation analysis - Belgium
+#make dataset
+Hospital_DID_Belgium <- Hospital_DID %>%
+  filter(Region == "Belgium")
+
+BELMAP_colourscheme        <- BELMAP_colourscheme_AMC
+
+Belgian_DID_graph <- rbind(Community_DID_Belgium,Hospital_DID_Belgium) %>%
+   filter(Region == "Belgium") %>%
+   mutate(label = case_when(
+     Sector == "Hospital" ~ paste(downward_arrow,"***",sep=" "),
+     Sector == "Ambulant" ~ paste(downward_arrow,"***",sep=" "))) %>%
+   mutate(EC_Target = 17.5)%>%
+   mutate(ycoord = case_when(
+     Sector == "Hospital" ~ 2,
+     Sector == "Ambulant"  ~ 18)) %>%
+  mutate(Sector = if_else(grepl("Ambulant",Sector),"Community", Sector)) %>%
+   ggplot()+
+   geom_bar(aes(x= Year, y = Value, fill = Sector),position = "stack", stat = "identity") +
+   geom_hline(aes(yintercept=EC_Target), colour = "black", linetype = "dashed", linewidth = 1)+
+   scale_fill_manual(values = BELMAP_colourscheme)+
+   scale_colour_manual(values = BELMAP_colourscheme)+
+   scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+   geom_richtext(aes(x = 2026.5, y = ycoord, 
+                     label = label, 
+                     fill = Sector), stat = "unique", 
+                 colour= "white", show.legend = FALSE)+
+   labs(y= "DDD/1\u00A0000 inhabitants/day")&
+   moiras_graph_theme()
+
+
+
+Belgium_aware <- Human_AMC_Data %>%
+  filter(Measurement == "WHO AWARE")
+
+Belgium_aware_graph <- Belgium_aware %>%
+   mutate(class = ordered(`ATC group`, levels = c("Access", "Watch", "Reserve", "Unclassified"))) %>%
+   mutate(label =  paste(upward_arrow,"**",sep=" "),
+          EC_Target = 65,
+          WHO_Target = 70,
+          ycoord = 65) %>%
+   ggplot()+
+   geom_bar(aes(x= Year, y = Value, fill = class),position = position_stack(reverse = TRUE), stat = "identity") +
+   geom_hline(aes(yintercept=EC_Target), colour = "black", linetype = "dashed", linewidth = 1)+
+   geom_hline(aes(yintercept=WHO_Target), colour = "black", linetype = "solid", linewidth = 1)+
+   scale_fill_manual(values = BELMAP_colourscheme)+
+   scale_colour_manual(values = BELMAP_colourscheme)+
+   scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+   geom_richtext(aes(x = 2026.5, y = ycoord, 
+                     label = label),fill = "#a6cee3", stat = "unique", 
+                 colour= "white", show.legend = FALSE)+
+   labs(y= "Proportion of total consumption\nby AWaRe category", fill = "AWaRe\nCategory")&
+   moiras_graph_theme()
+
+
+Belgian_DID_graph+Belgium_aware_graph + plot_annotation(tag_level = "A")
+
+
+
+```
+
+In the community sector, systemic antibiotic consumption decreased to 17.611 DID in 2025, representing a 6.17% reduction from 2024 and a 10.9% decrease from 2019 (19.775 DID). Despite this encouraging trend, consumption remains above the NAP AMR 2024 target of a 40% reduction from 2019 levels (red line in Figure B(A)). Notably, community antibiotic consumption decreased by 22.9% in 2020 compared with 2019, coinciding with the COVID-19 pandemic. This was followed by a substantial rebound in 2022, with consumption increasing by 18.8% compared with 2021. Since then, consumption has declined again.
+
+Complementary indicators assess the balance between broad- and narrow-spectrum AMC. The Belgian Antibiotic Policy Coordination Committee (BAPCOC) has set a target ratio of 80:20 for amoxicillin versus the broader-spectrum amoxicillin/clavulanic acid. A higher amoxicillin:amoxicillin/clavulanic acid ratio indicates a greater preference for narrow-spectrum treatment and, therefore, potentially more appropriate antibiotic stewardship. This ratio has improved only slightly in recent years, from 51:49 in 2022 to 54:46 in 2024 and 2025. However, it remains substantially below the 80:20 target, indicating that broad-spectrum amoxicillin/clavulanic acid continues to account for a larger proportion of use than targeted. The ratio in 2025 was also unchanged from 2013 (54:46).
+The broad-to-narrow-spectrum AMC ratio provides a complementary measure of AMC. In contrast to the amoxicillin:amoxicillin/clavulanic acid ratio, lower values indicate a greater proportion of narrow-spectrum AMC and, consequently, potential more appropriate antibiotic stewardship. In 2025, the ratio was 1.662, compared with 1.749 in 2024 and 2.2 in 2016, indicating an encouraging downward trend over time (Figure B).
+
+```{r 1.2_humanamc2, fig.dim=c(18,8), fig.cap="**Figure B - Primary** (Defined Daily Doses (DDD) per 1\u00A0000 inhabitants/day) and **Secondary** (Ratio of the consumption of broad-spectrum penicillins, broad-spectrum cephalosporins, macrolides (except erythromycin) and fluoroquinolones (ATC groups J01(CR+DC+DD+(FA-FA01)+MA)) to the consumption of narrow-spectrum penicillins, narrow-spectrum cephalosporins and erythromycin (ATC groups J01(CA+CE+CF+DB+FA01)) indicators for consumption of antibacterials for systemic use (ATC group J01) in the community sector. Data source: ESAC-NET"}
+
+Community_DID_graph <- Community_DID %>%
+    mutate(label = case_when(
+      Region == "Belgium" ~ paste(downward_arrow,"***",sep=" "),
+      Region == "Europe" ~ equals)) %>%
+    mutate(NAP_Target = 11.86)%>%
+    mutate(ycoord = case_when(
+      Region == "Belgium" ~ 20,
+      Region == "Europe" ~ 15)) %>%
+    ggplot()+
+    geom_bar(aes(x= Year, y = Value),position = "dodge", stat = "identity", fill = "#3288bd") +
+    geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed", linewidth = 1.5)+
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    geom_richtext(aes(x = 2026, y = ycoord, 
+                      label = label), 
+                      fill = "#3288bd", stat = "unique", 
+                  colour= "white", show.legend = FALSE, size = 6)+
+    labs(y= "DDD/1000 inhabitants/day", title = "Primary Indicator - Community", x="")&
+    moiras_graph_theme()
+
+
+Community_ratio_broad_narrow <- Human_AMC_Data %>%
+  filter(Sector == "Ambulant",
+         Measurement == "Ratio of broad spectrum antibiotics",
+         Region == "Belgium")
+
+
+Community_ratio_broad_narrow_graph <- Community_ratio_broad_narrow %>%
+    mutate(label = case_when(
+      Region == "Belgium" ~ paste(downward_arrow,"***",sep=" "),
+      Region == "Europe" ~ paste(upward_arrow,"***",sep=" "))) %>%
+    #mutate(NAP_Target = 11.86)%>%
+    mutate(ycoord = case_when(
+      Region == "Belgium" ~ 2,
+      Region == "Europe" ~ 2.5)) %>%
+    ggplot()+
+    geom_bar(aes(x= Year, y = Value),fill = "#3288bd", position = "dodge", stat = "identity") +
+    # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    geom_richtext(aes(x = 2026, y = ycoord, 
+                      label = label), 
+                   fill = "#3288bd", stat = "unique", 
+                  colour= "white", show.legend = FALSE, size = 6)+
+    labs(y= "Ratio of Broad : Narrow spectrum\nantimicrobials consumption", title = "Secondary Indicator - Community", x="")&
+    moiras_graph_theme()
+
+
+Community_DID_graph + Community_ratio_broad_narrow_graph  & theme(legend.position = "none")
+
+
+```
+
+As in the community sector, AMC in Belgian acute care hospitals declined in 2025, albeit to a lesser extent, reaching 1.44 DID, a 4.0% decrease from 2024 (1.55 DID). However, when expressed as DDD per `r paste0("1", "\u00A0", "000")` patient days, the Belgian Hospitals
+surveillance of AMC (BeH-SAC) reported a 12.6% increase in AMC over the past decade, from 493.63 in 2016 to 555.67 in 2024. These measures provide complementary information: population-based AMC expressed in DID is influenced by hospital activity, whereas DDD per `r paste0("1", "\u00A0", "000")` patient days accounts for the volume of hospital care. Nevertheless, substantial differences in AMC are observed across hospital types (primary, secondary and tertiary).
+
+The proportion of
+broad-spectrum use in Belgian hospitals (30.2% in 2024) remained stable over time. However, also in this parameter, BeH-SAC reports significant variability across hospitals.
+
+
+
+```{r 1.2_humanamc3, fig.dim=c(18,8), fig.cap="**Figure C - Primary** (Defined Daily Doses (DDD) per 1\u00A0000 patient days) and **Secondary** (proportion (%) of selected broad-spectrum antibiotics (glycopeptides, third and fourth-generation cephalosporins, monobactams, carbapenems, fluoroquinolones, polymyxins, piperacillin and enzyme inhibitor, linezolid) out of total hospital consumption (DDD per 1\u00A0000 inhabitants per day)) indicators for consumption of antibacterials for systemic use (ATC group J01) in the hospital sector. Data source: BeH-SAC (A), ESAC-NET (B)"}
+
+
+# Hospital_DDD_patient_days <- Human_AMC_Data %>%
+#   filter(grepl("Hospitals",Sector),
+#          Unit == "DDD/1000 patients/day")
+# 
+# Hospital_DDD_patient_days_graph <- Hospital_DDD_patient_days %>%
+#     mutate(label = case_when(
+#       Sector == "Acute Hospitals" ~ paste(upward_arrow,"***",sep=" "),
+#       Sector == "Chronic Hospitals" ~ equals,
+#       Sector == "Psychiatric Hospitals" ~ oscillate
+#     )) %>%
+#     #mutate(NAP_Target = 11.86)%>%
+#     mutate(ycoord = case_when(
+#       Sector == "Acute Hospitals" ~ 250,
+#       Sector == "Chronic Hospitals" ~ 150,
+#       Sector == "Psychiatric Hospitals" ~ 50)) %>%
+#     ggplot()+
+#     geom_bar(aes(x= Year, y = Value, fill = Sector),position = "dodge", stat = "identity") +
+#     # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+#     scale_fill_manual(values = BELMAP_colourscheme)+
+#     scale_colour_manual(values = BELMAP_colourscheme)+
+#     scale_x_continuous(limits = c(2010,2025), breaks = seq(2011,2023,1))+
+#     geom_richtext(aes(x = 2024, y = ycoord, 
+#                       label = label, 
+#                       fill = Sector), stat = "unique", 
+#                   colour= "white", show.legend = FALSE, size = 6)+
+#     labs(y= "Median DDD per 1000 patient days", title = "Primary Indicator - Hospital", x="")&
+#     moiras_graph_theme() #&
+#    # theme(#legend.position = "none"),
+#           # text = element_text(size = 9),
+#           # title = element_text(size = 14))
+
+
+
+Hospital_DDD_patient_days <- Human_AMC_Data %>%
+  filter(grepl("Hospitals",Sector),
+         grepl("DDD/1000 patients/day", Unit))
+
+Hospital_DDD_patient_days_graph <- Hospital_DDD_patient_days %>%
+   mutate(label = case_when(
+     Sector == "Acute Hospitals" ~ paste(upward_arrow,"***",sep=" "),
+     Sector == "Chronic Hospitals" ~ equals,
+     Sector == "Psychiatric Hospitals" ~ paste(downward_arrow,"*",sep=" ")
+     )) %>%
+   #mutate(NAP_Target = 11.86)%>%
+   mutate(ycoord = case_when(
+     Sector == "Acute Hospitals" ~ 500,
+     Sector == "Chronic Hospitals" ~ 150,
+     Sector == "Psychiatric Hospitals" ~ 50)) %>%
+   ggplot()+
+   geom_bar(aes(x= Year, y = Value, fill = Sector),position = "dodge", stat = "identity") +
+   # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+   scale_fill_manual(values = BELMAP_colourscheme)+
+   scale_colour_manual(values = BELMAP_colourscheme)+
+   scale_x_continuous(limits = c(2010,2026), breaks = seq(2011,2024,1))+
+   geom_richtext(aes(x = 2025.5, y = ycoord, 
+                     label = label, 
+                     fill = Sector), stat = "unique", 
+                 colour= "white", show.legend = FALSE, size = 6)+
+   labs(y= "Median DDD per 1\u00A0000 patient days", title = "Primary Indicator - Hospital", x="")&
+   moiras_graph_theme()
+
+
+
+Hospital_ratio_broad_narrow <- Human_AMC_Data %>%
+  filter(Sector == "Hospital",
+         grepl("proportion of glycopeptides, third- and fourth-generation cephalosporins",Measurement),
+         Region == "Belgium")
+
+Hospital_ratio_broad_narrow_graph <- Hospital_ratio_broad_narrow %>%
+    mutate(label = case_when(
+      Region == "Belgium" ~ equals,
+      Region == "Europe" ~ paste(upward_arrow,"*",sep=" "))) %>%
+    #mutate(NAP_Target = 11.86)%>%
+    mutate(ycoord = case_when(
+      Region == "Belgium" ~ 30,
+      Region == "Europe" ~ 40)) %>%
+    ggplot()+
+    geom_bar(aes(x= Year, y = Value, fill = Region),position = "dodge", stat = "identity") +
+    # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+    scale_fill_manual(values = BELMAP_location_colourscheme)+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    geom_richtext(aes(x = 2025, y = ycoord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                  colour= "white", show.legend = FALSE, size = 6)+
+    labs(y= "Proportion of broad antibitiocs of total consumption", title = "Secondary Indicator - Hospital", x="") &
+    moiras_graph_theme() &
+    theme(legend.position = "none") #,
+          # text = element_text(size = 9),
+          # title = element_text(size = 14))
+
+
+
+Hospital_DDD_patient_days_graph + Hospital_ratio_broad_narrow_graph
+
+
+```
+
+Among broad-spectrum antibiotics, the proportion of total hospital AMC accounted for by fluoroquinolones decreased significantly by 27.0% between 2016 and 2025. Similarly, the proportions of carbapenems and polymyxins decreased by 23.1% and 52.4%, respectively. In contrast, the proportions of piperacillin/tazobactam (+28.2%),  3^th^ and 4^th^ generation cephalosporins (+21.6%), and glycopeptides (+18.3%) increased significantly over the same period.
+
+```{r 1.3_humanamc3, fig.dim=c(18,8), fig.cap="**Figure D - ** The proportion (%) of third- and fourth generation cephalosporins, fluoroquinolones, polymyxins, piperacillin and enzyme inhibitor (INH), linezolid, glycopeptides and carbapenems out of total antibiotics consumption (expressed in defined daily doses per 1\u00A0000 inhabitants and per day) in Belgian hospitals. Data source: ESAC-Net"}
+
+# (Hospital_proportions_graph <- Hospital_proportions_graph_data %>%
+#     mutate(ycoord = 0.08,
+#            Antibiotic = case_when(
+#              grepl("glycopeptides",Measurement) ~ "Glycopeptides",
+#              grepl("CSP",Measurement) ~ "3rd and 4th gen\ncephalosporins",
+#              grepl("FQ",Measurement) ~ "Fluoroquinolones",
+#              grepl("Polymixins",Measurement) ~ "Polymixins",
+#              grepl("piperacillin",Measurement) ~ "Piperacillin\n+ inhibitor",
+#              grepl("Linezolid",Measurement) ~ "Linezolid",
+#              grepl("carbapenems",Measurement) ~ "Carbapenems"
+#            )) %>%
+#     mutate(label_icon = case_when(
+#       icon == "upward_arrow" ~ upward_arrow,
+#       icon == "downward_arrow" ~ downward_arrow,
+#       icon == "equals" ~ equals,
+#       icon == "oscilate" ~ oscillate,
+#       .default = ""
+#     )) %>%
+#     mutate(label = if_else((is.na(signif) | signif == ""), label_icon, paste(label_icon,signif,sep=" "))) %>%
+#     ggplot()+
+#     geom_bar(aes(x= Year, y = Value),position = "dodge", stat = "identity", fill = "#3288bd") +
+#     # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+#     facet_wrap(~Antibiotic, nrow=1) +
+#     #  scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme )+
+#     #  scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme )+
+#     scale_y_continuous(limits = c(0,0.15), breaks = seq(0,0.15,0.075))+
+#     scale_x_continuous(limits = c(2010,2025), breaks = seq(2011,2023,2))+
+#     geom_richtext(aes(x = 2024, y = ycoord,
+#                       label = label), stat = "unique", fill = "#3288bd",
+#                   colour= "white", show.legend = FALSE, size = 3)+
+#     labs(y= "Proportion of hospital antimicrobial consumption", x="")&
+#     moiras_graph_theme()
+# )
+
+Hospital_proportions_graph_data <-read.csv("2_Human_AMC_analysis_outcomes_10yr.csv", header = TRUE)
+
+
+
+#unique(Hospital_proportions_graph_data$Measurement)
+# Hospital proportions ratio graph ------------
+(Hospital_proportions_graph <- Hospital_proportions_graph_data %>%
+   mutate(ycoord = 10,
+          Antibiotic = case_when(
+            grepl("glycopeptides",Measurement) ~ "Glycopeptides",
+            grepl("CSP",Measurement) ~ "3rd and 4th generation\ncephalosporins",
+            grepl("FQ",Measurement) ~ "Fluoroquinolones",
+            grepl("Polymixins",Measurement) ~ "Polymixins",
+            grepl("piperacillin",Measurement) ~ "Piperacillin + INH",
+            grepl("Linezolid",Measurement) ~ "Linezolid",
+            grepl("carbapenems",Measurement) ~ "Carbapenems",
+            grepl("monobactams", Measurement) ~ "Monobactams"
+          )) %>%
+   filter(!is.na(Antibiotic)) %>%
+   mutate(label_icon = case_when(
+     icon == "upward_arrow" ~ upward_arrow,
+     icon == "downward_arrow" ~ downward_arrow,
+     icon == "equals" ~ equals,
+     icon == "oscilate" ~ oscillate,
+     .default = ""
+   )) %>%
+   mutate(label = if_else((is.na(signif) | signif == ""), label_icon, paste(label_icon,signif,sep=" "))) %>%
+   ggplot()+
+   geom_bar(aes(x= Year, y = Value),position = "dodge", stat = "identity", fill = "#3288bd") +
+   # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+   facet_wrap(~Antibiotic, nrow=2) +
+ #  scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme )+
+ #  scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme )+
+   scale_y_continuous(limits = c(0,20), breaks = seq(0,20,5))+
+   scale_x_continuous(limits = c(2013,2026.5), breaks = seq(2014,2025,1))+
+   geom_richtext(aes(x = 2025.5, y = ycoord,
+                     label = label), stat = "unique", fill = "#3288bd",
+                 colour= "white", show.legend = FALSE)+
+   labs(y= "Proportion of hospital antimicrobial consumption (%)")&
+   moiras_graph_theme()
+)
+
+
+
+
+```
+
+\FloatBarrier
+
+### Veterinary Sector
+
+
+Total veterinary antibacterial sales, expressed as mg/kg biomass, decreased by 64.9% between 2011 and 2025. The 65% reduction target set by AMCRA Vision 2024 was therefore almost achieved, albeit with a one-year delay. This also represents substantial progress towards the 70% reduction target set by AMCRA Vision 2030.
+
+Targets for the secondary indicators were achieved for antibacterial premixes and colistin. Antibacterial premix sales decreased by 91.5% since 2011. The target of complete phase-out by the end of 2026 therefore remains achievable. Colistin sales were 0.63 mg/kg estimated biomass, below the maximum target of 1 mg/kg.
+
+In contrast, the AMCRA Vision 2024 target of a 75% reduction in sales of antibacterials classified by the WHO as critically important for human medicine, including quinolones and 3^rd^ and 4^th^ cephalosporins, was not achieved. Sales increased by 34.8% between 2024 and 2025, resulting in a cumulative reduction of 74.5% since 2011. Further efforts will therefore be required to achieve and sustain reductions in the use of these antibacterials, particularly in view of the more ambitious 90% reduction target set by AMCRA Vision 2030.
+
+```{r 1.4_vetamc1, fig.dim=c(18,14), fig.cap="**Figure D - Primary** (total sales) and **Secondary** (sales of antibacterial premixes, and sales of polymyxins and sales of quinolones + 3^rd^ - and 4^th^ -generation cephalosporins) indicators for antimicrobial sales in the veterinary sector, expressed as mg/kg biomass. Black and red dotted lines indicate the targets set in respectively the AMCRA vision 2024 and AMCRA Vision 2030, the Antibiotic covenant and the Belgian NAP on AMR. Data source: BelVet-SAC reports."}
+
+# (Sales_graph <- graph_data_vet_complete %>%
+#   filter(Measurement!="")%>%
+#   group_by(Measurement) %>%
+#   mutate(ycoord = min(Value)) %>%
+#   ungroup()%>%
+#   mutate(Measurement = fct_relevel(Measurement, c("Total sales (mg/kg biomass)",
+#                                                   "Sales quinolones+ 3rd- and 4th-generation cephalosporins (mg/kg biomass)",
+#                                                   "Sales premixes (mg/kg biomass)",                                                  
+#                                                   "Sales polymyxins (mg/kg biomass)" )))%>%
+#   ggplot()+
+#   geom_bar(aes(x = Year, y = Value,fill = Measurement), stat="identity", position = "dodge")+
+#   geom_hline(aes(yintercept=Target), colour = "red", linetype = "dashed", linewidth = 1.5)+
+#   scale_fill_manual(values = BELMAP_colourscheme)+
+#   scale_colour_manual(values = BELMAP_colourscheme)+
+#   facet_wrap( ~ Measurement, nrow = 2, scales = "free_y", labeller = label_wrap_gen(width=55))+
+#   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+#   scale_x_continuous(limits = c(2010,2024), breaks = seq(2011,2022,1))+
+#   geom_richtext(aes(x = 2023.5, y = ycoord, 
+#                     label = label, 
+#                     fill = Measurement), stat = "unique", 
+#                 colour= "white", show.legend = FALSE)+
+#   labs(y= "Sales (mg/kg biomass)")&
+#   moiras_graph_theme()+
+#     theme(legend.position = "none",
+#           strip.text = element_text(size = 14))) 
+
+    vet_sales_prim <- graph_data_vet_complete %>%
+      mutate(Indicator = if_else(grepl("Total", Measurement), "Primary Indicator", "Secondary Indicator")) %>%
+      filter(Indicator == "Primary Indicator") %>%
+      filter(Measurement!="")%>%
+      group_by(Measurement) %>%
+      mutate(ycoord = min(Value)) %>%
+      ungroup()%>%
+  mutate(Eur_target = if_else(grepl("Total",Measurement), 48.1,NA)) %>%
+    #  mutate(Indicator = if_else(grepl("Total", Measurement), "Primary Indicator", "Seconday Indicator")) %>%
+      mutate(Measurement = fct_relevel(Measurement, c("Total sales (mg/kg biomass)",
+                                                      "Sales quinolones+ 3rd- and 4th-generation cephalosporins (mg/kg biomass)",
+                                                      "Sales premixes (mg/kg biomass)",                                                  
+                                                      "Sales polymyxins (mg/kg biomass)" )))%>%
+      ggplot()+
+      geom_bar(aes(x = Year, y = Value), fill = "#3288bd", stat="identity", position = "dodge")+
+      geom_hline(aes(yintercept=Target_2024), colour = "black", linetype = "dashed", linewidth = 1.0)+
+      geom_hline(aes(yintercept=Target_2030), colour = "red", linetype = "dashed", linewidth = 1.0)+
+      # scale_fill_manual(values = Lets_Talk_colours)+
+      # scale_colour_manual(values = Lets_Talk_colours)+
+      facet_grid(~Measurement,  scales = "free_y", labeller = label_wrap_gen())+
+      # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+      scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+      geom_richtext(aes(x = 2026, y = ycoord, 
+                        label = label), 
+                        fill = "#3288bd", stat = "unique", 
+                    colour= "white", show.legend = FALSE)+
+      labs(y= "Sales (mg/kg biomass)", title = "Primary Indicator - veterinary antimicrobial sales", x = "")&
+      moiras_graph_theme()+
+      theme(legend.position = "none")#,
+            # strip.text = element_text(size = 14),
+            # title = element_text(size = 14))
+    
+    vet_sales_sec <- graph_data_vet_complete %>%
+      mutate(Indicator = if_else(grepl("Total", Measurement), "Primary Indicator", "Secondary Indicator")) %>%
+      filter(Indicator == "Secondary Indicator") %>%
+      filter(Measurement!="")%>%
+      group_by(Measurement) %>%
+      mutate(ycoord = min(Value)) %>%
+      ungroup()%>%
+      #  mutate(Indicator = if_else(grepl("Total", Measurement), "Primary Indicator", "Seconday Indicator")) %>%
+      mutate(Measurement = fct_relevel(Measurement, c("Total sales (mg/kg biomass)",
+                                                      "Sales quinolones+ 3rd- and 4th-generation cephalosporins (mg/kg biomass)",
+                                                      "Sales premixes (mg/kg biomass)",                                                  
+                                                      "Sales polymyxins (mg/kg biomass)" )))%>%
+      ggplot()+
+      geom_bar(aes(x = Year, y = Value), fill = "#3288bd", stat="identity", position = "dodge")+
+           geom_hline(aes(yintercept=Target_2024), colour = "black", linetype = "dashed", linewidth = 1.0)+
+      geom_hline(aes(yintercept=Target_2030), colour = "red", linetype = "dashed", linewidth = 1.0)+
+      # scale_fill_manual(values = Lets_Talk_colours)+
+      # scale_colour_manual(values = Lets_Talk_colours)+
+      facet_grid(~Measurement,  scales = "free_y", labeller = label_wrap_gen())+
+      # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+      scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+      geom_richtext(aes(x = 2026, y = ycoord, 
+                        label = label), 
+                    fill = "#3288bd", stat = "unique", 
+                    colour= "white", show.legend = FALSE)+
+      labs(y= "Sales (mg/kg biomass)", x = "", title = "Secondary Indicator - veterinary antimicrobial sales")&
+      moiras_graph_theme()+
+      theme(legend.position = "none")#,
+            # strip.text = element_text(size = 14),
+            # title = element_text(size = 14))
+    
+    (vet_sales_prim+plot_spacer())/vet_sales_sec
+
+
+```
+
+\FloatBarrier
+
+
+In Belgium, farm-level monitoring of antibacterial use by animal sector and category has been available since 2018 for pigs, broilers, laying hens and veal calves. Antibacterial use is expressed as BD~100~, representing the percentage of days on which an animal is treated with antibiotics. Over the 2018–2025 period, median BD~100~ values decreased significantly in several categories, including veal calves, breeding pigs, and suckling and weaned piglets. In contrast, antibacterial use in other categories, such as laying hens, oscillated over the monitoring period.
+
+```{r 1.5_vetamc2, fig.dim=c(18,10), fig.cap="**Figure E - ** Median antibacterial use (excluding zero-users), expressed as treatment days per 100 production days (BD~100~), by production category in the porcine (breeders, suckling piglets, weaned piglets and fatteners), poultry (laying hens and broilers) and veal calf sectors in the period 2018–2025. Data source: BelVet-SAC reports"}
+
+BELMAP_colourscheme <- c("#a6cee3","#1f78b4","#b2df8a","#33a02c","#fb9a99","#e31a1c",
+                         "#fdbf6f","#ff7f00","#cab2d6")
+(use_graph <- graph_data_vet_complete_use %>%
+    group_by(Measurement) %>%
+    filter(!Measurement=="") %>%
+    mutate(ycoord = min(Value)) %>%
+    ungroup()%>%
+
+    mutate(Measurement = case_when(
+      Measurement == "Sucklers"~ "Suckling piglets",
+      Measurement == "Weaners" ~ "Weaned piglets",
+      TRUE ~ Measurement
+    ))%>%   
+    mutate(Measurement = fct_relevel(Measurement, c("Breeding pigs", "Suckling piglets",
+                                                    "Weaned piglets","Fatteners",
+                                                    "Laying hens",  "Broilers", 
+                                                    "Veal calves" )))%>%
+
+    
+    ggplot()+
+    geom_bar(aes(x = Year, y = Value), fill = "#3288bd", stat="identity", position = "dodge")+
+    facet_wrap( ~ Measurement, nrow = 1)+   #, scales = "free_y"
+    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2017,2027), breaks = seq(2018,2025,1))+
+    geom_richtext(aes(x = 2026, y = ycoord, 
+                      label = label),fill = "#3288bd", stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+    #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(y= "Antimicrobial Use - BD100", x="")&
+    moiras_graph_theme()+
+    theme(legend.position = "none")) 
+
+
+
+```
+
+\FloatBarrier
+
+## Antimicrobial Resistance {#subparagraph002}
+
+### Among Human Pathogens    
+
+BELMAP proposes slight modifications to the key [EMA/ECDC indicators](https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2017.5017) for
+AMR in human pathogens, according to their clinical importance within
+Belgium. In addition to 3^th^ generation cephalosporins-resistant *Escherichia coli* and methicillin-resistant *Staphylococcus aureus* (MRSA), carbapenem-resistant *Klebsiella pneumoniae*, was prioritizad as a primary indicator.
+The secondary indicators comprise multi-drug resistant (MDR) *K. pneumoniae*, penicillin- and macrolide-resistant *Streptococcus pneumoniae*, ciprofloxacin-resistant *E. coli*, carbapenem-resistant *Pseudomonas aeruginosa* and vancomycin-resistant *Enterococcus faecium*. The latter three are added to the BELMAP list of secundary indicaters. In contrast, ciprofloxacin resistance in *Salmonella* and *Campylobacter* spp. were excluded list.
+Data are collected retrospectively (year-1), and aggregated at the hospital level.
+
+Resistance to 3^rd^ generation cephalosporins in *E. coli* increased from 5.7% in 2011 to 9.8% in 2020, before dropping to 8.2% in 2021. It subsequently increased again, reaching 11.9% in 2025, the second consecutive year at this level. Carbapenem resistance in *K. pneumoniae* increased steadily from 0.4% in 2011 to 2.0% in 2025. In contrast, MRSA prevalence decreased from 2011, reaching a low of 4.6% in 2022, before increasing to 7.1% in 2025.
+
+Among the secondary indicators, ciprofloxacin resistance in *E. coli* (urine samples) and vancomycin resistance in *E. faecium* (invasive samples) fluctuated over time. MDR *K. pneumoniae* showed a pattern similar to third-generation cephalosporin resistance in *E. coli*, increasing from 5.5% in 2011 to 10.4% in 2020, decreasing to 7.6% in 2021, and rising again to 10.3% in 2025.
+
+Carbapenem resistance in *P. aeruginosa* showed no clear trend between 2012 and 2021, but increased during the COVID-19 pandemic, reaching 14.2% in 2022, followed by a decline to 7.2% in 2025. Penicillin resistance in *S. pneumoniae* fluctuated between 9.2% and 14.9% from 2011 to 2020, peaked at 18.7% in 2021, and subsequently declined. Macrolide resistance followed a similar downward trend, reaching 12.7% in 2025.
+
+
+```{r 1.6_humanamr1, fig.dim=c(18,14), fig.cap="**Figure F - Primary** (Carbapenem Resistance in *K. pneumoniae*, 3^rd^ generation cephalosporin resistance in *E. coli* and methicillin resistance in *S. aureus*) and **Secondary** (ciprofloxacin resistance in *E. coli* (urine samples), vancomycin resistance in *E. faecium*, multidrug resistant (MDR) *K. pneumoniae*, carbapenem resistance in *P. aeruginosa* and macrolide and penicillin resistance in *S. pneumoniae*) human AMR indicators from invasive infections (unless otherwise stated) in acute hosptial settings. Data Source: EARS-NET, NRC *S. pneumoniae*"}
+
+# Human_Indicators_graph_prim <- Human_indicators %>%
+#   mutate(y_coord = 30) %>%
+#   filter(Indicator == "Primary") %>%
+#   ggplot(aes(label = label_icon))+
+#   geom_bar(aes(x=Year, y = as.numeric(Percent_resistant)),fill = "#3288bd", stat="identity", position = "dodge")+
+#   geom_ribbon(aes(x=Year,  ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25, fill = "#3288bd")+
+#   geom_smooth(aes(x=Year,  y = Percent_resistant_predict),stat = "identity", colour = "#3288bd")+
+#   facet_wrap(~Category, nrow = 1)+
+#   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+#   scale_x_continuous(limits = c(2011,2023), breaks = seq(2012,2022,2))+
+#   scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+#   geom_richtext(aes(x = 2022.5, y = y_coord,
+#                     label = label),
+#                 fill = "#3288bd", stat = "unique",
+#                 colour= "white", show.legend = FALSE)+
+#   labs(x="", y= "% Resistance", title = "Primary Indicators")&
+#   moiras_graph_theme()
+# 
+# Human_Indicators_graph_sec <- Human_indicators %>%
+#   mutate(y_coord = 30) %>%
+#   filter(Indicator == "Secondary") %>%
+#   ggplot(aes(label = label_icon))+
+#   geom_bar(aes(x=Year, y = as.numeric(Percent_resistant)),fill = "#3288bd", stat="identity", position = "dodge")+
+#   geom_ribbon(aes(x=Year,  ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25, fill = "#3288bd")+
+#   geom_smooth(aes(x=Year,  y = Percent_resistant_predict),stat = "identity", colour = "#3288bd")+
+#   facet_wrap(~Category, nrow = 1, labeller = label_wrap_gen())+
+#   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+#   scale_x_continuous(limits = c(2011,2023), breaks = seq(2012,2022,2))+
+#   scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+#   geom_richtext(aes(x = 2022.5, y = y_coord,
+#                     label = label),
+#                 fill = "#3288bd", stat = "unique",
+#                 colour= "white", show.legend = FALSE)+
+#   labs(x="", y= "% Resistance", title = "Secondary Indicators")&
+#   moiras_graph_theme()
+# 
+# Human_Indicators_graph_prim/Human_Indicators_graph_sec 
+  
+Human_Indicators_graph_prim <- Human_indicators %>%
+  mutate(y_coord = 30) %>%
+  mutate(Category = str_replace(Category,"E.c","E. c"))%>%
+  mutate(Category = str_replace(Category,"K.p","K. p"))%>%
+  filter(Indicator == "Primary Indicators") %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant)),fill = "#3288bd", stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year,  ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25, fill = "#3288bd")+
+    geom_smooth(aes(x=Year,  y = Percent_resistant_predict),stat = "identity", colour = "#3288bd")+
+    facet_grid(Indicator~Category)+
+      # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+     # geom_text(aes(x = Year, y = 5, label = Sample_size),colour = "black", size = 2.5, angle = 90)+  #make this additional for interactive report
+    scale_x_continuous(limits = c(2011,2026), breaks = seq(2012,2025,2))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025.5, y = y_coord,
+                        label = label),
+                    fill = "#3288bd", stat = "unique",
+                    colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance", x = "")&
+    moiras_graph_theme() #+
+  # theme(strip.text.x = element_text(size = 14),
+  #       strip.text.y = element_text(size = 16))
+    
+Human_Indicators_graph_sec <- Human_indicators %>%
+    mutate(y_coord = 30) %>%
+    filter(Indicator == "Secondary Indicators") %>%
+    mutate(Category = str_replace(Category,"E.c","E. c"))%>%
+    mutate(Category = str_replace(Category,"K.p","K. p"))%>%
+    mutate(Category = str_replace(Category,"P.a","P. a"))%>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant)),fill = "#3288bd", stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year,  ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25, fill = "#3288bd")+
+    geom_smooth(aes(x=Year,  y = Percent_resistant_predict),stat = "identity", colour = "#3288bd")+
+    facet_grid(Indicator~Category, labeller = label_wrap_gen())+
+    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2011,2026), breaks = seq(2012,2025,2))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+     # geom_text(aes(x = Year, y = 5, label = Sample_size),colour = "black", size = 2.5, angle = 90)+  #make this additional for interactive report
+    geom_richtext(aes(x = 2025.5, y = y_coord,
+                      label = label),
+                  fill = "#3288bd", stat = "unique",
+                  colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance",  x = "")& #title = "Secondary Indicators",
+     moiras_graph_theme() +
+    theme(strip.text.x = element_text(size = 16),
+        strip.text.y = element_text(size = 20))
+    
+Human_Indicators_graph_prim/Human_Indicators_graph_sec 
+
+```
+
+
+
+
+The [European Council Recommendations](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:JOC_2023_220_R_0001) also outline targets for reducing the incidence (number of resistant bloodstream infections per `r paste0("100", "\u00A0", "000")` inhabitants) of some key resistant pathogens by the year 2030. These target reductions are set per country (Belgian targets in parentheses, black lines in figure below), in order to achieve an EU-wide 15% reduction in MRSA (Belgian target -6%), 10% reduction in 3^rd^ generation cephalosporins-resistant *E. coli* (Belgian target -12%) and 5% reduction in carbapenem resistant *K. pneumoniae* (Belgian target -2%) blood stream infections, considering 2019 as the reference year. Here we calculated these metrics using the same methodology as used for European benchmarking - namely the number of cases of bloodstream infections reported in the EARS-BE surveillance was divided by the population size (Eurostat data) multiplied by an estimate of the population coverage of participating hospitals each year. As discussed in the [ECDC report](https://www.ecdc.europa.eu/sites/default/files/documents/bloodstream-infections-estimated-incidence-2019.pdf), this methodology has limitations and will therefore be validated at a national level against data from the mandatory blood stream infection surveillance during 2025. All three indicators exceeded their target levels in 2024 and 2025, following a decline below the target levels during 2020–2022, underscoring the need for continued vigilance.
+\FloatBarrier
+
+```{r 1.6_humanamr_incid, fig.dim=c(10,6), fig.cap="**Figure G - ** Estimated incidence of resistant bloodstream infections per 100\u00A0000 inhabitants. Data source: EARS-Net and Eurostat"}
+
+
+EC_incid_numbers1 <- ears_incidence %>%
+  filter(Population == "Escherichia coli:Third-generation cephalosporins") %>%
+  ggplot()+
+  geom_bar(aes(x=Year, y = Num_per_100000), stat = "identity", fill = "#3288bd" )+
+  geom_hline(aes(yintercept = Target), linetype = "dashed", linewidth = 1.0)+
+  labs(y= "Estimated Incidence of resistant\nbloodstream infections per 100\u00A0000 people") +
+  scale_x_continuous(breaks = seq(2019,2025,1))+
+  scale_y_continuous(limits = c(0,15), breaks = seq(0,15,5))+
+  # facet_grid(Resist2~Bact)+ #scales = "free"
+  moiras_graph_theme2() &
+    theme(strip.text.x = element_text(face = "italic", size =14),
+          strip.text.y = element_text( size =16,family = "Gill Sans MT"),
+        strip.background = element_blank())
+
+EC_incid_numbers2 <- ears_incidence %>%
+  filter(Population == "Staphylococcus aureus:Meticillin (MRSA)") %>%
+  ggplot()+
+  geom_bar(aes(x=Year, y = Num_per_100000), stat = "identity", fill = "#3288bd" )+
+  geom_hline(aes(yintercept = Target),linetype = "dashed", linewidth = 1.0)+
+  labs(y= "") +
+  scale_x_continuous(breaks = seq(2019,2025,1))+
+    scale_y_continuous(limits = c(0,15), breaks = seq(0,15,5))+
+  # facet_grid(Resist2~Bact)+ #,scales = "free"
+  moiras_graph_theme2() &
+    theme(strip.text.x = element_text(face = "italic", size =14),
+          strip.text.y = element_text( size =16,family = "Gill Sans MT"),
+        strip.background = element_blank())
+
+EC_incid_numbers3 <- ears_incidence %>%
+  filter(Population == "Klebsiella pneumoniae:Carbapenems") %>%
+  ggplot()+
+  geom_bar(aes(x=Year, y = Num_per_100000), stat = "identity", fill = "#3288bd" )+
+  geom_hline(aes(yintercept = Target), linetype = "dashed", linewidth = 1.0)+
+  labs(y= "") +
+  scale_x_continuous(breaks = seq(2019,2025,1))+
+  scale_y_continuous(limits = c(0,15), breaks = seq(0,15,5))+
+  # facet_grid(Resist2~Bact)+ #,scales = "free"
+  moiras_graph_theme2() &
+    theme(strip.text.x = element_text(face = "italic", size =14),
+          strip.text.y = element_text( size =16,family = "Gill Sans MT"),
+        strip.background = element_blank())
+
+EC_incid_numbers1 + EC_incid_numbers2 + EC_incid_numbers3
+
+```
+
+\FloatBarrier
+
+### Among indicators isolated from healthy food-producing animals   
+
+According to [recommendations for reporting AMR](https://www.efsa.europa.eu/en/efsajournal/pub/5017), BELMAP uses AMR
+data on commensal bacteria from healthy animals as a general indicator
+for resistance among food-producing animals. They can acquire and
+preserve resistance genes from other organisms in the environment and in
+animal populations. Therefore, their resistance levels reflect the
+[magnitude of the pressure exerted by antibiotics in the population](https://www.efsa.europa.eu/en/efsajournal/pub/5017). Bacteria
+isolated from different animal groups show very different resistance
+profiles. The highest proportion of fully sensitive (pan-susceptibility, pan-S) *E. coli* strains
+are isolated from beef cattle, however, this has oscillated during the
+study period (e.g. range 53-77% between 2021 and 2023). In the other three monitored food-producing animal populations
+the proportion of fully susceptible *E. coli* strains increased across the study period. The second primary
+indicator, the proportion of multidrug resistant (MDR) *E. coli*
+declined in fattening pigs, poultry and veal calves, with the highest
+levels of MDR *E. coli* observed in poultry.
+
+When considering the entire
+2011--2023 period, we observe decreases in the three secondary indicators (ciprofloxacin resistance, colistin resistant and ESBL production) in commensal *E. coli* in poultry and veal calves. These secondary indicators showed oscillations, but
+no significantly increasing or decreasing trend, in the other monitored
+food-producing populations.
+\FloatBarrier
+
+### Among indicators isolated from healthy food-producing animals and veterinary pathogens  
+
+According to [recommendations for reporting AMR](https://www.efsa.europa.eu/en/efsajournal/pub/5017), BELMAP uses AMR
+data on commensal bacteria from healthy animals as a general indicator
+for resistance among food-producing animals. Commensal *E. coli* can acquire and preserve resistance genes from other organisms in the environment and in
+animal populations. Therefore, their resistance levels reflect the
+[magnitude of the pressure exerted by antibiotics in the population](https://www.efsa.europa.eu/en/efsajournal/pub/5017). In 2026, we add data for the secondary indicators from *E. coli* isolated from sick animals from DGZ (Figure X). These two datasets represent sampling from different populations (sick animals in Flanders vs. healthy animals nation-wide), with different sampling methodologies (active vs. passive sampling) analysed at different labs using different antibiotic susceptibility testing (AST) methodologies - e.g. fluoroquinolone resistance is tested using ciprofloxacin following the EFSA methodology, compared with enrofloxacin from veterinary pathogens, and here we show ESBL-producing *E. coli* for health food producing animals compared to ceftiofur (3^rd^ generation cephalosporin) resistance in samples from sick animals. Together, these methodological differences currently prevent calculation of the primary indicators (MDR and pan‑S) in samples from sick animals and mean that percentage resistance values cannot be directly compared; however, the trends observed across these two populations remain informative.
+
+We observe  very different resistance profiles in bacteria isolated from different animal groups. When considering health animals, the highest proportion of fully sensitive (pan-susceptibility, pan-S) *E. coli* strains
+are isolated from beef cattle (72.8% in 2024), which  has oscillated during the
+study period. In the other three monitored food-producing animal populations
+the proportion of fully susceptible *E. coli* strains increased across the study period. The second primary
+indicator, the proportion of multidrug resistant (MDR) *E. coli*
+declined in fattening pigs, poultry and veal calves, with the highest
+levels of MDR *E. coli* observed in poultry. When considering the entire
+2011--2024 period, we observe decreases in the three secondary indicators (ciprofloxacin resistance, colistin resistant and ESBL production) in commensal *E. coli* in poultry, with veal calves also showing reductions in ciprofloxacin and colistin resistance. We did not observe worsening results for any of the primary or secondary indicators in any monitored food-producing populations.
+
+```{r 1.7_vetamr1, fig.dim=c(18,14), fig.cap="**Figure I. Primary** (multidrug resistant (MDR) and pan-susceptible (pan-S) commensal *E. coli*) and **Secondary** (ciprofloxacin resistance, colistin resistant and ESBL producing commensal *E. coli*) indicators for AMR in **healthy food-producing animals**. Data source: FASFC"}
+
+(E_coli_graph <- graph_data_food_prod_complete_labels %>%
+  filter(Pathogen == "E. coli") %>%
+   mutate(Host = gsub("Pigs", "Fattening pigs", Host),
+          Indicator = gsub("Ciprofloxacin resistance", "Fluoroquinolone resistance - Ciprofloxacin", Indicator),
+          Indicator = gsub("ESBL producers", "3GC resistance - ESBL producers", Indicator))%>%
+    mutate(Level_indicator = if_else(grepl("MDR|pan-S",Indicator), "Primary","Secondary")) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Indicator), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Indicator, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Indicator, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Indicator_colourscheme,breaks=c("MDR", "pan-S", "Fluoroquinolone resistance - Ciprofloxacin", "Colistin resistance", "3GC resistance - ESBL producers"))+
+    scale_colour_manual(values = BELMAP_Indicator_colourscheme,guide = "none")+
+    facet_grid(Level_indicator ~ Host)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2026), breaks = seq(2011,2024,1))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2025, y = y_coord, 
+                      label = label, 
+                      fill = Indicator), stat = "unique", 
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(y= "% Resistance / Susceptibility", x = "", fill = "E. coli Indicator")&
+    moiras_graph_theme())   +
+  theme(strip.text.x = element_text(size = 16),
+        strip.text.y = element_text(size = 20))+
+    guides(fill = guide_legend(nrow = 2))
+
+
+```
+
+\FloatBarrier
+
+Considering samples from sick animals, we see reduced fluoroquinolone resistance in isolates from all groups - cattle, poultry and pigs, which is in line with the reductions seen in healthy veal calves and poultry. Unlike in the samples from healthy food producing animals we do see some cases of increasing resistance - observed in colistin resistance in *E. coli* from sick pigs. We also have two cases of increases in the last 5 years - for colistin resistance in poultry this follows oscillating resistance from 2014-2020 (range 0.0-2.9% resistance), with a reduction to 2021 (0.95% in 2021) and then increasing to 2025 (3%); for third generation cephalosporin resistance in pigs we see reductions from 2014 (16.3% resistance) until 2021 (1.6%), with increasing resistance observed from 2021 to 2025 (4.3% in 2025).
+
+
+
+```{r 1.8_vetamr2, fig.dim=c(18,10), fig.cap="**Figure J. **Secondary** (enrofloxacin resistance, colistin resistant and third generation cephalosporin resistant pathogenic *E. coli*) indicators for AMR in sick food-producing animals. For isolates from cattle, data from all ages are represented in the bar chart and trend analysis, data stratified by age group (calves <1yr (circles) and cattle >1 yr (triangles)) are available since 2024  Data source: DGZ"}
+
+(E_coli_graph2 <- graph_data_vetpath_ecoli_labels %>%
+    mutate(Level_indicator = "Secondary") %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistance), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict ), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict ),stat = "identity")+
+    geom_point(data = graph_data_vetpath_ecoli_other_cattle, aes(x=Year, colour = Antibiotic, y = Percent_resistant, shape = population), size = 2)+ #, colour = "black"
+    scale_fill_manual(values = BELMAP_vetpath_Indicator_colourscheme,breaks=c("Fluoroquinolone resistance - Enrofloxacin","Colistin resistance","3GC resistance - Ceftiofur"))+
+    scale_colour_manual(values = BELMAP_vetpath_Indicator_colourscheme,guide = "none")+
+    facet_grid(Level_indicator ~ Source)+
+    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2027), breaks = seq(2013,2025,1))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026, y = y_coord, 
+                      label = label, 
+                      fill = Antibiotic), stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+    #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(y= "% Resistance / Susceptibility", x = "", fill = "E. coli Indicator")&
+    moiras_graph_theme())   +
+  theme(strip.text.x = element_text(size = 16),
+        strip.text.y = element_text(size = 20))+
+  guides(shape = guide_legend(nrow = 2), 
+         fill = guide_legend(nrow = 2))
+
+
+```
+
+When considering samples from healthy food-producing animals, MDR levels in *E. faecalis* and *E. faecium* remained generally stable across animal species, with the highest proportions consistently found in *E. faecalis* from veal calves and *E. faecium* from broilers. Despite persistently very high MDR rates in broiler *E. faecium* (52.7% in 2024) and in veal‑calf *E. faecalis* (52.8–67.8% between 2019–2024), significant declines in multi‑resistance were observed in 2024 for *E. faecalis* from broilers and breeders (OR = 0.70 and OR = 0.47) and for *E. faecium* from broilers (OR = 0.88). 
+
+```{r 1.9_vetamr3, fig.dim=c(18,14), fig.cap="**Figure K.** Proportion of multidrug resistant (MDR) *E. faecium* isolated from breeding hens, broilers, laying hens, pigs and veal calves, from 2019 to 2024. Data source: [FASFC reports](https://favv-afsca.be/nl/antibioticaresistentie-resultaten#sciensano)"}
+
+
+(enterococci_graph <- graph_data_food_prod_complete_labels %>%
+   filter(!grepl("urkey",Host)) %>%
+    filter(grepl("faecium|faecalis",Pathogen)) %>%
+    ggplot()+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Indicator), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Indicator, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Indicator, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Indicator_colourscheme)+
+    scale_colour_manual(values = BELMAP_Indicator_colourscheme)+
+    geom_richtext(aes(x = 2026.5, y = y_coord, 
+                      label = label, 
+                      fill = Indicator), stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    facet_grid(Pathogen~Host,
+               labeller = label_wrap_gen(width = 14))+
+    scale_x_continuous(limits = c(2018,2027), breaks = seq(2019,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+
+    labs(y= "% MDR", x = "")+
+    moiras_graph_theme()
+)     
+  
+```
+
+\newpage
+
+## 1.3 Abbreviations {#subparagraph003}
+
+```{r 1.8_abbreviations_table, fig.dim=c(12,20), fig.cap=""}
+Abbreviations <- tribble(  
+~Abbreviation, ~Definition,
+      "3GC", "3^rd^ Generation Cephalosporins",
+      "AMC", "Antimicrobial Consumption",
+      "AMU", "Antimicrobial Use",
+      "AMR", "Antimicrobial Resistance",
+      "AMCRA", "Centre of expertise in AntiMicrobial Consumption and Resistance in Animals",
+      "ARSIA", "Association Régionale de Santé et d’Identification Animales",
+      "ATC", "Anatomical Therapeutic Chemical classification",
+      "BAPCOC", "Belgian Antibiotic Policy Coordination Committee",
+      "BD100", "Treatment days ('Behandeldagen, BD') out of 100 days present on the farm",
+      "BeH-SAC", "Belgian Hospitals - Surveillance of AMC",
+      "BelVet-SAC", "Belgian Veterinary Surveillance of Antibacterial Consumption",
+      "BRD","Bovine Respiratory Disease",
+      "BSI", "Bloodstream infections",
+      "CRKP", "Carbapenem-Resistant Klebsiella pneumoniae",
+      "CI", "Confidence Interval",
+      "CRE", "Carbapenem Resistant Enterobacterales",
+"CRPA", "Carbapenem-resistant Pseudomonas aeruginosa",
+      "CPE", "Carbapenemase Producing Enterobacterales",
+      "CSF", "Cerebrospinal fluid",
+      "DDD", "Defined Daily Dose",
+      "DGZ", "Dierengezondheidszorg Vlaanderen",
+      "DID", "Defined Daily Dose per 1000 inhabitants per day",
+      "EARS-BE", "European Antimicrobial Resistance Surveillance Belgium",
+      "EARS-NET", "European Antimicrobial Resistance Surveillance Network",
+      "ECDC", "European Centre for Disease Prevention and Control",
+      "ECOFF", "Epidemiological cut-off values",
+      "EFSA", "European Food Safety Agency",
+      "EMA", "European Medicines Agency",
+      "ESAC-Net", "European Surveillance of Antimicrobial consumption network",
+      "ESBL", "Extended spectrum beta-lactamase",
+      "ESKAPE","Enterococcus faecium, Staphylococcus aureus, Klebsiella pneumoniae, Acinetobacter baumannii,",
+"", "Pseudomonas aeruginosa, and Enterobacter spp.",
+      "ESVAC", "European Surveillance of Veterinary Antimicrobial Consumption",
+      "ESUAvet", "European Sales and Use of Antimicrobials for Veterinary Medicine",
+      "EUCAST", "European Committee on Antimicrobial Susceptibility Testing",
+      "FAMHP", "Federal Agency for Medicines and Health Products",
+      "FASFC", "Federal Agency for the Safety of the Food Chain",
+      "FQL", "Fluoroquinolones",
+      "HABSI", "Healthcare-Associated Bloodstream Infections",
+      "HAI-AMR", "Healthcare Associated Infections and Antimicrobial Resistance",
+      "IA","Invasive Aspergillosis",
+      "INAMI", "Institut National D’Assurance Maladie-Invalidité",
+      "ICU", "Intensive Care Unit",
+      "ILVO", "Instituut voor Landbouw-, Visserij- en Voedingsonderzoek",
+      "IPD", "Invasive Pneumococcal Disease",
+      "JIACRA", "Joint Inter-agency Antimicrobial Consumption and Resistance Analysis",
+      "MALT", "Mucosa-Associated Lymphoid-Tissue",
+      "MCC", "Milk Control Center Flanders",
+      "MDR", "Multidrug resistance",
+      "MDRO", "Multidrug Resistant Organism",
+      "MIC", "Minimal Inhibitory Concentration",
+      "MRGN", "Multi-resistant Gram-negative bacteria",
+      "MRSA", "Methicillin resistant Staphylococcus aureus",
+      "MSM", "Men who have sex with men",
+      "NAP-AMR", "National Action Plan on Antimicrobial Resistance",
+      "NIHDI", "National Institute for Health and Disability Insurance",
+      "NSIH", "National Surveillance of Infections in Healthcare Settings",
+      "NSIH-AMR", "National surveillance of antimicrobial resistance",
+      "NTHi", "Non-typeable Haemophilus influenzae",
+      "NRC", "National Reference Centre",
+            "NRL", "National Reference Laboratory",
+      "PNEC", "Predicted No Effect Concentration",
+      "PPS", "Point-Prevalence Study",
+      "PCV", "Pneumococcal Conjugate Vaccines",
+      "RIZIV", "Rijksinstituut voor ziekte- en invaliditeitsverzekering",
+      "SPW", "Service Public de Wallonie",
+      "SWDE", "Société Wallonne des Eaux",
+      "TC-MDRO", "Technical Committee Multidrug Resistant Organisms",
+      "TMP-SMX", "Trimethoprim-sulfamethoxazole",
+      "VMM", "Vlaamse Milieu  Maatschappij",
+      "VRE", "Vancomycin Resistant Enterococci",
+      "WGS", "Whole Genome Sequencing",
+      "WHO", "World Health Organization"
+)
+
+
+ft_abbrev<- flextable(Abbreviations) %>%
+  font(fontname = "Gill Sans MT", part = "all") %>%
+  fontsize(size = 9, part = "all") %>%
+  colformat_md()
+
+#ft_abbrev
+
+set_table_properties(ft_abbrev, width = 1, layout = "autofit")
+```
+
+```{=tex}
+\FloatBarrier
+\newpage
+```
+
+For figures demonstrating antibiotic resistance we use EU CAST antibiotic abbreviation coding recommendations, as indicated below.
+
+
+```{r 1.9_abbreviations_table_eucast}
+
+  library(datapasta)
+EUCAST_abbreviations <- tibble::tribble(
+   ~Antibiotic,	~Code,~`Antibiotic `,	~`Code `,
+                     "Amikacin","AMI","Marbofloxacin","MAR",
+                  "Amoxicillin","AMO","Meropenem","MER",
+       "Amoxicillin-clavulanate","AMC","Methicillin","MEH",
+                   "Ampicillin","AMP","Metronidazole","MET",
+       "Apramycin","APR","Moxifloxacin","MOX",
+                 "Azithromycin","AZI","Nalidixic acid","NAL",
+             "Benzylpenicillin","BEN","Nitrofurantoin","NIT",
+                    "Cefalexin","CLE","Ofloxacin","OFL",
+                    "Cefazolin","CZO","Orbifloxacin","ORB",
+                    "Ceftiofur","CTF","Oxytetracycline","OXY",
+                  "Ceftriaxone","CTR","Penicilline G","PEG",
+              "Chloramphenicol","CHL","Piperacillin","PIP",
+                "Ciprofloxacin","CIP","Piperacillin-tazobactam","PIT",
+               "Clarithromycin","CLA","Rifampicin","RIF",
+                  "Clindamycin","CLI","Spectinomycin","SPE",
+                  "Cloxacillin","CLO","Streptomycin","STR",
+                     "Colistin","COL","Sulbactam","SUL",
+                "Dicloxacillin","DIC","Sulfamethoxazole","SME",
+                   "Doxycyline","DOX","Tazobactam","TAZ",
+                 "Enrofloxacin","ENR","Tetracycline","TET",
+                 "Erythromycin","ERY","Tiamulin","TIA",
+                  "Florfenicol","FLO","Tilmicosin","TIM",
+                   "Fosfomycin","FOS","Tobramycin","TOB",
+               "Flucloxacillin","FLU","Trimethoprim","TRI",
+                   "Gentamicin","GEN","Trimethoprim-sulfamethoxazole","TRS",
+                 "Levofloxacin","LEV","Tulathromycin","TUL",
+                    "Linezolid","LIN","Vancomycin","VAN"
+)
+
+
+ft_abbrev_eucast<- flextable(EUCAST_abbreviations) %>%
+  font(fontname = "Gill Sans MT", part = "all") %>%
+  fontsize(size = 9, part = "all") %>%
+  colformat_md()
+# %>%
+#     save_as_image("tmp2.png")
+
+#ft_abbrev
+
+set_table_properties(ft_abbrev_eucast, width = 1, layout = "autofit")
+#knitr::include_graphics(c("tmp1.png", "tmp2.png"))
+
+```
+
+```{=tex}
+\FloatBarrier
+\newpage
+```
+# 2. Introduction {#paragraph002}
+
+2.1 [A One-Health National Action Plan](#subparagraph004)\
+2.2 [Breakpoints](#subparagraph005)\
+2.3 [Statistical analysis and reporting](#subparagraph006)\
+2.4 [Contributors](#subparagraph007)
+
+BELMAP adopts a One Health approach – recognising the fundamental interconnection between  human health, animal health, agriculture, the economy and the environment. Belgium has long had surveillance systems for antimicrobial consumption (AMC) and
+antimicrobial resistance (AMR) active within sectors (Figure
+1). Presenting the data from the various systems in one place allows BELMAP to provide a clear, overarching view of developments across different sectors. Looking forward, the BELMAP report not only aims to
+present the primary available data but also to facilitate analysis of
+the relationship between consumption and resistance within and across
+various sectors. This approach is crucial for a more holistic and
+integrated response to AMR, aligning human, animal,
+and environmental dimensions.
+
+\newpage
+
+![**Figure 1.** Overview of data flows used to generate the BELMAP 2024
+report. Details are found in the following sections. MRSA, methicillin
+resistant Staphylococcus aureus; MRGN, multi-resistant Gram-negative
+bacteria; VRE, Vancomycin resistant Enterococci; NRC, National Reference
+Centre, FASFC, Federal Agency for the Safety of the Food Chain; DGZ,
+DierenGezondheid Vlaanderen, ARSIA, Association Regionale de Santé et
+d'Identification Animales, NIHDI, National Institute for Health and
+Disability Insurance; NSIH, Sciensano service of Healthcare-Associated
+Infections and Antimicrobial Resistance; Vet-Epi, Sciensano unit
+Veterinary Epidemiology; VMM, Vlaamse Milieumaatschappij; BE, Brussels
+Environment; SWDE, Société Wallonne des Eaux. FAMHP, Federal Agency for
+Medicines and Health Products;  MCC, Milk Control Center Flanders; AMCRA, AntiMicrobial Consumption and Resistance in Animals.](www/BELMAP_structure2024.png)
+
+\newpage
+
+\FloatBarrier
+
+## 2.1 A One-Health National Action Plan {#subparagraph004}
+
+The previous One-Health National Action Plan against AMR (NAP-AMR) was developed to clarify and establish mechanisms for
+multi-sectoral cooperation. The first NAP-AMR started in 2020 and ended in 2024. Its primary aim was to promote effective
+coordination among partners, presenting a common vision and uniting the
+various initiatives within Belgium. This plan was structured around two
+central challenges: (i) **preventing and controlling infections**, thus
+reducing the transmission of micro-organisms and resistance, and (ii)
+**ensuring the prudent use of antimicrobials**. A subsequent NAP-AMR (2026-2030) is in the final stages of development.
+
+
+## 2.2 Breakpoints {#subparagraph005}
+
+Based on a recent survey among the 117 Belgian human clinical laboratories[^1], 91.4% of labs adhere to the guidelines of The European Committee
+on Antimicrobial Susceptibility Testing
+[(EUCAST)](https://eucast.org/). This committee establishes
+breakpoints and technical aspects of phenotypic in vitro antimicrobial
+susceptibility testing, and functions as the breakpoint committee of EMA
+and ECDC. In this report, human antibiogram data was (for the majority
+of hospitals) interpreted according to EUCAST breakpoints which were
+valid in the year of reporting. For indicator bacteria from
+food-producing animals and food, epidemiological cut-off values (ECOFF)
+are used which are specified in the dedicated sections. In this report,
+as in European reports, multidrug resistance (MDR) is defined as
+resistance to at least three different classes of antibiotics unless
+specified otherwise.
+
+[^1]: Kris Vernelen, personal communication,
+    <https://www.sciensano.be/en/about-sciensano/sciensanos-organogram/quality-laboratories/external-quality-assessment>
+
+In 2023, the National Antibiogram Committee examined the national
+implementation of EUCAST's [new 'I'
+category](https://www.eucast.org/newsiandr), which no longer stands for
+'Intermediate' but for 'Susceptible at increased exposure'. In May
+2023, 91/101 (90.1%) of contacted labs reported to have made the switch, with 9 of the remaining 10 labs reporting they would do so before 31/12/23.
+
+
+## 2.3 Statistical analysis and reporting {#subparagraph006}
+
+Plots were generated in R (version R- 4.2.1) using the ggplot2 package.
+
+
+### Consumption data    
+Pearson (for normally distributed data) and Spearman correlation coefficients were calculated for annual consumption data. 
+
+### Resistance data   
+The incidence of bloodstream infections per 100,000 inhabitants (as shown in the executive summary) was calculated using the [same methodology as used during benchmarking at the European level](https://www.ecdc.europa.eu/sites/default/files/documents/bloodstream-infections-estimated-incidence-2019.pdf) - namely the number of cases of bloodstream infections reported in the EARS-BE surveillance was divided by the population size [(Eurostat data)](https://ec.europa.eu/eurostat) multiplied by an estimate of the population coverage of participating hospitals each year. This methodology will be validated at a national level against data from the mandatory bloodstream infection surveillance. All statistical analyses
+were conducted in R and all code and data are available on the [BELMAP
+Github](https://github.com/BELMAP/BELMAP2023_analysis), along with the publication of all data from the report in
+the appendix.
+
+For figures depicting the prevalence of resistance, bar chart bars represent the annual observed percentage of samples testing resistant (number
+of resistant/total sample size \* 100).  We used
+a Log-linear Poisson regression analysis to evaluate the effect of time
+(year) on the number of instances antimicrobial resistance occurred. An
+exposure variable (offset option in R) was included in the model to
+indicate the number of times resistance could have occurred in theory,
+i.e. sample size.  A binary variable was also included to indicate data from the last 5 years (2019-2024) - this was introduced to test if there was a significant change in the prevalence of resistance within the last 5 years. This variable was only included for datasets with at least four data points within the last 5 years and four data points before 2019, and where the inclusion of the variable improved model fit.  In case of overdispersion, quasi-Poisson or negative
+binomial analyses were performed. The best fit regression is depicted by
+a line graph, with ribbons representing the 95% confidence intervals,
+calculated based on the link function of the glm (fit data +/-
+2\*Standard Error based on link scale).
+
+For datasets with sample sizes
+under 30 (a threshold for the central limit theorem) per year, no
+statistical analysis or graphical representation was performed, with the
+observed resistance proportion discussed in the text in the context of
+sample size. 
+
+Symbols are included on figures to represent results of statistical
+analyses:
+
+```{r fig.dim=c(10,2)}
+
+explaining_graphs <- tribble(
+  ~x , ~ y, ~x1, ~Label, ~Label1,
+  1, 5, 2, NA,"First Icons:",
+  1, 4.5, 1.5,  upward_arrow, "represents an increasing trend",
+  1, 4, 1.5, downward_arrow, "represents a decreasing trend",
+  1, 3.2, 1.5, oscillate, "represents data with no significant increasing or decreasing trend, but with notable variation-\nhere defined as data for which the data range is greater than 25% of the mean",
+  1, 2.5, 1.5, equals, "indicate no increasing or decreasing trend, without large variation (range less than 25% of the mean).",
+  1, 2, 2, NA, "Second Icons:",
+  1, 1.5, 1.5, arrow_right, "indicates no significant change in the last 5 years, compared to previous.",
+    1, 1, 1.5, arrow_trend_up, "indicates a significant change in the last 5 years, with increasing resistance.",
+      1,0.5, 1.5, arrow_trend_down, "indicates a significant change in the last 5 years, with decreasing resistance."
+  
+)
+
+
+
+
+ggplot(explaining_graphs)+
+  geom_richtext(aes(x = x, y = y, label = Label), 
+                      fill = "black", stat = "unique", 
+                      colour= "white", show.legend = FALSE)+
+  geom_text(aes(x = x1, y = y, label = Label1, family = "Gill Sans MT"), colour = "black", size = 3.5, hjust = 0)+
+  theme(text = element_blank(),
+        axis.ticks = element_blank(),
+           panel.background = element_blank(), #transparent panel bg
+  plot.background = element_blank(), #transparent plot bg
+  panel.grid.major =  element_blank(), #grey y major gridlines
+  panel.grid.minor = element_blank())+ #remove minor gridlines)
+  ylim(0.5,5.2)+xlim(0.1,7)
+```
+
+Results are indicated as \*, \*\* and \*\*\* for results with adjusted p-values
+0.05\<p\<0.01, 0.01\<p\<0.001 and p\<0.001, respectively. P-values were adjusted to correct for multiple testing using the Benjamini & Hochberg (1995) FDR correction. To enable
+clearer visualisation of trends, figures depicting only resistance
+percentages under 30% will be shown on a "zoomed in" scale, with this
+clearly highlighted in the legend. For resistance data from veterinary
+samples, standardised description of resistance levels will be applied,
+consistent with the [EFSA
+criteria](https://www.efsa.europa.eu/en/efsajournal/pub/4036): "rare:
+\<0.1%", "very low: 0.1% to 1.0%", "low: 1% to 10.0%", "moderate: 10.0%
+to 20.0%", "high: 20.0% to 50.0%", "very high: 50.0% to 70.0%",
+"extremely high:\> 70.0%". These terms are applied to all
+antimicrobials. However, the importance of a given level of resistance
+will depend on the antimicrobial in question and its importance in human
+and veterinary medicine.
+
+```{=tex}
+\FloatBarrier
+\newpage
+```
+## 2.4 Contributors {#subparagraph007}
+
+```{r 1.8_contributors_table, fig.dim=c(12,20), fig.cap=""}
+
+Contributors_list <- tribble(
+~Contributors,~` `,
+"AMCRA", "Fabiana Dal Pozzo, Bénédicte Callens and Wannes Vanderhaeghen",
+"ARSIA", "Marc Saulmont",
+"Brussels Environment", "Audrey Marescaux",
+"CHU Liège", "Cécile Meex",
+"DGZ and MCC", "Nadine Botteldoorn, Evelyne De Graef and Zyncke Lipkens",
+"NSIH-AMR/EARS-BE (Sciensano)", "Katrien Latour, Morgan Pearcy, and Aline Vilain ",
+"BeH-SAC/ESAC-NET (Sciensano)", "Lucy Catteau, Elena Damian, Laura Bonacini and Boudewijn Catry ", 
+"FAMHP", "Inge Vandenbulcke, Jonathan Lété and Liesbeth Van Nieuwenhove",
+"FASFC", "Maude Lebrun",
+"FPS Public Health", "Annemie Vlayen, Vincent Dehon, Jennifer Pirotte",
+"","Katie Vermeersch, Mélissa Rousseau, Christophe Vermeulen" ,
+"ISSep", "Leslie Crettels",
+"ILVO", "Geertrui Rasschaert",
+"National Reference Laboratory for AMR (Sciensano)", "François Bricteux, Cristina Garcia-Graells, Cécile Boland\n and Carole Kowalewicz ",
+"NRC AMR in Gram-  Negative Bacteria", "Olivier Denis and Daniel Huang (UCLouvain, Mont-Godinne)",
+"NRC Campylobacter", "Delphine Martiny (LHUB-ULB)", 
+"NRC Clostridioides", "Ahalieyah Anantharajah (UCLouvain)",
+"NRC Enterococci", "Veerle Matheeussen (UZA)",
+"NRC Causative agents of mycosis", "Lize Cuypers and Katrien Lagrou (UZ and KU Leuven)",
+"NRC Haemophilus influenzae", "Delphine Martiny (LHUB - ULB)",
+"NRC Invasive Streptococcus pneumoniae", "Lize Cuypers and Stefanie Desmet (UZ and KU Leuven)",
+"NRC Salmonella, Shigella and Mycobacteria (Sciensano)", "Pieter-Jan Ceyssens, Vanessa Mathys ",
+"NRC Sexually Transmitted Infections", "Irith De Baetselier, Dorien Van den Bossche (ITG)", 
+"NRC Staphylococci", "Nicolas Yin (LHUB-ULB)",
+"Mycology and aerobiology (Sciensano)", "Hanne Debergh, Ann Packeu (Mycology)",
+"Société Publique de Gestion de l'Eau", "Rosalie Pype",
+"Service public de Wallonie", "Frédéric Hourlay, Elisabeth Chouters, and Sven Abras",
+"Statistical analysis, data compilation and editing", "Iris Pottie and Moira Kelly (Sciensano)",
+"TC-MDRO", "Katrien Latour (Sciensano) and Olivier Denis (UCLouvain, Mont-Godinne)",
+"UGent", "Dominiek Maes and Ilias Chantziaras",
+"Coordination of veterinary activities\n& veterinary epidemiology", "Mickael Cargnel, Céline Guillaume and Jean-Baptiste Hanon (Sciensano)",
+"VMM","Philippe De Maesschalck and Ann De Meester"
+)
+
+
+ft_contrib<- flextable(Contributors_list) %>%
+    font(fontname = "Gill Sans MT", part = "all") %>%
+  fontsize(size = 9, part = "all") %>%
+  colformat_md()
+
+#ft_contrib
+
+#width(ft_contrib, width = 1.5)
+set_table_properties(ft_contrib, width = 1, layout = "autofit")
+```

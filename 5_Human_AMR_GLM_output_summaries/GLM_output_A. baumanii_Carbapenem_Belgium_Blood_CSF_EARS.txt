@@ -1,0 +1,140 @@
+====================================================
+Analysis for AMR humans for: A. baumanii_Carbapenem_Belgium_Blood_CSF
+====================================================
+SELECTED MODEL----------------------------
+
+Call:  glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+(Intercept)  Year_simple  
+    -3.3343       0.1401  
+
+Degrees of Freedom: 7 Total (i.e. Null);  6 Residual
+Null Deviance:	    7.107 
+Residual Deviance: 5.139 	AIC: 29
+
+MODEL SUMMARY----------------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -3.3343     0.5398  -6.177 6.53e-10 ***
+Year_simple   0.1401     0.1034   1.355    0.176    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 7.1071  on 7  degrees of freedom
+Residual deviance: 5.1389  on 6  degrees of freedom
+AIC: 28.999
+
+Number of Fisher Scoring iterations: 5
+
+
+TESTS FOR DISPERSION--------------------
+Dispersion parameter = 0.685279098450034 (>1 indicates overdispersion)
+
+Overdispersion test:
+
+	Overdispersion test
+
+data:  poisson_model
+z = -1.8076, p-value = 0.9647
+alternative hypothesis: true dispersion is greater than 1
+sample estimates:
+dispersion 
+ 0.4711206 
+
+
+Underdispersion test:
+
+	Underdispersion test
+
+data:  poisson_model
+z = -1.8076, p-value = 0.03533
+alternative hypothesis: true dispersion is less than 1
+sample estimates:
+dispersion 
+ 0.4711206 
+
+
+MODEL COMPARISON: POISSON VS NEGATIVE BINOMIAL--------------------
+Likelihood ratio test:
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size))
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size))
+  #Df LogLik Df Chisq Pr(>Chisq)
+1   2  -12.5                    
+2   3  -12.5  1 2e-04     0.9891
+
+AIC Poisson: 31.3992189718281
+AIC NB: 36.9994055195712
+Delta AIC: 5.60018654774309
+
+POISSON MODEL--------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -3.3343     0.5398  -6.177 6.53e-10 ***
+Year_simple   0.1401     0.1034   1.355    0.176    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 7.1071  on 7  degrees of freedom
+Residual deviance: 5.1389  on 6  degrees of freedom
+AIC: 28.999
+
+Number of Fisher Scoring iterations: 5
+
+
+NEGATIVE BINOMIAL MODEL--------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 62731.90752, link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -3.3343     0.5398  -6.177 6.54e-10 ***
+Year_simple   0.1401     0.1034   1.354    0.176    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(62731.91) family taken to be 1)
+
+    Null deviance: 7.1069  on 7  degrees of freedom
+Residual deviance: 5.1388  on 6  degrees of freedom
+AIC: 30.999
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  62732 
+          Std. Err.:  2500138 
+Warning while fitting theta: iteration limit reached 
+
+ 2 x log-likelihood:  -24.999 
+
+ZERO INFLATION CHECK--------------------
+
+Poisson ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 1"       "  Predicted zeros: 1"      
+[5] "            Ratio: 1.00"    ""                          
+
+NB ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 1"       "  Predicted zeros: 1"      
+[5] "            Ratio: 1.26"    ""                          
+
+

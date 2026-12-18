@@ -1,0 +1,462 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\captionsetup[figure]{labelformat=empty}
+\captionsetup[table]{labelformat=empty}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{\includegraphics[width=6in,height=\textheight]{BELMAP-logo.png}}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{3. Human AMC}
+\author{}
+\date{\vspace{-2.5em}Last compiled on octobre 01, 2025}
+
+\begin{document}
+\maketitle
+
+\newpage
+
+\hypertarget{human-antimicrobial-consumption}{%
+\section{3. Human antimicrobial
+consumption}\label{human-antimicrobial-consumption}}
+
+\textbf{Contents}
+
+3.1 \protect\hyperlink{paragraph11}{Methodology}\\
+3.2 \protect\hyperlink{paragraph12A}{Total Consumption indicators}\\
+3.3 \protect\hyperlink{paragraph12}{Consumption in the Community}\\
+3.4 \protect\hyperlink{paragraph13}{Consumption in the Hospitals}\\
+3.5 \protect\hyperlink{paragraph14}{Recent research highlights}\\
+3.5.1 \protect\hyperlink{subparagraph141}{Trends in hospital
+antibacterial consumption: a retrospective analysis of reimbursement
+data, Belgium 2017 to 2022}
+
+\hypertarget{paragraph11}{%
+\subsection{3.1 Methodology}\label{paragraph11}}
+
+The European Surveillance of Antimicrobial Consumption Network
+\href{https://www.ecdc.europa.eu/en/about-us/partnerships-and-networks/disease-and-laboratory-networks/esac-net}{(ESAC-Net)}
+is a European network of national surveillance systems that monitors
+antimicrobial consumption (AMC), coordinated by the ECDC. European
+countries collect AMC data in the community and/or hospital sectors
+using a standardized protocol. This consumption is expressed in Defined
+Daily Doses (DDD) per 1000 inhabitants per day (DID), using each
+country's population as the denominator. For Belgium, reimbursement data
+from the National Institute for Health and Disability Insurance (NIHDI)
+are compiled by Sciensano and included in ESAC-Net. Community data cover
+all reimbursed antimicrobial packages dispensed in community pharmacies,
+including nursing homes that receive medication from these pharmacies
+(applicable to most Belgian nursing homes (\textgreater98\%)). Hospital
+data include all reimbursed prescriptions delivered in hospital
+pharmacies. As reimbursement data only considers the insured population
+(99\% of the total Belgian population in 2024), AMC estimates are
+extrapolated to cover the full Belgian population.
+
+Of note, the current delay of reimbursement data from hospitals and
+corrections, which are legally allowed up to two years after the actual
+consumption, leads to an underestimation of the (reimbursed) hospital
+AMC in the latest reporting year. To account for this, hospital
+consumption in 2024 is extrapolated by +18\%. This will be updated by
+the actual consumption in the next reporting year.
+
+Besides ESAC-Net, Belgium operates a more detailed national hospital
+surveillance system called Belgian Hospitals - Surveillance of
+Antimicrobial Consumption
+\href{https://www.sciensano.be/en/projects/belgian-hospitals-surveillance-antimicrobial-consumption}{(BeH-SAC
+)}. BeH-SAC also relies on NIHDI reimbursement data, and allows for
+benchmarking between hospitals. In BeH-SAC , AMC is expressed in
+DDD/1000 patient days and DDD/1000 admissions, stratified by hospital
+type (acute, categorical and psychiatric). For acute care hospitals, the
+presented data include inpatient wards only (excluding psychiatric wards
+and day hospitalizations). The latest reporting year is 2023 when
+expressing data as DDD/1000 patient days and 2022 using DDD/1000
+admissions. Due to the change of status of categorical hospitals in
+2019, which no longer fall under the federal authorities, denominator
+data are missing for this hospital type and no BeH-SAC data can be
+reported.
+
+It is important to note that both ESAC-Net and BeH-SAC only consider
+reimbursed consumption, excluding non-reimbursed, off-label use or
+imported antimicrobial agents, leading to potential underestimations.
+This is particularly relevant for fluoroquinolones for which more strict
+reimbursement criteria were introduced in
+\href{https://academic.oup.com/jac/article/76/10/2725/6347334}{2018} as
+well as for new broad-spectrum antibiotics like cefiderocol. Of note,
+sales data obtained from IQVIA are annually used to estimate the total
+consumption of fluoroquinolones in the community sector and a comment is
+added in our national reporting. DDD calculations follow the World
+Health Organization (WHO) Collaborating Centre for Drugs Statistics
+Methodology \href{https://www.whocc.no/atc_ddd_index/}{(version December
+2024)}. Administration routes that are included are oral, intravenous,
+intramuscular, subcutaneous, inhalation and rectal. In addition to these
+surveillance systems, point-prevalence studies (PPS) of health-care
+associated infections and antimicrobial use are conducted periodically
+in hospitals (by both the
+\href{https://www.sciensano.be/en/projects/point-prevalence-survey-healthcare-associated-infections-and-antimicrobial-use-acute-care-hospitals}{ECDC}
+and \href{https://www.global-pps.com/}{Global-PPS}) and
+\href{https://www.sciensano.be/en/projects/healthcare-associated-infections-long-term-care-facilities}{long-term
+care facilities} at regular time points. In all these PPS studies, data
+are collected on a single day per ward or facility and prevalence is
+calculated as a proportion of patients/residents receiving at least one
+antimicrobial, presented along with 95\% confidence intervals (95\%CI).
+Detailed methodologies are available in the respective protocols and the
+latest
+\href{https://www.sciensano.be/sites/default/files/sciensano_national_report_antimicrobial_consumption_2010-2019_version_20210329.pdf}{national
+reporting of AMC in humans}.
+
+\FloatBarrier
+
+\FloatBarrier
+
+\hypertarget{paragraph12A}{%
+\subsection{3.2 Total Consumption indicators}\label{paragraph12A}}
+
+Belgium is committed to national and international targets to reduce
+AMC. In 2023, the European Council recommended strengthening actions
+against AMR using a One Health approach
+\href{https://data.consilium.europa.eu/doc/document/ST-9581-2023-INIT/en/pdf}{(2023/C
+220/01)}, urging Member States to take appropriate national measures to
+reduce AMC. Two indicators for total consumption are proposed, along
+with EU-level targets and country-specific targets based on the national
+context. The first EU-wide target aims for a 20\% reduction in total
+antibiotic consumption (ATC group J01) across the community and hospital
+sectors combined by 2030, using 2019 as the baseline year. For Belgium,
+the country-specific target is an 18\% reduction, from 21.4 defined
+daily doses (DDD) per 1000 inhabitants per day (DID) in 2019 to 17.5 DID
+in 2030 (Red line, Figure 2A). Although total AMC in Belgium has
+declined over the past decade, it remains above the target, reaching
+20.6 DID in 2024. This suggests that the current rate of decline will be
+insufficient to meet the 2030 objective (Figure 2A). The second EU
+target states that by 2030, at least 65\% of total AMC should belong to
+the Access group (Red line, Figure 2B), according to the World Health
+Organization (WHO)
+\href{https://www.who.int/publications/i/item/WHO-MHP-HPS-EML-2023.04}{\emph{AWaRe}
+classification}. This 65\% threshold applies at both the EU level and
+national level, and is below the revised global WHO target, which was
+increased from at least 60\% to 70\% \emph{Access} group consumption in
+April 2025 (Black line, Figure 2B ). Belgium met both the EU and initial
+WHO targets in 2019, with 67.9\% of total antibiotic use within the
+Access group and this proportion increased to 68.4\% in 2024, though it
+still falls short of the revised WHO target of 70\%.
+
+\begin{figure}
+\centering
+\includegraphics{2_Human_AMC_revised_files/figure-latex/2.2A_totalA-1.pdf}
+\caption{\textbf{Figure 2} --- Total national consumption of
+antibacterials for systemic use (ATC group J01) in Belgium, expressed as
+(A) Defined Daily Doses per 1000 inhabitants per day (DID) and (B)
+Proportional consumption by AWaRe classification. Red dashed line
+represents European Council recommended reduction targets for 2030,
+black line represents World Health Organisation target. Data source:
+ESAC-Net}
+\end{figure}
+
+\hypertarget{paragraph12}{%
+\subsection{3.3 Consumption in the Community}\label{paragraph12}}
+
+From 2015 to 2024, the consumption of reimbursed antibacterials for
+systemic use (ATC group J01) in the community decreased by 16.4\%, with
+declines observed in most J01 ATC-3 subgroups {[}-83.0\%;-4.8\%{]}
+except for sulfonamides/trimethoprim (J01E, +39.8\%) and
+macrolides/lincosamides/ streptogramins (J01F, +1.8\%). In 2024,
+consumption slightly decreased by 0.7\%, from 19.15 DID in 2023 to 19.01
+DID in 2024, remaining 3.9\% below the 2019 pre-pandemic level, but far
+from the NAP-AMR 2024 target of -40\% (red line, figure 3). Belgium's
+historically higher community antibiotic has approached the European
+average over time (Figure 3).
+
+\begin{figure}
+\centering
+\includegraphics{2_Human_AMC_revised_files/figure-latex/2.2_community1-1.pdf}
+\caption{\textbf{Figure 3} --- Consumption of antibacterials for
+systemic use (ATC group J01) in the community in Belgium (orange), and
+EU/ EEA (blue), expressed as Defined Daily Doses per 1000 inhabitants
+per day (DID). Red dashed line represents national target reduction by
+2024 to 40\% of 2019 consumption . Data source: ESAC-Net}
+\end{figure}
+
+Some subgroups showed mild to moderate increases between 2023 and 2024.
+Subgroups with an increase above 5\% include beta-lactamase resistant
+penicillins (J01CF) by 0.02 DID (+5.36\%), tetracyclines (J01AA) by 0.11
+DID (+6.10\%), amphenicols (J01BA) by 0.001 DID (+6.21\%), nitrofuran
+derivatives (J01XE) by 0.39 DID (+19.53\%) and beta-lactamase sensitive
+penicillins (J01CE) by 0.02 DID (+36.99\%).
+
+When examining total sales (based on IQVIA data), fluoroquinolone
+(J01MA) consumption which significantly decreased following the
+introduction of stricter reimbursement criteria in 2018, reduced again
+from 2023 to 2024 (-0.13 DID, -10\% from 2023). In 2024, total sales of
+fluoroquinolones accounted for 5.9\% of total J01 consumption,
+corresponding to a usage of 1.16 DID.
+
+The ratio of broad- to narrow-spectrum antibiotics declined, from 2.3 in
+2015 to 1.7 in 2024 remaining below the increasing EU mean (2.8 in 2015
+to 4.7 in 2024) (Figure 4).
+
+The ratio of amoxicillin to amoxicillin/clavulanic acid showed slow
+improvement: 54/46 in 2024, 52/48 in 2023, and 51/49 in the base-line
+year 2019. However, this is still far from the national target of 80/20,
+which aims to encourage greater use of the more narrow-spectrum
+amoxicillin.
+
+\begin{figure}
+\centering
+\includegraphics{2_Human_AMC_revised_files/figure-latex/2.2_community2-1.pdf}
+\caption{\textbf{Figure 4} --- Ratio of consumption of broad-spectrum
+penicillins, broad-spectrum cephalosporins, macrolides (except
+erythromycin) and fluoroquinolones (ATC groups
+J01(CR+DC+DD+(FA-FA01)+MA)) to the consumption of narrow-spectrum
+penicillins, narrow-spectrum cephalosporins and erythromycin (ATC groups
+J01(CA+CE+CF+DB+FA01) in the community sector in Belgium (orange) and
+EU/EEA (blue). Data source: ESAC-Net.}
+\end{figure}
+
+Notably, Belgium exhibits high consumption of antimycotics and
+antifungals for systemic use (ATC groups J02 and D01B) within the
+community setting. In 2024, the reimbursed consumption of ATC group J02
+reached 1.11 DID, decreasing marginally from 2023 (-0.01 DID, -0.92\%),
+and lower than in 2019 (-0.07 DID, -5.86\%).
+
+\FloatBarrier
+
+\hypertarget{paragraph13}{%
+\subsection{3.4 Hospitals}\label{paragraph13}}
+
+In Belgian hospitals, the overall consumption of (reimbursed)
+antibacterials for systemic use (J01) decreased by 4.35\% between 2015
+and 2024 when expressed in DID as in ESAC-Net. In 2024, Belgium's
+hospital consumption (1.57 DID, +4.75 from 2023) was below the EU mean
+(1.63 DID). While Belgium's total consumption exceeds that of The
+Netherlands (0.8 DID), it remains lower than in other neighboring
+countries such as France (1.8 DID) and Germany (1.7 DID). Between 2015
+and 2024, the largest absolute increase in consumption was detected for
+beta-lactamase sensitive penicillins (J01CE, + 0.07 DID), the
+combinations of sulfonamides and trimethoprim, including derivatives
+(J01EE, +0.04 DID) and penicillins with extended spectrum (J01CA, +0.03
+DID). The largest absolute decrease was seen for combinations of
+penicillins, including beta-lactamase inhibitors (J01CR, -0.08 DID) and
+fluoroquinolones (J01MA, -0.07 DID). In contrast to the community
+setting, the hospital sector exhibits significantly lower consumption of
+antimycotics (J02) and antifungals (D01B), with consumption levels of
+0.082 DID and 0.006 DID, respectively, compared to 1.11 DD and 2.22 DID,
+in the community. Hospital consumption of antimycotics (J02) in Belgium
+has shown a steady, linear decline over the past decade, from 0.110 DID
+in 2015 to 0.082 DID in 2024, with values remaining close to the EU
+average. Over the same period, EU consumption fluctuated, ranging from
+0.082 DID in 2015 to 0.078 DID in 2024. As for antifungal use (D01B) in
+Belgian hospitals, consumption exceeds the EU mean (0.002 DID in 2024),
+and has slightly decreased, from 0.008 DID in 2015 to 0.006 DID in 2024,
+stabilizing since 2019.
+
+When considering consumption relative to hospital populations (BeH-SAC),
+the most recent full yearly data are from 2023. As shown in Figure 5
+below, a median of 543.3 DDD/1000 patient days was recorded in 2023
+across Belgian acute care hospitals (all wards included, except
+psychiatric and day hospitalization). Notably, the trend towards shorter
+hospital stays in acute care hospitals is associated with a gradual
+increase in DDD/1000 patient days, rising from 471.2 in 2014 to 543.3 in
+2023 (+15.3\%). This suggests that as the median length of stays
+shortened from 7.09 days in 2014 to 6.14 days in 2023, patients may have
+receive a higher concentration of antibiotics per day, potentially
+reflecting intensive treatment regimens over shorter periods. At the
+same time, there has been a small decrease in the median DDD/1000
+admissions, dropping from 3369.5 in 2014 to 3311.9 in 2023 (-2\%). This
+decrease implies that fewer total antibiotics are administered per
+hospital admission, which may be attributed to enhanced antibiotic
+stewardship, wherein shorter but more targeted antibiotic treatments are
+prescribed. Additionally, there is a growing trend toward earlier
+patient discharge, with treatments completed outside of the hospital.
+
+Significant variations in consumption exist between acute, categorical
+and psychiatric hospitals, also when compared per type of hospital
+(primary, secondary, tertiary).
+
+According to the latest available data (2023), the five most used
+antibiotics in acute hospitals (non-psychiatric inpatients wards) were
+amoxicillin/clavulanic acid (J01CR02), piperacillin/tazobactam
+(J01CR05), cefazolin (J01DB04), flucloxacillin (J01CF05) and
+ciprofloxacin (J01MA02).
+
+\begin{figure}
+\centering
+\includegraphics{2_Human_AMC_revised_files/figure-latex/2.2_hospital1-1.pdf}
+\caption{\textbf{Figure 5} --- Median consumption of antibacterials for
+systemic use (ATC group J01) expressed in DDD/1000 patient days, in
+Belgian acute\textsuperscript{a} (light blue),
+categorical\textsuperscript{b} (dark blue) and
+psychiatric\textsuperscript{b} (green) hospitals.
+\textsuperscript{a}Included inpatient wards: surgery, internal medicine,
+geriatrics, pediatrics, intensive and non-intensive neonatology,
+maternity, infectious disease, burn unit, intensive care unit (ICU) and
+specialized care; psychiatry and day hospitalizations excluded.
+\textsuperscript{b} All wards included. Data source: BeH-SAC.}
+\end{figure}
+
+The proportion of selected broad-spectrum antibiotic use in all Belgian
+hospitals (28.4\% in 2024) has remained stable over time since 2011
+(``broad-spectrum'' defined as per ECDC guidelines
+\href{https://www.sciensano.be/sites/default/files/sciensano_national_report_antimicrobial_consumption_2010-2019_version_20210329.pdf}{for
+hospitals:}ATC groups J01XA, J01DD, J01DE, J01DF, J01DH, J01MA, J01XB,
+J01CR05, J01XX08, J01XX11 and J01XX09, Figure 6). High variation in this
+proportion between hospitals has been reported in BeH-SAC. In the EU
+countries which participated in the ECDC-PPS 2022--2023, the percentage
+of broad-spectrum antibiotic use in acute hospitals ranged from
+approximately 25\% to 59\% across participating EU/EEA countries.
+
+The last point prevalence study of antimicrobial prescription in acute
+hospitals in Belgium dates from
+\href{https://www.sciensano.be/sites/default/files/national_report_pps_2022.pdf}{2022
+(ECDC-PPS)}, and reported 29.3\% of patients with at least one
+antimicrobial prescription on the day of the PPS. The top 3 of most used
+antimicrobial agents consisted of amoxicillin in combination with a
+beta-lactamase inhibitor (J01CR02, 20.0\%), cefazolin (J01DB04, 9.8\%)
+and piperacillin in combination with a beta-lactamase inhibitor
+(J01CR05, 9.6\%).
+
+\begin{figure}
+\centering
+\includegraphics{2_Human_AMC_revised_files/figure-latex/2.2_hospital2-1.pdf}
+\caption{\textbf{Figure 6} --- Evolution of proportion (\%) of selected
+broad-spectrum antibiotics (glycopeptides, third and fourth-generation
+cephalosporins, monobactams, carbapenems, fluoroquinolones, polymyxins,
+piperacillin and enzyme inhibitor, linezolid) out of total hospital
+consumption (DDD per 1 000 inhabitants per day) of antibacterials for
+systemic use in Belgian hospitals (orange), as compared to the EU mean
+(blue). Data source: ESAC-Net. 2024 data correspond to extrapolated
+estimates.}
+\end{figure}
+
+As shown in Figure 7, there has been a notable shift in the proportions
+of various broad-spectrum antibiotic classes out of the total hospital
+consumption (J01) between 2015 and 2024. A significant absolute
+reduction is observed for the reimbursed fluoroquinolones (from 12.7\%
+in 2015 to 8.7\% in 2024), polymyxins (from 0.17\% in 2015 to 0.10\% in
+2024) and carbapenems (from 3.2\% in 2015 to 2.3\% in 2024). In
+contrast, the proportion of piperacillin combined with tazobactam
+significantly increased over time, rising from 5.7\% in 2015 to 7.3\% in
+2024. Additionally, glycopeptides demonstrated a modest increase,
+growing from 2.51\% to 2.82\% between 2015 and 2024, while third- and
+fourth-generation cephalosporins remained stable (6.7\% in 2015 and
+2024).
+
+\begin{figure}
+\centering
+\includegraphics{2_Human_AMC_revised_files/figure-latex/2.2_hospital3-1.pdf}
+\caption{\textbf{Figure 7} --- The proportion (\%) of third- and fourth
+generation cephalosporins, fluoroquinolones, polymyxins, piperacillin
+and enzyme inhibitor (INH), linezolid, glycopeptides and carbapenems out
+of total antibiotics consumption (expressed in defined daily doses per
+1000 inhabitants and per day) in Belgian hospitals . Source: ESAC-Net,
+all types of hospitals combined.}
+\end{figure}
+
+\FloatBarrier
+
+\hypertarget{paragraph14}{%
+\subsection{3.5 Recent research highlights}\label{paragraph14}}
+
+\hypertarget{subparagraph141}{%
+\subsubsection{3.5.1 Trends in hospital antibacterial consumption: a
+retrospective analysis of reimbursement data, Belgium 2017 to
+2022}\label{subparagraph141}}
+
+\textbf{Background and objectives}\\
+The COVID-19 pandemic has challenged efforts to optimise rational
+antibacterial use due to uncertainties in treatment protocols. We
+investigated the impact of COVID-19 on hospital antibacterial
+consumption in Belgium from 2017 to 2022, relative to the general and
+hospitalised population.\\
+\textbf{Method}\\
+We analysed national reimbursement data using defined daily doses (DDD)
+and three metrics: DDD/1,000 inhabitants/day (DID), DDD/1,000 patient
+days (PD) and DDD/1,000 admissions. We performed linear regressions to
+analyse 6-year trends (2017--2022) and estimated predicted consumption
+from 2020 to 2022 using the compound annual growth rate from 2017 to
+2019. To assess the impact of COVID-19, we compared observed and
+predicted relative changes in antibacterial consumption between 2019
+(pre-pandemic) and 2020 (early pandemic) and between 2019 and 2022 (late
+pandemic).\\
+\textbf{Results}\\
+From 2019 to 2020, hospital antibacterial consumption (anatomical
+therapeutic chemical (ATC) J01) decreased by 12\% in DID but increased
+by 5\% and 7\% in DDD/1,000 PD and DDD/1,000 admissions, respectively.
+From 2017 to 2022, systemic antibacterials consumption declined
+significantly only when expressed in DID. Although all systemic
+antibacterial subclasses were used less than predicted between 2020 and
+2022 when expressed in DID, hospital-based metrics showed higher
+consumption, except for macrolides and amphenicols. Broad-spectrum
+antibacterial consumption decreased from 2017 to 2022 when expressed in
+DID but fluctuated with hospital metrics, peaking in 2020, and exceeded
+forecasts.\\
+\textbf{Conclusion}\\
+COVID-19 altered trends in hospital antibacterial consumption, with
+contrasting patterns depending on the metric used, underline the
+importance of hospital-specific surveillance to support targeted
+stewardship and preparedness efforts. For more details read the full
+manuscript in
+\href{https://www.eurosurveillance.org/content/10.2807/1560-7917.ES.2025.30.35.2500088\#html_fulltext}{Eurosurveillance}.
+
+\end{document}

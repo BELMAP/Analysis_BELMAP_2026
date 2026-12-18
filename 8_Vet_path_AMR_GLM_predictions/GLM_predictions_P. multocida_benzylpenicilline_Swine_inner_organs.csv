@@ -1,0 +1,8 @@
+"";"Year";"Year_simple";"Sample_size";"Year_recent";"fit";"Percent_resistant_predict";"CI_upper";"CI_lower";"p.value";"icon";"signif_level_raw";"recent_years_sign";"category"
+"1";2018;0;200;NA;52,6204704522058;26,3102352261029;30,9019900629845;22,4007734208044;3,76062325884419e-12;"upward_arrow";"***";"Non";"P. multocida_benzylpenicilline_Swine_inner_organs"
+"2";2019;1;200;NA;61,4191722043634;30,7095861021817;34,8498412038526;27,0612044700811;3,76062325884419e-12;"upward_arrow";"***";"Non";"P. multocida_benzylpenicilline_Swine_inner_organs"
+"3";2020;2;200;NA;71,6891103756964;35,8445551878482;39,5988009155186;32,4462384443357;3,76062325884419e-12;"upward_arrow";"***";"Non";"P. multocida_benzylpenicilline_Swine_inner_organs"
+"4";2021;3;200;NA;83,676291327379;41,8381456636895;45,6635186640171;38,333235891334;3,76062325884419e-12;"upward_arrow";"***";"Non";"P. multocida_benzylpenicilline_Swine_inner_organs"
+"5";2022;4;200;NA;97,6678562979921;48,8339281489961;53,7484995644543;44,3687276442304;3,76062325884419e-12;"upward_arrow";"***";"Non";"P. multocida_benzylpenicilline_Swine_inner_organs"
+"6";2023;5;200;NA;113,998959592083;56,9994797960415;64,3047776805229;50,5240950083155;3,76062325884419e-12;"upward_arrow";"***";"Non";"P. multocida_benzylpenicilline_Swine_inner_organs"
+"7";2024;6;200;NA;133,060796874934;66,5303984374669;77,6022963907051;57,038182143;3,76062325884419e-12;"upward_arrow";"***";"Non";"P. multocida_benzylpenicilline_Swine_inner_organs"

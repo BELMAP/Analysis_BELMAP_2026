@@ -1,0 +1,68 @@
+Year;Sample_size;Number_resistant;Source;Antibiotic;S.Species
+2014;NA;NA;Pork/bovine_carcases;Cipofloxacin;Salmonella Typhimurium
+2015;74;0;Pork/bovine_carcases;Cipofloxacin;Salmonella Typhimurium
+2016;NA;NA;Pork/bovine_carcases;Cipofloxacin;Salmonella Typhimurium
+2017;52;4;Pork/bovine_carcases;Cipofloxacin;Salmonella Typhimurium
+2018;NA;NA;Pork/bovine_carcases;Cipofloxacin;Salmonella Typhimurium
+2019;59;4;Pork/bovine_carcases;Cipofloxacin;Salmonella Typhimurium
+2020;NA;NA;Pork/bovine_carcases;Cipofloxacin;Salmonella Typhimurium
+2021;24;1;Pork caecum;Cipofloxacin;Salmonella Typhimurium
+2022;23;0;Pork caecum;Cipofloxacin;Salmonella Typhimurium
+2023;12;0;Pork caecum;Cipofloxacin;Salmonella Typhimurium
+2024;NA;NA;Pork caecum;Cipofloxacin;Salmonella Typhimurium
+2025;30;1;Pork caecum;Cipofloxacin;Salmonella Typhimurium
+2021;2;0;Bovine caecum;Cipofloxacin;Salmonella Typhimurium
+2022;1;0;Bovine caecum;Cipofloxacin;Salmonella Typhimurium
+2023;2;0;Bovine caecum;Cipofloxacin;Salmonella Typhimurium
+2024;NA;NA;Bovine caecum;Cipofloxacin;Salmonella Typhimurium
+2025;1;0;Bovine caecum;Cipofloxacin;Salmonella Typhimurium
+2014;NA;NA;Pork/bovine_carcases;Cipofloxacin;Salmonella derby
+2015;67;1;Pork/bovine_carcases;Cipofloxacin;Salmonella derby
+2016;NA;NA;Pork/bovine_carcases;Cipofloxacin;Salmonella derby
+2017;17;0;Pork/bovine_carcases;Cipofloxacin;Salmonella derby
+2018;NA;NA;Pork/bovine_carcases;Cipofloxacin;Salmonella derby
+2019;21;0;Pork/bovine_carcases;Cipofloxacin;Salmonella derby
+2020;NA;NA;Pork/bovine_carcases;Cipofloxacin;Salmonella derby
+2021;11;1;Pork caecum;Cipofloxacin;Salmonella derby
+2022;7;0;Pork caecum;Cipofloxacin;Salmonella derby
+2023;9;1;Pork caecum;Cipofloxacin;Salmonella derby
+2024;NA;NA;Pork caecum;Cipofloxacin;Salmonella derby
+2025;6;0;Pork caecum;Cipofloxacin;Salmonella derby
+2014;11;0;chicken_neck skin from carcases;Cipofloxacin;Salmonella Enteritidis
+2015;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Enteritidis
+2016;20;7;chicken_neck skin from carcases;Cipofloxacin;Salmonella Enteritidis
+2017;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Enteritidis
+2018;25;5;chicken_neck skin from carcases;Cipofloxacin;Salmonella Enteritidis
+2019;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Enteritidis
+2020;20;2;chicken_neck skin from carcases;Cipofloxacin;Salmonella Enteritidis
+2021;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Enteritidis
+2022;2;0;chicken_swabs before slaughter;Cipofloxacin;Salmonella Enteritidis
+2023;NA;NA;chicken_swabs before slaughter;Cipofloxacin;Salmonella Enteritidis
+2024;5;0;chicken_swabs before slaughter;Cipofloxacin;Salmonella Enteritidis
+2025;No monitoring in 2025;No monitoring in 2025;chicken_swabs before slaughter;Cipofloxacin;Salmonella Enteritidis
+2014;4;3;chicken_neck skin from carcases;Cipofloxacin;Salmonella Infantis
+2015;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Infantis
+2016;71;67;chicken_neck skin from carcases;Cipofloxacin;Salmonella Infantis
+2017;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Infantis
+2018;69;68;chicken_neck skin from carcases;Cipofloxacin;Salmonella Infantis
+2019;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Infantis
+2020;61;59;chicken_neck skin from carcases;Cipofloxacin;Salmonella Infantis
+2021;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Infantis
+2022;66;59;chicken_swabs before slaughter;Cipofloxacin;Salmonella Infantis
+2023;NA;NA;chicken_swabs before slaughter;Cipofloxacin;Salmonella Infantis
+2024;33;27;chicken_swabs before slaughter;Cipofloxacin;Salmonella Infantis
+2025;No monitoring in 2025;No monitoring in 2025;chicken_swabs before slaughter;Cipofloxacin;Salmonella Infantis
+2014;35;26;chicken_neck skin from carcases;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2015;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2016;19;8;chicken_neck skin from carcases;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2017;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2018;33;12;chicken_neck skin from carcases;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2019;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2020;21;12;chicken_neck skin from carcases;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2021;NA;NA;chicken_neck skin from carcases;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2022;42;32;chicken_swabs before slaughter;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2023;NA;NA;chicken_swabs before slaughter;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2024;110;43;chicken_swabs before slaughter;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2025;No monitoring in 2025;No monitoring in 2025;chicken_swabs before slaughter;Cipofloxacin;Salmonella Paratyphi B var, L(+) Tartrate+,
+2024;218;NA;chicken_swabs before slaughter;NA;Total_salmonella_count
+2025;No monitoring in 2025;No monitoring in 2025;chicken_swabs before slaughter;NA;Total_salmonella_count

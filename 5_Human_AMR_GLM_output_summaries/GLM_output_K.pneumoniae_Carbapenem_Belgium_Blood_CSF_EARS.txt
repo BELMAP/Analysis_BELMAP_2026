@@ -1,0 +1,207 @@
+====================================================
+Analysis for AMR humans for: K.pneumoniae_Carbapenem_Belgium_Blood_CSF
+====================================================
+Check if last 5 years significant in Poisson
+
+Call:
+glm(formula = Number_resistants ~ Year_simple * Year_recent + 
+    offset(log(Sample_size)), family = poisson(link = "log"), 
+    data = data)
+
+Coefficients:
+                         Estimate Std. Error z value Pr(>|z|)    
+(Intercept)              -5.20242    0.29329 -17.738   <2e-16 ***
+Year_simple               0.12056    0.04422   2.727   0.0064 ** 
+Year_recentY             -0.03019    0.95583  -0.032   0.9748    
+Year_simple:Year_recentY -0.02016    0.08586  -0.235   0.8144    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 36.793  on 14  degrees of freedom
+Residual deviance: 15.983  on 11  degrees of freedom
+AIC: 83.046
+
+Number of Fisher Scoring iterations: 5
+
+NULL
+
+Check if last 5 years significant in Negative Binomial
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple * Year_recent + 
+    offset(log(Sample_size)), data = data, init.theta = 70196.92211, 
+    link = log)
+
+Coefficients:
+                         Estimate Std. Error z value Pr(>|z|)    
+(Intercept)              -5.20244    0.29330 -17.737   <2e-16 ***
+Year_simple               0.12056    0.04422   2.727   0.0064 ** 
+Year_recentY             -0.03021    0.95594  -0.032   0.9748    
+Year_simple:Year_recentY -0.02016    0.08587  -0.235   0.8144    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(70196.92) family taken to be 1)
+
+    Null deviance: 36.788  on 14  degrees of freedom
+Residual deviance: 15.981  on 11  degrees of freedom
+AIC: 85.046
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  70197 
+          Std. Err.:  2484341 
+Warning while fitting theta: iteration limit reached 
+
+ 2 x log-likelihood:  -75.046 
+
+Call:  glm.nb(formula = Number_resistants ~ Year_simple * Year_recent + 
+    offset(log(Sample_size)), data = data, init.theta = 70196.92211, 
+    link = log)
+
+Coefficients:
+             (Intercept)               Year_simple              Year_recentY  Year_simple:Year_recentY  
+                -5.20244                   0.12056                  -0.03021                  -0.02016  
+
+Degrees of Freedom: 14 Total (i.e. Null);  11 Residual
+Null Deviance:	    36.79 
+Residual Deviance: 15.98 	AIC: 85.05
+
+SELECTED MODEL----------------------------
+
+Call:  glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+(Intercept)  Year_simple  
+   -5.05190      0.08827  
+
+Degrees of Freedom: 14 Total (i.e. Null);  13 Residual
+Null Deviance:	    36.79 
+Residual Deviance: 16.78 	AIC: 79.84
+
+MODEL SUMMARY----------------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -5.05190    0.21083 -23.962  < 2e-16 ***
+Year_simple  0.08827    0.02052   4.302 1.69e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 36.793  on 14  degrees of freedom
+Residual deviance: 16.779  on 13  degrees of freedom
+AIC: 79.841
+
+Number of Fisher Scoring iterations: 4
+
+
+TESTS FOR DISPERSION--------------------
+Dispersion parameter = 1.51407512723231 (>1 indicates overdispersion)
+
+Overdispersion test:
+
+	Overdispersion test
+
+data:  poisson_model
+z = 0.45739, p-value = 0.3237
+alternative hypothesis: true dispersion is greater than 1
+sample estimates:
+dispersion 
+  1.347365 
+
+
+Underdispersion test:
+
+	Underdispersion test
+
+data:  poisson_model
+z = 0.45739, p-value = 0.6763
+alternative hypothesis: true dispersion is less than 1
+sample estimates:
+dispersion 
+  1.347365 
+
+
+MODEL COMPARISON: POISSON VS NEGATIVE BINOMIAL--------------------
+Likelihood ratio test:
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size))
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size))
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   2 -37.921                    
+2   3 -37.921  1 2e-04     0.9874
+
+AIC Poisson: 80.8414780698323
+AIC NB: 84.0235442802606
+Delta AIC: 3.18206621042836
+
+POISSON MODEL--------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -5.05190    0.21083 -23.962  < 2e-16 ***
+Year_simple  0.08827    0.02052   4.302 1.69e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 36.793  on 14  degrees of freedom
+Residual deviance: 16.779  on 13  degrees of freedom
+AIC: 79.841
+
+Number of Fisher Scoring iterations: 4
+
+
+NEGATIVE BINOMIAL MODEL--------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 68475.75616, link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -5.05191    0.21085 -23.960  < 2e-16 ***
+Year_simple  0.08827    0.02052   4.302 1.69e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(68475.76) family taken to be 1)
+
+    Null deviance: 36.788  on 14  degrees of freedom
+Residual deviance: 16.777  on 13  degrees of freedom
+AIC: 81.842
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  68476 
+          Std. Err.:  2365817 
+Warning while fitting theta: iteration limit reached 
+
+ 2 x log-likelihood:  -75.842 
+
+ZERO INFLATION CHECK--------------------
+
+Poisson ZI test = 
+[1] "Model has no observed zeros in the response variable." "NULL"                                                 
+
+NB ZI test = 
+[1] "Model has no observed zeros in the response variable." "NULL"                                                 
+
+

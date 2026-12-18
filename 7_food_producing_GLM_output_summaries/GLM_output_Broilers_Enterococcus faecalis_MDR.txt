@@ -1,0 +1,140 @@
+====================================================
+Analysis for AMR Veterinary pathogens for: Broilers_Enterococcus faecalis_MDR
+====================================================
+SELECTED MODEL----------------------------
+
+Call:  glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+(Intercept)  Year_simple  
+    -3.3018      -0.3463  
+
+Degrees of Freedom: 5 Total (i.e. Null);  4 Residual
+Null Deviance:	    11.6 
+Residual Deviance: 5.461 	AIC: 24.99
+
+MODEL SUMMARY----------------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -3.3018     0.3264 -10.116   <2e-16 ***
+Year_simple  -0.3463     0.1470  -2.355   0.0185 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 11.6024  on 5  degrees of freedom
+Residual deviance:  5.4608  on 4  degrees of freedom
+AIC: 24.995
+
+Number of Fisher Scoring iterations: 5
+
+
+TESTS FOR DISPERSION--------------------
+Dispersion parameter = 0.849046987395038 (>1 indicates overdispersion)
+
+Overdispersion test:
+
+	Overdispersion test
+
+data:  poisson_model
+z = -0.84686, p-value = 0.8015
+alternative hypothesis: true dispersion is greater than 1
+sample estimates:
+dispersion 
+ 0.5457681 
+
+
+Underdispersion test:
+
+	Underdispersion test
+
+data:  poisson_model
+z = -0.84686, p-value = 0.1985
+alternative hypothesis: true dispersion is less than 1
+sample estimates:
+dispersion 
+ 0.5457681 
+
+
+MODEL COMPARISON: POISSON VS NEGATIVE BINOMIAL--------------------
+Likelihood ratio test:
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size))
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size))
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   2 -10.497                    
+2   3 -10.498  1 1e-04     0.9909
+
+AIC Poisson: 28.9948101617781
+AIC NB: 38.9949404140934
+Delta AIC: 10.0001302523153
+
+POISSON MODEL--------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -3.3018     0.3264 -10.116   <2e-16 ***
+Year_simple  -0.3463     0.1470  -2.355   0.0185 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 11.6024  on 5  degrees of freedom
+Residual deviance:  5.4608  on 4  degrees of freedom
+AIC: 24.995
+
+Number of Fisher Scoring iterations: 5
+
+
+NEGATIVE BINOMIAL MODEL--------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 82346.27349, link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -3.3018     0.3264 -10.116   <2e-16 ***
+Year_simple  -0.3463     0.1470  -2.355   0.0185 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(82346.27) family taken to be 1)
+
+    Null deviance: 11.6021  on 5  degrees of freedom
+Residual deviance:  5.4607  on 4  degrees of freedom
+AIC: 26.995
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  82346 
+          Std. Err.:  3927574 
+Warning while fitting theta: iteration limit reached 
+
+ 2 x log-likelihood:  -20.995 
+
+ZERO INFLATION CHECK--------------------
+
+Poisson ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 1"       "  Predicted zeros: 1"       "            Ratio: 1.00"   
+[6] ""                          
+
+NB ZI test = 
+[1] "# Check for zero-inflation" ""                           "   Observed zeros: 1"       "  Predicted zeros: 1"       "            Ratio: 0.70"   
+[6] ""                          
+
+

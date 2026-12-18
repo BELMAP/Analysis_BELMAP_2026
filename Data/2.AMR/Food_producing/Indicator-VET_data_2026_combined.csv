@@ -1,0 +1,505 @@
+;Year;Sample_size;Percent_resistance;Number_resistants;Pathogen;Host;Indicator
+1;2019;173;3.47;6;Enterococcus faecalis;Broilers;MDR
+2;2020;170;3.53;6;Enterococcus faecalis;Broilers;MDR
+3;2021;169;1.78;3;Enterococcus faecalis;Broilers;MDR
+4;2022;170;0;0;Enterococcus faecalis;Broilers;MDR
+5;2023;182;11.000.000.000.000.000;2;Enterococcus faecalis;Broilers;MDR
+6;2024;184;10.900.000.000.000.000;2;Enterococcus faecalis;Broilers;MDR
+7;2025;NA;NA;NA;Enterococcus faecalis;Broilers;MDR
+8;2019;67;10.45;7;Enterococcus faecalis;Fattening turkeys;MDR
+9;2020;133;11.28;15;Enterococcus faecalis;Fattening turkeys;MDR
+10;2021;NA;NA;NA;Enterococcus faecalis;Fattening turkeys;MDR
+11;2022;92;10.900.000.000.000.000;1;Enterococcus faecalis;Fattening turkeys;MDR
+12;2023;NA;NA;NA;Enterococcus faecalis;Fattening turkeys;MDR
+13;2024;NA;NA;NA;Enterococcus faecalis;Fattening turkeys;MDR
+14;2025;NA;NA;NA;Enterococcus faecalis;Fattening turkeys;MDR
+15;2019;45;44.400.000.000.000.000;2;Enterococcus faecalis;Breeding hens;MDR
+16;2020;30;6.67;2;Enterococcus faecalis;Breeding hens;MDR
+17;2021;28;3.57;1;Enterococcus faecalis;Breeding hens;MDR
+18;2022;51;0;0;Enterococcus faecalis;Breeding hens;MDR
+19;2023;53;0;0;Enterococcus faecalis;Breeding hens;MDR
+20;2024;39;0;0;Enterococcus faecalis;Breeding hens;MDR
+21;2025;NA;NA;NA;Enterococcus faecalis;Breeding hens;MDR
+22;2019;80;0;0;Enterococcus faecalis;Laying hens;MDR
+23;2020;83;1.2;1;Enterococcus faecalis;Laying hens;MDR
+24;2021;78;2.56;2;Enterococcus faecalis;Laying hens;MDR
+25;2022;111;0.9;1;Enterococcus faecalis;Laying hens;MDR
+26;2023;87;11.499.999.999.999.900;1;Enterococcus faecalis;Laying hens;MDR
+27;2024;72;0;0;Enterococcus faecalis;Laying hens;MDR
+28;2025;NA;NA;NA;Enterococcus faecalis;Laying hens;MDR
+29;2019;56;25;14;Enterococcus faecalis;Pigs;MDR
+30;2020;59;30.51;18;Enterococcus faecalis;Pigs;MDR
+31;2021;57;7.02;4;Enterococcus faecalis;Pigs;MDR
+32;2022;51;21.57;11;Enterococcus faecalis;Pigs;MDR
+33;2023;56;19.64;11;Enterococcus faecalis;Pigs;MDR
+34;2024;58;18.97;11;Enterococcus faecalis;Pigs;MDR
+35;2025;30;23.33;7;Enterococcus faecalis;Pigs;MDR
+36;2019;115;67.83;78;Enterococcus faecalis;Veal calves;MDR
+37;2020;88;54.55;48;Enterococcus faecalis;Veal calves;MDR
+38;2021;107;54.21;58;Enterococcus faecalis;Veal calves;MDR
+39;2022;83;60.24;50;Enterococcus faecalis;Veal calves;MDR
+40;2023;90;63.33;57;Enterococcus faecalis;Veal calves;MDR
+41;2024;72;52.78;38;Enterococcus faecalis;Veal calves;MDR
+42;2025;55;32.729.999.999.999.900;18;Enterococcus faecalis;Veal calves;MDR
+43;2019;169;68.05;115;Enterococcus faecium;Broilers;MDR
+44;2020;170;68.819.999.999.999.900;117;Enterococcus faecium;Broilers;MDR
+45;2021;160;60.63;97;Enterococcus faecium;Broilers;MDR
+46;2022;151;60.26;91;Enterococcus faecium;Broilers;MDR
+47;2023;138;53.62;74;Enterococcus faecium;Broilers;MDR
+48;2024;148;52.7;78;Enterococcus faecium;Broilers;MDR
+49;2025;NA;NA;NA;Enterococcus faecium;Broilers;MDR
+50;2019;37;48.65;18;Enterococcus faecium;Fattening turkeys;MDR
+51;2020;54;50;27;Enterococcus faecium;Fattening turkeys;MDR
+52;2021;NA;NA;NA;Enterococcus faecium;Fattening turkeys;MDR
+53;2022;40;47.5;19;Enterococcus faecium;Fattening turkeys;MDR
+54;2023;NA;NA;NA;Enterococcus faecium;Fattening turkeys;MDR
+55;2024;NA;NA;NA;Enterococcus faecium;Fattening turkeys;MDR
+56;2025;NA;NA;NA;Enterococcus faecium;Fattening turkeys;MDR
+57;2019;119;17.649.999.999.999.900;21;Enterococcus faecium;Breeding hens;MDR
+58;2020;105;15.24;16;Enterococcus faecium;Breeding hens;MDR
+59;2021;125;17.600.000.000.000.000;22;Enterococcus faecium;Breeding hens;MDR
+60;2022;153;15.69;24;Enterococcus faecium;Breeding hens;MDR
+61;2023;160;15.63;25;Enterococcus faecium;Breeding hens;MDR
+62;2024;165;96.999.999.999.999.900;16;Enterococcus faecium;Breeding hens;MDR
+63;2025;NA;NA;NA;Enterococcus faecium;Breeding hens;MDR
+64;2019;137;2.92;4;Enterococcus faecium;Laying hens;MDR
+65;2020;157;3.82;6;Enterococcus faecium;Laying hens;MDR
+66;2021;171;7.02;12;Enterococcus faecium;Laying hens;MDR
+67;2022;156;1.28;2;Enterococcus faecium;Laying hens;MDR
+68;2023;156;5.77;9;Enterococcus faecium;Laying hens;MDR
+69;2024;179;2.79;5;Enterococcus faecium;Laying hens;MDR
+70;2025;NA;NA;NA;Enterococcus faecium;Laying hens;MDR
+71;2019;178;15.17;27;Enterococcus faecium;Pigs;MDR
+72;2020;173;12.72;22;Enterococcus faecium;Pigs;MDR
+73;2021;176;13.07;23;Enterococcus faecium;Pigs;MDR
+74;2022;170;10;17;Enterococcus faecium;Pigs;MDR
+75;2023;167;11.98;20;Enterococcus faecium;Pigs;MDR
+76;2024;124;9.68;12;Enterococcus faecium;Pigs;MDR
+77;2025;181;13;24;Enterococcus faecium;Pigs;MDR
+78;2019;174;25.86;45;Enterococcus faecium;Veal calves;MDR
+79;2020;170;22.94;39;Enterococcus faecium;Veal calves;MDR
+80;2021;170;18.82;32;Enterococcus faecium;Veal calves;MDR
+81;2022;162;24.69;40;Enterococcus faecium;Veal calves;MDR
+82;2023;138;33.33;46;Enterococcus faecium;Veal calves;MDR
+83;2024;172;25;43;Enterococcus faecium;Veal calves;MDR
+84;2025;182;31;56;Enterococcus faecium;Veal calves;MDR
+85;2011;420;6,77;28;E. coli;Poultry;pan-S
+86;2012;320;5,63;18;E. coli;Poultry;pan-S
+87;2013;234;4,7;11;E. coli;Poultry;pan-S
+88;2014;158;11,39;18;E. coli;Poultry;pan-S
+89;2015;152;11,84;18;E. coli;Poultry;pan-S
+90;2016;167;8,38;14;E. coli;Poultry;pan-S
+91;2017;160;10;16;E. coli;Poultry;pan-S
+92;2018;148;6,76;10;E. coli;Poultry;pan-S
+93;2019;170;7,65;13;E. coli;Poultry;pan-S
+94;2020;165;5,45;9;E. coli;Poultry;pan-S
+95;2021;170;13,5;23;E. coli;Poultry;pan-S
+96;2022;168;6,55;11;E. coli;Poultry;pan-S
+97;2023;171;12,87;22;E. coli;Poultry;pan-S
+98;2024;170;15,88;27;E. coli;Poultry;pan-S
+99;2025;No monitoring in 2025;No monitoring in 2025;No monitoring in 2025;E. coli;Poultry;pan-S
+100;2011;420;77,86;327;E. coli;Poultry;MDR
+101;2012;320;81,88;262;E. coli;Poultry;MDR
+102;2013;234;76,92;180;E. coli;Poultry;MDR
+103;2014;158;62,03;98;E. coli;Poultry;MDR
+104;2015;152;70,39;107;E. coli;Poultry;MDR
+105;2016;167;68,86;115;E. coli;Poultry;MDR
+106;2017;160;67,5;108;E. coli;Poultry;MDR
+107;2018;148;76,35;113;E. coli;Poultry;MDR
+108;2019;170;68,24;116;E. coli;Poultry;MDR
+109;2020;165;70,91;117;E. coli;Poultry;MDR
+110;2021;170;62,4;106;E. coli;Poultry;MDR
+111;2022;168;69,05;116;E. coli;Poultry;MDR
+112;2023;171;52,63;90;E. coli;Poultry;MDR
+113;2024;170;49,41;84;E. coli;Poultry;MDR
+114;2025;No monitoring in 2025;No monitoring in 2025;No monitoring in 2025;E. coli;Poultry;MDR
+115;2011;420;NA;NA;E. coli;Poultry;ESBL producers
+116;2012;320;NA;NA;E. coli;Poultry;ESBL producers
+117;2013;234;NA;NA;E. coli;Poultry;ESBL producers
+118;2014;158;NA;NA;E. coli;Poultry;ESBL producers
+119;2015;152;NA;NA;E. coli;Poultry;ESBL producers
+120;2016;167;NA;NA;E. coli;Poultry;ESBL producers
+121;2017;160;6,25;10;E. coli;Poultry;ESBL producers
+122;2018;148;14,19;21;E. coli;Poultry;ESBL producers
+123;2019;170;8,24;14;E. coli;Poultry;ESBL producers
+124;2020;165;6,67;11;E. coli;Poultry;ESBL producers
+125;2021;170;5,3;9;E. coli;Poultry;ESBL producers
+126;2022;168;4,17;7;E. coli;Poultry;ESBL producers
+127;2023;171;2,92;5;E. coli;Poultry;ESBL producers
+128;2024;170;2,35;4;E. coli;Poultry;ESBL producers
+129;2025;No monitoring in 2025;No monitoring in 2025;No monitoring in 2025;E. coli;Poultry;ESBL producers
+130;2011;420;62,86;264;E. coli;Poultry;Ciprofloxacin resistance
+131;2012;320;79,06;253;E. coli;Poultry;Ciprofloxacin resistance
+132;2013;234;74,79;175;E. coli;Poultry;Ciprofloxacin resistance
+133;2014;158;69,62;110;E. coli;Poultry;Ciprofloxacin resistance
+134;2015;152;63,82;97;E. coli;Poultry;Ciprofloxacin resistance
+135;2016;167;57,49;96;E. coli;Poultry;Ciprofloxacin resistance
+136;2017;160;58,13;93;E. coli;Poultry;Ciprofloxacin resistance
+137;2018;148;59,46;88;E. coli;Poultry;Ciprofloxacin resistance
+138;2019;170;55,29;94;E. coli;Poultry;Ciprofloxacin resistance
+139;2020;165;49,7;82;E. coli;Poultry;Ciprofloxacin resistance
+140;2021;170;41,8;71;E. coli;Poultry;Ciprofloxacin resistance
+141;2022;168;53,6;90;E. coli;Poultry;Ciprofloxacin resistance
+142;2023;171;45,61;78;E. coli;Poultry;Ciprofloxacin resistance
+143;2024;170;48,24;82;E. coli;Poultry;Ciprofloxacin resistance
+144;2025;No monitoring in 2025;No monitoring in 2025;No monitoring in 2025;E. coli;Poultry;Ciprofloxacin resistance
+145;2011;420;0,48;2;E. coli;Poultry;Colistin resistance
+146;2012;320;4,69;15;E. coli;Poultry;Colistin resistance
+147;2013;234;1,71;4;E. coli;Poultry;Colistin resistance
+148;2014;158;0;0;E. coli;Poultry;Colistin resistance
+149;2015;152;0;0;E. coli;Poultry;Colistin resistance
+150;2016;167;0;0;E. coli;Poultry;Colistin resistance
+151;2017;160;0;0;E. coli;Poultry;Colistin resistance
+152;2018;148;0,68;1;E. coli;Poultry;Colistin resistance
+153;2019;170;0,59;1;E. coli;Poultry;Colistin resistance
+154;2020;165;0;0;E. coli;Poultry;Colistin resistance
+155;2021;170;0;0;E. coli;Poultry;Colistin resistance
+156;2022;168;0,6;1;E. coli;Poultry;Colistin resistance
+157;2023;171;0;0;E. coli;Poultry;Colistin resistance
+158;2024;170;0;0;E. coli;Poultry;Colistin resistance
+159;2025;No monitoring in 2025;No monitoring in 2025;No monitoring in 2025;E. coli;Poultry;Colistin resistance
+160;2011;154;61,74;95;E. coli;Beef Cattle;pan-S
+161;2012;175;48,84;85;E. coli;Beef Cattle;pan-S
+162;2013;204;62,75;128;E. coli;Beef Cattle;pan-S
+163;2014;164;71,34;117;E. coli;Beef Cattle;pan-S
+164;2015;180;71,67;129;E. coli;Beef Cattle;pan-S
+165;2016;176;64,2;113;E. coli;Beef Cattle;pan-S
+166;2017;120;72,5;87;E. coli;Beef Cattle;pan-S
+167;2018;149;53,02;79;E. coli;Beef Cattle;pan-S
+168;2019;164;71,34;117;E. coli;Beef Cattle;pan-S
+169;2020;130;77,69;101;E. coli;Beef Cattle;pan-S
+170;2021;119;76,5;91;E. coli;Beef Cattle;pan-S
+171;2022;170;52,94;90;E. coli;Beef Cattle;pan-S
+172;2023;171;65,5;112;E. coli;Beef Cattle;pan-S
+173;2024;169;72,78;123;E. coli;Beef Cattle;pan-S
+174;2025;Monitoring stopped;Monitoring stopped;Monitoring stopped;E. coli;Beef Cattle;pan-S
+175;2011;154;24,68;38;E. coli;Beef Cattle;MDR
+176;2012;175;32,57;57;E. coli;Beef Cattle;MDR
+177;2013;204;23,04;47;E. coli;Beef Cattle;MDR
+178;2014;164;20,73;34;E. coli;Beef Cattle;MDR
+179;2015;180;16,67;30;E. coli;Beef Cattle;MDR
+180;2016;176;15,91;28;E. coli;Beef Cattle;MDR
+181;2017;120;21,67;26;E. coli;Beef Cattle;MDR
+182;2018;149;24,16;36;E. coli;Beef Cattle;MDR
+183;2019;164;20,73;34;E. coli;Beef Cattle;MDR
+184;2020;130;14,62;19;E. coli;Beef Cattle;MDR
+185;2021;119;14,3;17;E. coli;Beef Cattle;MDR
+186;2022;170;30;51;E. coli;Beef Cattle;MDR
+187;2023;171;22,22;38;E. coli;Beef Cattle;MDR
+188;2024;169;17,75;30;E. coli;Beef Cattle;MDR
+189;2025;Monitoring stopped;Monitoring stopped;Monitoring stopped;E. coli;Beef Cattle;MDR
+190;2011;154;NA;NA;E. coli;Beef Cattle;ESBL producers
+191;2012;175;NA;NA;E. coli;Beef Cattle;ESBL producers
+192;2013;204;NA;NA;E. coli;Beef Cattle;ESBL producers
+193;2014;164;NA;NA;E. coli;Beef Cattle;ESBL producers
+194;2015;180;NA;NA;E. coli;Beef Cattle;ESBL producers
+195;2016;176;NA;NA;E. coli;Beef Cattle;ESBL producers
+196;2017;120;2,5;3;E. coli;Beef Cattle;ESBL producers
+197;2018;149;5,37;8;E. coli;Beef Cattle;ESBL producers
+198;2019;164;4,27;7;E. coli;Beef Cattle;ESBL producers
+199;2020;130;2,31;3;E. coli;Beef Cattle;ESBL producers
+200;2021;119;0,8;1;E. coli;Beef Cattle;ESBL producers
+201;2022;170;2,35;4;E. coli;Beef Cattle;ESBL producers
+202;2023;171;1,75;3;E. coli;Beef Cattle;ESBL producers
+203;2024;169;1,78;3;E. coli;Beef Cattle;ESBL producers
+204;2025;Monitoring stopped;Monitoring stopped;Monitoring stopped;E. coli;Beef Cattle;ESBL producers
+205;2011;154;11,04;17;E. coli;Beef Cattle;Ciprofloxacin resistance
+206;2012;175;18,29;32;E. coli;Beef Cattle;Ciprofloxacin resistance
+207;2013;204;8,82;18;E. coli;Beef Cattle;Ciprofloxacin resistance
+208;2014;164;8,54;14;E. coli;Beef Cattle;Ciprofloxacin resistance
+209;2015;180;4,44;8;E. coli;Beef Cattle;Ciprofloxacin resistance
+210;2016;176;5,68;10;E. coli;Beef Cattle;Ciprofloxacin resistance
+211;2017;120;12,5;15;E. coli;Beef Cattle;Ciprofloxacin resistance
+212;2018;149;7,38;11;E. coli;Beef Cattle;Ciprofloxacin resistance
+213;2019;164;6,71;11;E. coli;Beef Cattle;Ciprofloxacin resistance
+214;2020;130;5,38;7;E. coli;Beef Cattle;Ciprofloxacin resistance
+215;2021;119;5,9;7;E. coli;Beef Cattle;Ciprofloxacin resistance
+216;2022;170;17,1;29;E. coli;Beef Cattle;Ciprofloxacin resistance
+217;2023;171;6,43;11;E. coli;Beef Cattle;Ciprofloxacin resistance
+218;2024;169;8,28;14;E. coli;Beef Cattle;Ciprofloxacin resistance
+219;2025;Monitoring stopped;Monitoring stopped;Monitoring stopped;E. coli;Beef Cattle;Ciprofloxacin resistance
+220;2011;154;0,65;1;E. coli;Beef Cattle;Colistin resistance
+221;2012;175;2,86;5;E. coli;Beef Cattle;Colistin resistance
+222;2013;204;1,47;3;E. coli;Beef Cattle;Colistin resistance
+223;2014;164;0,61;1;E. coli;Beef Cattle;Colistin resistance
+224;2015;180;0;0;E. coli;Beef Cattle;Colistin resistance
+225;2016;176;0,57;1;E. coli;Beef Cattle;Colistin resistance
+226;2017;120;0;0;E. coli;Beef Cattle;Colistin resistance
+227;2018;149;0;0;E. coli;Beef Cattle;Colistin resistance
+228;2019;164;0;0;E. coli;Beef Cattle;Colistin resistance
+229;2020;130;0;0;E. coli;Beef Cattle;Colistin resistance
+230;2021;119;0,8;1;E. coli;Beef Cattle;Colistin resistance
+231;2022;170;1,2;2;E. coli;Beef Cattle;Colistin resistance
+232;2023;171;0,58;1;E. coli;Beef Cattle;Colistin resistance
+233;2024;169;0;0;E. coli;Beef Cattle;Colistin resistance
+234;2025;Monitoring stopped;Monitoring stopped;Monitoring stopped;E. coli;Beef Cattle;Colistin resistance
+235;2011;157;25;39;E. coli;Pigs;pan-S
+236;2012;217;28,24;61;E. coli;Pigs;pan-S
+237;2013;206;30,1;62;E. coli;Pigs;pan-S
+238;2014;184;28,8;53;E. coli;Pigs;pan-S
+239;2015;186;40,86;76;E. coli;Pigs;pan-S
+240;2016;173;28,9;50;E. coli;Pigs;pan-S
+241;2017;176;27,27;48;E. coli;Pigs;pan-S
+242;2018;183;25,68;47;E. coli;Pigs;pan-S
+243;2019;175;41,14;72;E. coli;Pigs;pan-S
+244;2020;170;30;51;E. coli;Pigs;pan-S
+245;2021;170;41,8;71;E. coli;Pigs;pan-S
+246;2022;168;32,14;54;E. coli;Pigs;pan-S
+247;2023;176;46,02;81;E. coli;Pigs;pan-S
+248;2024;170;44,71;76;E. coli;Pigs;pan-S
+249;2025;172;43.6;75;E. coli;Pigs;pan-S
+250;2011;157;53,5;84;E. coli;Pigs;MDR
+251;2012;217;53,92;117;E. coli;Pigs;MDR
+252;2013;206;48,54;100;E. coli;Pigs;MDR
+253;2014;184;47,83;88;E. coli;Pigs;MDR
+254;2015;186;36,56;68;E. coli;Pigs;MDR
+255;2016;173;45,09;78;E. coli;Pigs;MDR
+256;2017;176;47,73;84;E. coli;Pigs;MDR
+257;2018;183;50,82;93;E. coli;Pigs;MDR
+258;2019;175;35,43;62;E. coli;Pigs;MDR
+259;2020;170;49,41;84;E. coli;Pigs;MDR
+260;2021;170;28,8;49;E. coli;Pigs;MDR
+261;2022;168;41,07;69;E. coli;Pigs;MDR
+262;2023;176;30,11;53;E. coli;Pigs;MDR
+263;2024;170;29,41;50;E. coli;Pigs;MDR
+264;2025;172;31.98;55;E. coli;Pigs;MDR
+265;2011;157;NA;NA;E. coli;Pigs;ESBL producers
+266;2012;217;NA;NA;E. coli;Pigs;ESBL producers
+267;2013;206;NA;NA;E. coli;Pigs;ESBL producers
+268;2014;184;NA;NA;E. coli;Pigs;ESBL producers
+269;2015;186;NA;NA;E. coli;Pigs;ESBL producers
+270;2016;173;NA;NA;E. coli;Pigs;ESBL producers
+271;2017;176;5,11;9;E. coli;Pigs;ESBL producers
+272;2018;183;8,2;15;E. coli;Pigs;ESBL producers
+273;2019;175;0,57;1;E. coli;Pigs;ESBL producers
+274;2020;170;0;0;E. coli;Pigs;ESBL producers
+275;2021;170;0;0;E. coli;Pigs;ESBL producers
+276;2022;168;2,98;5;E. coli;Pigs;ESBL producers
+277;2023;176;0;0;E. coli;Pigs;ESBL producers
+278;2024;170;0;0;E. coli;Pigs;ESBL producers
+279;2025;172;11.599.999.999.999.900;2;E. coli;Pigs;ESBL producers
+280;2011;157;14,1;22;E. coli;Pigs;Ciprofloxacin resistance
+281;2012;217;13,36;29;E. coli;Pigs;Ciprofloxacin resistance
+282;2013;206;5,83;12;E. coli;Pigs;Ciprofloxacin resistance
+283;2014;184;2,17;4;E. coli;Pigs;Ciprofloxacin resistance
+284;2015;186;2,15;4;E. coli;Pigs;Ciprofloxacin resistance
+285;2016;173;5,78;10;E. coli;Pigs;Ciprofloxacin resistance
+286;2017;176;9,09;16;E. coli;Pigs;Ciprofloxacin resistance
+287;2018;183;7,1;13;E. coli;Pigs;Ciprofloxacin resistance
+288;2019;175;9,71;17;E. coli;Pigs;Ciprofloxacin resistance
+289;2020;170;7,06;12;E. coli;Pigs;Ciprofloxacin resistance
+290;2021;170;4,1;7;E. coli;Pigs;Ciprofloxacin resistance
+291;2022;168;10,7;18;E. coli;Pigs;Ciprofloxacin resistance
+292;2023;176;6,82;12;E. coli;Pigs;Ciprofloxacin resistance
+293;2024;170;4,71;8;E. coli;Pigs;Ciprofloxacin resistance
+294;2025;172;6.4;11;E. coli;Pigs;Ciprofloxacin resistance
+295;2011;157;0,64;1;E. coli;Pigs;Colistin resistance
+296;2012;217;0,92;2;E. coli;Pigs;Colistin resistance
+297;2013;206;2,43;5;E. coli;Pigs;Colistin resistance
+298;2014;184;0,54;1;E. coli;Pigs;Colistin resistance
+299;2015;186;0;0;E. coli;Pigs;Colistin resistance
+300;2016;173;1,16;2;E. coli;Pigs;Colistin resistance
+301;2017;176;1,14;2;E. coli;Pigs;Colistin resistance
+302;2018;183;0;0;E. coli;Pigs;Colistin resistance
+303;2019;175;1,71;3;E. coli;Pigs;Colistin resistance
+304;2020;170;0,59;1;E. coli;Pigs;Colistin resistance
+305;2021;170;0;0;E. coli;Pigs;Colistin resistance
+306;2022;168;0,6;1;E. coli;Pigs;Colistin resistance
+307;2023;176;0;0;E. coli;Pigs;Colistin resistance
+308;2024;170;1,18;2;E. coli;Pigs;Colistin resistance
+309;2025;172;0;0;E. coli;Pigs;Colistin resistance
+310;2011;34;15,15;5;E. coli;Veal Calves;pan-S
+311;2012;181;12,43;22;E. coli;Veal Calves;pan-S
+312;2013;202;18,32;37;E. coli;Veal Calves;pan-S
+313;2014;188;26,06;49;E. coli;Veal Calves;pan-S
+314;2015;196;23,47;46;E. coli;Veal Calves;pan-S
+315;2016;174;20,11;35;E. coli;Veal Calves;pan-S
+316;2017;185;25,41;47;E. coli;Veal Calves;pan-S
+317;2018;187;13,9;26;E. coli;Veal Calves;pan-S
+318;2019;172;19,77;34;E. coli;Veal Calves;pan-S
+319;2020;168;26,79;45;E. coli;Veal Calves;pan-S
+320;2021;173;36,4;63;E. coli;Veal Calves;pan-S
+321;2022;166;24,7;41;E. coli;Veal Calves;pan-S
+322;2023;171;44,44;76;E. coli;Veal Calves;pan-S
+323;2024;171;39,77;68;E. coli;Veal Calves;pan-S
+324;2025;177;40.11;71;E. coli;Veal Calves;pan-S
+325;2011;34;70,59;24;E. coli;Veal Calves;MDR
+326;2012;181;72,93;132;E. coli;Veal Calves;MDR
+327;2013;202;66,83;135;E. coli;Veal Calves;MDR
+328;2014;188;56,38;106;E. coli;Veal Calves;MDR
+329;2015;196;51,02;100;E. coli;Veal Calves;MDR
+330;2016;174;58,05;101;E. coli;Veal Calves;MDR
+331;2017;185;56,76;105;E. coli;Veal Calves;MDR
+332;2018;187;68,98;129;E. coli;Veal Calves;MDR
+333;2019;172;62,21;107;E. coli;Veal Calves;MDR
+334;2020;168;54,76;92;E. coli;Veal Calves;MDR
+335;2021;173;49,1;85;E. coli;Veal Calves;MDR
+336;2022;166;54,22;90;E. coli;Veal Calves;MDR
+337;2023;171;41,52;71;E. coli;Veal Calves;MDR
+338;2024;171;46,2;79;E. coli;Veal Calves;MDR
+339;2025;177;41.81;74;E. coli;Veal Calves;MDR
+340;2011;34;NA;NA;E. coli;Veal Calves;ESBL producers
+341;2012;181;NA;NA;E. coli;Veal Calves;ESBL producers
+342;2013;202;NA;NA;E. coli;Veal Calves;ESBL producers
+343;2014;188;NA;NA;E. coli;Veal Calves;ESBL producers
+344;2015;196;NA;NA;E. coli;Veal Calves;ESBL producers
+345;2016;174;NA;NA;E. coli;Veal Calves;ESBL producers
+346;2017;185;2,7;5;E. coli;Veal Calves;ESBL producers
+347;2018;187;3,74;7;E. coli;Veal Calves;ESBL producers
+348;2019;172;2,33;4;E. coli;Veal Calves;ESBL producers
+349;2020;168;1,19;2;E. coli;Veal Calves;ESBL producers
+350;2021;173;1,7;3;E. coli;Veal Calves;ESBL producers
+351;2022;166;1,81;3;E. coli;Veal Calves;ESBL producers
+352;2023;171;0;0;E. coli;Veal Calves;ESBL producers
+353;2024;171;2,92;5;E. coli;Veal Calves;ESBL producers
+354;2025;177;2.82;5;E. coli;Veal Calves;ESBL producers
+355;2011;34;41,18;14;E. coli;Veal Calves;Ciprofloxacin resistance
+356;2012;181;43,09;78;E. coli;Veal Calves;Ciprofloxacin resistance
+357;2013;202;27,36;55;E. coli;Veal Calves;Ciprofloxacin resistance
+358;2014;188;22,34;42;E. coli;Veal Calves;Ciprofloxacin resistance
+359;2015;196;23,98;47;E. coli;Veal Calves;Ciprofloxacin resistance
+360;2016;174;19,54;34;E. coli;Veal Calves;Ciprofloxacin resistance
+361;2017;185;21,62;40;E. coli;Veal Calves;Ciprofloxacin resistance
+362;2018;187;22,46;42;E. coli;Veal Calves;Ciprofloxacin resistance
+363;2019;172;24,42;42;E. coli;Veal Calves;Ciprofloxacin resistance
+364;2020;168;17,26;29;E. coli;Veal Calves;Ciprofloxacin resistance
+365;2021;173;19,1;33;E. coli;Veal Calves;Ciprofloxacin resistance
+366;2022;166;25,3;42;E. coli;Veal Calves;Ciprofloxacin resistance
+367;2023;171;17,54;30;E. coli;Veal Calves;Ciprofloxacin resistance
+368;2024;171;21,64;37;E. coli;Veal Calves;Ciprofloxacin resistance
+369;2025;177;16.95;30;E. coli;Veal Calves;Ciprofloxacin resistance
+370;2011;34;14,71;5;E. coli;Veal Calves;Colistin resistance
+371;2012;181;6,08;11;E. coli;Veal Calves;Colistin resistance
+372;2013;202;5,94;12;E. coli;Veal Calves;Colistin resistance
+373;2014;188;2,66;5;E. coli;Veal Calves;Colistin resistance
+374;2015;196;2,04;4;E. coli;Veal Calves;Colistin resistance
+375;2016;174;1,72;3;E. coli;Veal Calves;Colistin resistance
+376;2017;185;1,08;2;E. coli;Veal Calves;Colistin resistance
+377;2018;187;2,14;4;E. coli;Veal Calves;Colistin resistance
+378;2019;172;2,33;4;E. coli;Veal Calves;Colistin resistance
+379;2020;168;1,79;3;E. coli;Veal Calves;Colistin resistance
+380;2021;173;1,2;2;E. coli;Veal Calves;Colistin resistance
+381;2022;166;1,2;2;E. coli;Veal Calves;Colistin resistance
+382;2023;171;1,75;3;E. coli;Veal Calves;Colistin resistance
+383;2024;171;0;0;E. coli;Veal Calves;Colistin resistance
+384;2025;177;0;0;E. coli;Veal Calves;Colistin resistance
+385;2011;NA;NA;NA;MRSA;Veal Calves;MRSA
+386;2012;104;47,1;49;MRSA;Veal Calves;MRSA
+387;2013;NA;NA;NA;MRSA;Veal Calves;MRSA
+388;2014;NA;NA;NA;MRSA;Veal Calves;MRSA
+389;2015;147;78,9;116;MRSA;Veal Calves;MRSA
+390;2016;NA;NA;NA;MRSA;Veal Calves;MRSA
+391;2017;NA;NA;NA;MRSA;Veal Calves;MRSA
+392;2018;145;54,5;79;MRSA;Veal Calves;MRSA
+393;2019;NA;NA;NA;MRSA;Veal Calves;MRSA
+394;2020;NA;NA;NA;MRSA;Veal Calves;MRSA
+395;2021;145;54,5;79;MRSA;Veal Calves;MRSA
+396;2022;NA;NA;NA;MRSA;Veal Calves;MRSA
+397;2023;NA;NA;NA;MRSA;Veal Calves;MRSA
+398;2024;145;44,1;64;MRSA;Veal Calves;MRSA
+399;2025;NA;NA;NA;MRSA;Veal Calves;MRSA
+400;2011;NA;NA;NA;MRSA;Bovines for meat;MRSA
+401;2012;187;10,2;19;MRSA;Bovines for meat;MRSA
+402;2013;NA;NA;NA;MRSA;Bovines for meat;MRSA
+403;2014;NA;NA;NA;MRSA;Bovines for meat;MRSA
+404;2015;104;15,4;16;MRSA;Bovines for meat;MRSA
+405;2016;NA;NA;NA;MRSA;Bovines for meat;MRSA
+406;2017;NA;NA;NA;MRSA;Bovines for meat;MRSA
+407;2018;103;8,7;9;MRSA;Bovines for meat;MRSA
+408;2019;NA;NA;NA;MRSA;Bovines for meat;MRSA
+409;2020;NA;NA;NA;MRSA;Bovines for meat;MRSA
+410;2021;85;4,7;4;MRSA;Bovines for meat;MRSA
+411;2022;NA;NA;NA;MRSA;Bovines for meat;MRSA
+412;2023;NA;NA;NA;MRSA;Bovines for meat;MRSA
+413;2024;85;9,4;8;MRSA;Bovines for meat;MRSA
+414;2025;NA;NA;NA;MRSA;Bovines for meat;MRSA
+415;2011;NA;NA;NA;MRSA;Fattening pigs;MRSA
+416;2012;NA;NA;NA;MRSA;Fattening pigs;MRSA
+417;2013;NA;NA;NA;MRSA;Fattening pigs;MRSA
+418;2014;NA;NA;NA;MRSA;Fattening pigs;MRSA
+419;2015;NA;NA;NA;MRSA;Fattening pigs;MRSA
+420;2016;177;63,3;112;MRSA;"Fattening pigs (old isolation method ""2-S"")";MRSA
+421;2017;NA;NA;NA;MRSA;Fattening pigs;MRSA
+422;2018;NA;NA;NA;MRSA;Fattening pigs;MRSA
+423;2019;180;58,3;105;MRSA;"Fattening pigs (old isolation method ""2-S"")";MRSA
+424;2020;NA;NA;NA;MRSA;Fattening pigs;MRSA
+425;2021;NA;NA;NA;MRSA;Fattening pigs;MRSA
+426;2022;141;87,9;124;MRSA;"Fattening pigs (new isolation method ""1-S"")";MRSA
+427;2023;NA;NA;NA;MRSA;Fattening pigs;MRSA
+428;2024;NA;NA;NA;MRSA;Fattening pigs;MRSA
+429;2025;99;99;98;MRSA;Fattening pigs from slaughterhouses only;MRSA
+430;2011;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+431;2012;141;9,9;14;MRSA;Dairy Cattle;MRSA
+432;2013;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+433;2014;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+434;2015;96;10,4;10;MRSA;Dairy Cattle;MRSA
+435;2016;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+436;2017;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+437;2018;93;14;13;MRSA;Dairy Cattle;MRSA
+438;2019;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+439;2020;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+440;2021;128;11,7;15;MRSA;Dairy Cattle;MRSA
+441;2022;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+442;2023;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+443;2024;126;9,5;12;MRSA;Dairy Cattle;MRSA
+444;2025;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+445;2011;NA;NA;NA;MRSA;SOWS;MRSA
+446;2012;NA;NA;NA;MRSA;SOWS;MRSA
+447;2013;NA;NA;NA;MRSA;SOWS;MRSA
+448;2014;NA;NA;NA;MRSA;SOWS;MRSA
+449;2015;NA;NA;NA;MRSA;SOWS;MRSA
+450;2016;153;59,5;91;MRSA;"SOWS (old isolation method ""2-S"")";MRSA
+451;2017;NA;NA;NA;MRSA;SOWS;MRSA
+452;2018;NA;NA;NA;MRSA;SOWS;MRSA
+453;2019;179;46,4;83;MRSA;"SOWS (old isolation method ""2-S"")";MRSA
+454;2020;NA;NA;NA;MRSA;SOWS;MRSA
+455;2021;NA;NA;NA;MRSA;SOWS;MRSA
+456;2022;133;52,6;70;MRSA;"SOWS (new isolation method ""1-S"")";MRSA
+457;2023;NA;NA;NA;MRSA;SOWS;MRSA
+458;2024;NA;NA;NA;MRSA;SOWS;MRSA
+459;2025;NA;NA;NA;MRSA;SOWS;MRSA
+460;2011;92;3,3;3;MRSA;"Broilers (old isolation method ""2-S"")";MRSA
+461;2012;NA;NA;NA;MRSA;Broilers;MRSA
+462;2013;NA;NA;NA;MRSA;Broilers;MRSA
+463;2014;79;2,5;2;MRSA;"Broilers (old isolation method ""2-S"")";MRSA
+464;2015;NA;NA;NA;MRSA;Broilers;MRSA
+465;2016;NA;NA;NA;MRSA;Broilers;MRSA
+466;2017;80;2,5;2;MRSA;"Broilers (old isolation method ""2-S"")";MRSA
+467;2018;NA;NA;NA;MRSA;Broilers;MRSA
+468;2019;NA;NA;NA;MRSA;Broilers;MRSA
+469;2020;60;3,3;2;MRSA;"Broilers (old isolation method ""2-S"")";MRSA
+470;2021;NA;NA;NA;MRSA;Broilers;MRSA
+471;2022;NA;NA;NA;MRSA;Broilers;MRSA
+472;2023;96;1;1;MRSA;"Broilers (new isolation method ""1-S"")";MRSA
+473;2024;NA;NA;NA;MRSA;"Broilers (new isolation method ""1-S"")";MRSA
+474;2025;NA;NA;NA;MRSA;"Broilers (new isolation method ""1-S"")";MRSA
+475;2011;280;0;0;MRSA;"Laying hens (old isolation method ""2-S"")";MRSA
+476;2012;NA;NA;NA;MRSA;Laying hens;MRSA
+477;2013;NA;NA;NA;MRSA;Laying hens;MRSA
+478;2014;246;2,4;6;MRSA;"Laying hens (old isolation method ""2-S"")";MRSA
+479;2015;NA;NA;NA;MRSA;Laying hens;MRSA
+480;2016;NA;NA;NA;MRSA;Laying hens;MRSA
+481;2017;236;1,3;3;MRSA;"Laying hens (old isolation method ""2-S"")";MRSA
+482;2018;NA;NA;NA;MRSA;Laying hens;MRSA
+483;2019;NA;NA;NA;MRSA;Laying hens;MRSA
+484;2020;28;0;0;MRSA;"Laying hens (old isolation method ""2-S"")";MRSA
+485;2021;NA;NA;NA;MRSA;Laying hens;MRSA
+486;2022;NA;NA;NA;MRSA;Laying hens;MRSA
+487;2023;33;0;0;MRSA;"Laying hens (new isolation method ""1-S"")";MRSA
+488;2024;NA;NA;NA;MRSA;"Laying hens (new isolation method ""1-S"")";MRSA
+489;2025;NA;NA;NA;MRSA;"Laying hens (new isolation method ""1-S"")";MRSA
+490;2011;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+491;2012;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+492;2013;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+493;2014;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+494;2015;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+495;2016;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+496;2017;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+497;2018;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+498;2019;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+499;2020;18;11,1;2;MRSA;"Fattening turkeys (old isolation method ""2-S"")";MRSA
+500;2021;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+501;2022;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+502;2023;27;18,5;5;MRSA;"Fattening turkeys (new isolation method ""1-S"")";MRSA
+503;2024;NA;NA;NA;MRSA;"Fattening turkeys (new isolation method ""1-S"")";MRSA
+504;2025;NA;NA;NA;MRSA;"Fattening turkeys (new isolation method ""1-S"")";MRSA

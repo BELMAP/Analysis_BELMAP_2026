@@ -1,0 +1,8 @@
+"";"Year";"Year_simple";"Sample_size";"Year_recent";"fit";"Percent_resistant_predict";"CI_upper";"CI_lower";"p.value";"icon";"signif_level_raw";"recent_years_sign";"category"
+"1";2019;0;200;NA;1,68358636555371;0,841793182776855;3,84145717839986;0,184465355114217;0,857144580145388;"oscilate";NA;"Non";"Salmonella_Azithromycin_Belgium_NRC_isolates"
+"2";2020;1;200;NA;1,74194233762711;0,870971168813554;2,91460763781065;0,260272006105863;0,857144580145388;"oscilate";NA;"Non";"Salmonella_Azithromycin_Belgium_NRC_isolates"
+"3";2021;2;200;NA;1,80232102712464;0,901160513562318;2,31322668531551;0,35106385221954;0,857144580145388;"oscilate";NA;"Non";"Salmonella_Azithromycin_Belgium_NRC_isolates"
+"4";2022;3;200;NA;1,8647925448787;0,932396272439349;2,01486542041836;0,431474380397218;0,857144580145388;"oscilate";NA;"Non";"Salmonella_Azithromycin_Belgium_NRC_isolates"
+"5";2023;4;200;NA;1,92942943188261;0,964714715941305;2,05805125732823;0,45221151797838;0,857144580145388;"oscilate";NA;"Non";"Salmonella_Azithromycin_Belgium_NRC_isolates"
+"6";2024;5;200;NA;1,99630674352412;0,99815337176206;2,48194076931227;0,401423823597546;0,857144580145388;"oscilate";NA;"Non";"Salmonella_Azithromycin_Belgium_NRC_isolates"
+"7";2025;6;200;NA;2,0655021367386;1,0327510683693;3,31579663791543;0,321664711587519;0,857144580145388;"oscilate";NA;"Non";"Salmonella_Azithromycin_Belgium_NRC_isolates"

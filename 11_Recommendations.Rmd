@@ -1,0 +1,81 @@
+---
+title: "![](BELMAP-logo.png){width=6in}"
+subtitle: 11. Recommendations to improve AMU and AMR surveillance 
+date: "Last compiled on `r format(Sys.time(), '%B %d, %Y')`"
+output:
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+  html_document:
+    df_print: paged
+  pdf_document: default
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+header-includes:
+- \usepackage{placeins}
+- \usepackage{caption}
+- \captionsetup[figure]{labelformat=empty}
+- \captionsetup[table]{labelformat=empty}
+---
+
+```{r setup9, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+```{r load_libraries9, include=FALSE}
+
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+library(cowplot)
+```
+\newpage
+
+# 11. Recommendations to improve AMU and AMR surveillance 
+
+The BELMAP editorial board supports the objectives of the Belgian NAP AMR 2026-2030, and the surveillance priorities incorporated into the adopted plan. Chapter XXX outlines the planned actions to improve surveillance of AMR and AMC in the human, animal, food and environmental sectors. These include closing important data gaps, such as the expansion of AMR surveillance data from pathogens in sick animals, expanding monitoring of CPE and resistance against critically important antibiotics for humans in healthy food producing animals, monitoring AMR in hospital effluent wastewater and the expansion of animal species included in the antibacterial usage data collection. Actions also build on and improve ongoing activities such as improving the coverage, integration and timeliness of AMR surveillance data in human healthcare institutions, improving the data quality and timeliness of AMC data in the human sector as well as further developing One Health reporting within the BELMAP report. The planned actions constitute a significant financial and operational investment, and in many cases are undertaken in addition to ongoing routine surveillance. The board recognizes that as these activities may absorb much of the available capacity and, as resources are finite, prioritising these commitments may limit the ability to pursue further developments beyond those already outlined in the near term.
+
+At the same time, there remain overarching priorities that the board would like to highlight as vital for further strengthening the Belgian surveillance system, consistent with the 2023 Council Recommendation [(2023/C 220/01)](https://data.consilium.europa.eu/doc/document/ST-9581-2023-INIT/en/pdf), which calls on Member States to   
+
+*“Close existing surveillance and monitoring gaps and ensure completeness of data, including real-time data and timely access to data where appropriate by 2030, on both AMR and AMC at all levels”.* 
+
+Within and beyond the actions outlined in the Belgian NAP-AMR 2026-2030, focused development in these areas is needed to support a surveillance system that remains robust, scientifically relevant and able to support evidence-based decision-making.
+
+## Improve data granularity     
+
+The interpretation of surveillance results throughout BELMAP, and other Belgian reports of AMR and AMC surveillance, is often limited by the level of detail available in the underlying data. Aggregated, national indicators are essential for monitoring overall trends, but may lack sufficient information to explain observed changes or identify the factors driving antimicrobial use and resistance. Increasing data granularity (i.e. patient/isolate level data), where feasible and in accordance with legal and ethical requirements, could considerably strengthen the value of surveillance data by:   
+     a)	supporting the linkage of AMR and AMC data to other available datasets, enabling more integrated analysis (see below) that can help develop and assess data-driven hypotheses regarding the development and spread of AMR.  
+     b)	enabling more actionable outputs, including individual feedback for stakeholders (e.g. farmers, veterinarians, healthcare practitioners and institutions), more nuanced assessment of intervention efficacy, and the development of data-driven local treatment guidelines.   
+   
+
+
+## Improve data flows and compatibility     
+
+Supplying more detailed data may represent significant additional workload without the optimisation of data collection. Thus, improved data flows and data collection infrastructure that simplify or automate data recording and minimise the duplication of work, developed with active stakeholder engagement are needed to:   
+     a)	ensure adequate ongoing participation and therefore surveillance data quality and coverage    
+     b)	enable timely data collection, which is both essential for rapid signal detection and again supports more actionable surveillance outputs  such as individual feedback, local treatment or IPC recommendations and the assessment of interventions within a reasonable and workable time-frame. 
+Ideally, these efforts should be accompanied by continued harmonization of data standards while improving interoperability between surveillance databases. 
+  
+## Strengthen integrated analyses 
+
+A combination of higher data granularity, harmonised data flows and improved data compatibility could support more integrated analyses. Current analyses often describe AMC, AMR and epidemiological indicators in parallel, but do not explore their relationships in a systematic manner over time and space. Strengthening this aspect would allow surveillance to move beyond descriptive reporting towards a better understanding of the factors associated with observed resistance patterns. While BELMAP focuses on the One Health approach, the prioritisation of the application of such integrated approaches should first be applied within sectors - linking AMC and AMR data within sectors, and combining these data with more detailed information on patients, treatment history (patients or animals/farms), animal traceability, production systems, geographical location, antimicrobial indication, healthcare practices and other relevant epidemiological and spatial variables where available. Such structured, integrated analyses would support the identification of associations between AMC and AMR, help distinguish local from broader trends, and improve the evidence base for interpretation of surveillance results. In turn, this would strengthen risk assessment and provide a more coherent basis for prioritizing interventions. 
+
+When considering intersectoral integrated analyses, current data limitations including    
+    a)	differences in population sampling strategies (e.g. active sampling of healthy food-producing animals compared to passive sampling of sick acute care hospital patients with invasive infections)  
+    b)	challenges in data representativeness and sampling bias 
+    c)	non-harmonised case definitions and methodologies (e.g. the utilisation of  EUCAST Clinical Break Points (CBPs) vs epidemiological cut-off values (ECOFFs) or Clinical & Laboratory Standards Institute (CLSI) guidelines)     
+must be considered. Intersectoral data should only be analysed and interpreted together when appropriate, informative and where it adds value to understanding risks (i.e. elucidating AMR development and transmission pathways), can strengthen evidence-based decision-making and policy or help guide interventions to protect health.  
+   
+
+## WGS for One Health AMR surveillance  
+  
+Whole Genome Sequencing (WGS) offers valuable opportunities for further strengthening infection tracing and AMR surveillance, in particular for monitoring resistance that is spreading via mobile genetic elements within and between bacterial species (horizontal gene transfer). In addition to identifying resistance genes and their localization in the genome (e.g. plasmids vs chromosomal), WGS provides detailed information on the genetic relatedness of microbial isolates, making it possible to track the spread of resistant strains and resistance genes. Several Belgian surveillance programs have already demonstrated the value of WGS for genomic epidemiology. Locally, this can support effective outbreak tracing and the development of targeted IPC responses. 
+
+Expanding its use could support a truly integrated One Health approach by monitoring the circulation of pathogens and AMR genes across the human, animal and environmental sectors. To achieve this, representative sampling strategies, harmonized laboratory procedures, standardized analytical methods, high-quality metadata and sustainable systems for data storage and sharing are needed. To maximize the value of WGS data, genomic data could ultimately be interpreted in combination with phenotypic, epidemiological and antimicrobial use data. Combining these complementary data sources will improve our understanding of the emergence and transmission of AMR and provide a stronger basis for One Health risk assessment.  
+

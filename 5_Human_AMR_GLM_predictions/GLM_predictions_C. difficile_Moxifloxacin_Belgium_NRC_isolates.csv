@@ -1,0 +1,8 @@
+"";"Year";"Year_simple";"Sample_size";"Year_recent";"fit";"Percent_resistant_predict";"CI_upper";"CI_lower";"p.value";"icon";"signif_level_raw";"recent_years_sign";"category"
+"1";2019;0;200;NA;37,669620765727;18,8348103828635;27,315978166525;12,9869075160252;0,00295654423519723;"downward_arrow";"**";"Non";"C. difficile_Moxifloxacin_Belgium_NRC_isolates"
+"2";2020;1;200;NA;32,5696646634944;16,2848323317472;21,8477479004675;12,1383570188231;0,00295654423519723;"downward_arrow";"**";"Non";"C. difficile_Moxifloxacin_Belgium_NRC_isolates"
+"3";2021;2;200;NA;28,1601734960286;14,0800867480143;17,7214978134524;11,1869123546158;0,00295654423519723;"downward_arrow";"**";"Non";"C. difficile_Moxifloxacin_Belgium_NRC_isolates"
+"4";2022;3;200;NA;24,3476676692732;12,1738338346366;14,7889197757564;10,0211666896923;0,00295654423519723;"downward_arrow";"**";"Non";"C. difficile_Moxifloxacin_Belgium_NRC_isolates"
+"5";2023;4;200;NA;21,0513234592455;10,5256617296227;12,8952867646103;8,5914766277625;0,00295654423519723;"downward_arrow";"**";"Non";"C. difficile_Moxifloxacin_Belgium_NRC_isolates"
+"6";2024;5;200;NA;18,2012595787582;9,10062978937911;11,696999098787;7,0805735611216;0,00295654423519723;"downward_arrow";"**";"Non";"C. difficile_Moxifloxacin_Belgium_NRC_isolates"
+"7";2025;6;200;NA;15,7370557197838;7,86852785989188;10,8489619793368;5,70688060293851;0,00295654423519723;"downward_arrow";"**";"Non";"C. difficile_Moxifloxacin_Belgium_NRC_isolates"

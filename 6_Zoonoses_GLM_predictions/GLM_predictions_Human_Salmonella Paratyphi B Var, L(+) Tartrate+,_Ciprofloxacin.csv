@@ -1,0 +1,10 @@
+Year;Year_simple;Sample_size;Year_recent;fit;Percent_resistant_predict;CI_upper;CI_lower;p.value;icon;signif_level_raw;recent_years_sign;category
+2017;0;200;NA;81,7765900344092;40,8882950172046;104,6034971914901;15,98276075180754;0,079260532183272;oscilate;NA;Non;Human_Salmonella Paratyphi B Var, L(+) Tartrate+,_Ciprofloxacin
+2018;1;200;NA;71,8630108635007;35,9315054317503;80,6270079795057;16,01291074722848;0,079260532183272;oscilate;NA;Non;Human_Salmonella Paratyphi B Var, L(+) Tartrate+,_Ciprofloxacin
+2019;2;200;NA;63,1512310331677;31,5756155165839;62,4798032869399;15,95746853862995;0,079260532183272;oscilate;NA;Non;Human_Salmonella Paratyphi B Var, L(+) Tartrate+,_Ciprofloxacin
+2020;3;200;NA;55,4955593021232;27,7477796510616;48,8516354496809;15,76076764834076;0,079260532183272;oscilate;NA;Non;Human_Salmonella Paratyphi B Var, L(+) Tartrate+,_Ciprofloxacin
+2021;4;200;NA;48,7679662275776;24,3839831137888;38,8014624057137;15,32361399878532;0,079260532183272;oscilate;NA;Non;Human_Salmonella Paratyphi B Var, L(+) Tartrate+,_Ciprofloxacin
+2022;5;200;NA;42,8559430679196;21,4279715339598;31,6972859411598;14,48571858526103;0,079260532183272;oscilate;NA;Non;Human_Salmonella Paratyphi B Var, L(+) Tartrate+,_Ciprofloxacin
+2023;6;200;NA;37,6606202454712;18,8303101227356;27,0971566614582;13,08552715505898;0,079260532183272;oscilate;NA;Non;Human_Salmonella Paratyphi B Var, L(+) Tartrate+,_Ciprofloxacin
+2024;7;200;NA;33,0951139034740;16,5475569517370;24,4778501518581;11,18650695923939;0,079260532183272;oscilate;NA;Non;Human_Salmonella Paratyphi B Var, L(+) Tartrate+,_Ciprofloxacin
+2025;8;200;NA;29,0830729059921;14,5415364529960;23,1393414497968;9,13838809425878;0,079260532183272;oscilate;NA;Non;Human_Salmonella Paratyphi B Var, L(+) Tartrate+,_Ciprofloxacin

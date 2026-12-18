@@ -1,0 +1,2210 @@
+---
+title: "![](BELMAP-logo.png){width=6in}"
+subtitle: 6. AMR in Human Pathogens
+date: "Last compiled on `r format(Sys.time(), '%B %d, %Y')`"
+output:
+  pdf_document: 
+    latex_engine: lualatex
+    fig_caption: true
+  html_document:
+    df_print: paged
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+header-includes:    
+- \usepackage{placeins}
+- \usepackage{caption}
+- \captionsetup[figure]{labelformat=empty}
+- \captionsetup[table]{labelformat=empty}
+- \definecolor{boxgray}{HTML}{E6E6E6}
+- \definecolor{boxborder}{HTML}{6F6F6F}
+- \usepackage{tcolorbox}
+- |
+  \newtcolorbox{blackbox}{
+    colback=boxgray,
+    colframe=boxborder,
+    coltext=black,
+    boxsep=5pt,
+    arc=4pt
+    }
+urlcolor: blue
+linkcolor: black
+citecolor: black
+sansfont: Gill Sans MT
+---
+
+```{r setup4, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+```{r load_data_and_themes4, include=FALSE}
+
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+library(knitr)
+library(kableExtra)
+library(flextable)
+library(ftExtra)
+library(officer)
+ 
+ moiras_graph_theme_small<- function(..., base_size = 12){theme(
+   panel.background = element_blank(), #transparent panel bg
+   plot.background = element_blank(), #transparent plot bg
+   panel.grid.major.y =  element_line(colour = "#ccc6c4"), #grey y major gridlines
+   panel.grid.major.x =  element_blank(), #remove major gridlines
+   panel.grid.minor = element_blank(), #remove minor gridlines
+   # legend.background = element_rect(fill='#001f3f'), #transparent legend bg
+   legend.title       = element_text(size = 16),
+   legend.text        = element_text(size = 14),
+   #  legend.box.background = element_rect(fill='#001f3f'),
+   text = element_text( family = "Gill Sans MT"),
+   axis.text = element_text(size = 16),
+   #plot.background=element_blank(),#, , size = 10, family = "calibri"
+   axis.title = element_text(size = 16),
+   axis.text.x = element_text(angle = 90,vjust = 1, hjust = -1),
+   strip.background = element_blank(),
+   strip.text = element_text(size = 14),
+   legend.position = "top",
+   legend.direction = "horizontal"
+ )}
+
+arrow_right <-  "<span style='font-family:fa-solid'>&#xf061;</span>"
+arrow_trend_up <- "<span style='font-family:fa-solid'>&#xe098;</span>"
+arrow_trend_down <- "<span style='font-family:fa-solid'>&#xe097;</span>"
+
+  
+   BELMAP_location_colourscheme <- c("Belgium"="#fc8d59",
+                                   "Neighboring countries" = "#99d594",
+                                   "Hospital Lab"="#fc8d59",
+                                   "Private lab" = "#99d594",
+                                   "Europe" = "#3288bd")
+
+ BELMAP_Human_AntiB_colourscheme <- c("Ampicillin Resistance" ="#1f78b4",
+                                      "Methicillin Resistance" ="#1f78b4",
+                                      "Penicillin Resistance"="#1f78b4",
+                                      "Carbapenem Resistance" = "#a6cee3",
+                                      "Azole Resistance" = "#1f78b4",
+                                      "Fluconazole Resistance" = "#1f78b4",
+                                      "Colistin Resistance" = "#b2df8a",
+                                      "3GC Resistance" = "#fb9a99",
+                                      "Ceftriaxone Resistance"	= "#fb9a99",
+                                      "ESBL"= "#fb9a99",
+                                      "vancomycin Resistance" = "#33a02c",
+                                      "Vancomycin Resistance" = "#33a02c",
+                                      "Anidulafungine Resistance" = "#a6cee3",
+                                      "Monoresistant isoniazid" = "#1f78b4",
+                                      "Rifampicin Resistance" = "#a6cee3",
+                                      "Fidaxomicin Resistance" ="#e31a1c",
+                                      "Ciprofloxacin Resistance" = "#fdbf6f",
+                                      "Moxifloxacin Resistance" = "#fdbf6f",
+                                      "Macrolide Resistance" = "#ff7f00",
+                                      "Clarithomycin Resistance" = "#ff7f00",
+                                      "Azithromycin Resistance" = "#ff7f00",
+                                      "Macrolide and Fluoroquinolone Resistance" = "#1a1a1a",
+                                      "AG, FQ and 3GC Resistance" = "#1a1a1a",
+                                      "MDR" = "#1a1a1a") 
+                                     #"#33a02c","#e31a1c","#fdbf6f","#ff7f00","#cab2d6", "#6a3d9a","#ffff99") #
+ #-----------------------------------------------------------------------------------
+ #2. Load data-----
+ # Human_AMR_Belgium_EU <- read_csv("5_Human_AMR_Belgium_EU_raw_2025.csv")  %>%
+ #   dplyr::select(-`...1`) 
+ 
+ 
+ 
+#adapted for when csv opened in excel
+# Human_AMR_Belgium_EU <- read_csv( "5_Human_AMR_Belgium_EU_raw_2025.csv") %>%
+#   # dplyr::select(-`...1`) %>%
+#   dplyr::select(-RN) #%>%
+#  # mutate(Percent_resistant = (Number_resistants/Sample_size)*100)
+#  
+# Human_AMR_Belgium_EU$Region<- str_replace_all(Human_AMR_Belgium_EU$Region, "Neighbours", "Neighbouring countries")
+
+# EU_CAST <- read_csv2("EUCAST_abbreviations.csv") %>%
+#   mutate(Code_label = paste(Code,"Resistance", sep = " "))
+# 
+#  #load graph data --------------------------------------------------
+#  
+# graph_data_complete1 <- read_csv2("5_Human_AMR_data_and_GLM_predictions_2026_07_23.csv"
+#                                 #col_types = "dccdcdccdddcccc"
+#                                 ) %>%
+#   #mutate(recent_years_sign) %>%
+#   mutate(label_icon = case_when(
+#     icon == "upward_arrow" ~ upward_arrow,
+#     icon == "downward_arrow" ~ downward_arrow,
+#     icon == "equals" ~ equals,
+#     icon == "oscilate" ~ oscillate,
+#     is.na(icon) ~ NA),
+#     label_icon2 = case_when(
+#       recent_years_sign == "arrow-right-long" ~ arrow_right,
+#       recent_years_sign == "arrow-trend-up" ~ arrow_trend_up,
+#       recent_years_sign == "arrow-trend-down" ~ arrow_trend_down,
+#       recent_years_sign == "" ~ "",
+#       is.na(recent_years_sign) ~ "",
+#       .default = ""
+#     )) %>%
+#   mutate(adjusted_signif1 = if_else(is.na(adjusted_signif),"",adjusted_signif)) %>%
+#   mutate(label = paste(label_icon,adjusted_signif1," ",label_icon2, sep=" ")) %>%
+#    mutate(Year=as.numeric(Year)) %>%
+#    mutate(Surveillance = if_else(Surveillance == "AMR", "NSIH-AMR", Surveillance)) %>%
+#    mutate(Matrix = if_else(Matrix == "Blood_CSF", "Blood or CSF", Matrix)) #  %>%
+#    # mutate(Antibiotic = if_else(grepl("Monoresistant|MDR|ESBL",Antibiotic), Antibiotic, paste(Antibiotic," Resistance", sep = ""))) 
+
+graph_data_complete <- read.csv2(paste0(DATA_ROOT, "5_Human_AMR_graph_data_v03.csv"))
+
+
+graph_data_complete$Region<- str_replace_all(graph_data_complete$Region, "Neighbours", "Neighbouring countries")
+ 
+
+incidence_graph_data_complete <- read_csv2(paste0(DATA_ROOT, "5_Human_incidence_graph_data_complete_NSIH_2025.csv")) %>%
+   mutate(Year=as.numeric(Year)) %>%
+   mutate(Region = "Belgium") %>%
+   mutate(Surveillance = "NSIH-AMR")
+
+cpe_data <- read_csv2(paste0(DATA_ROOT, "Data/2.AMR/Human_AMR/Human_AMR_2026_CPE_formatted.csv"))
+colorize <- function(x, color) {
+  if (knitr::is_latex_output()) {
+    sprintf("\\textcolor{%s}{%s}", color, x)
+  } else if (knitr::is_html_output()) {
+    sprintf("<span style='color: %s;'>%s</span>", color,
+      x)
+  } else x
+}
+ 
+```
+
+\newpage
+
+
+# 7. AMR in Human pathogens
+
+<!--
+
+**Contents**
+
+7.1 [Methodology](#paragraph51)\
+7.2 [Critical pathogens](#paragraph52)\
+7.2.1 [*Acinetobacter* spp.](#subparagraph53)\
+7.2.2 [*Escherichia coli*](#subparagraph51)\
+7.2.3 [*Klebsiella pneumoniae*](#subparagraph52)\
+[     Textbox 1: CPE-producing Enterobacterales](#paragraph52a)\
+7.3 [Pathogens with High risk](#paragraph53)\
+7.3.1 [*Enterococcus faecium*](#subparagraph56)\
+7.3.2 [*Staphylococcus aureus*](#subparagraph55)\
+7.3.3 [*Pseudomonas aeruginosa*](#subparagraph54)\
+7.3.4 [Invasive *Salmonella* spp.](#subparagraph59)\
+7.3.5 [*Neisseria gonorrhoeae*](#subparagraph511)\
+7.3.6 [*Shigella* spp.](#subparagraph514)\
+7.4 [Pathogens with medium risk](#paragraph54)\
+7.4.1 [*Streptococcus pneumoniae*](#subparagraph57)\
+7.4.2 [*Haemophilus influenzae*](#subparagraph58)\
+7.4.3 [Group A Streptococci](#subparagraph581)\
+7.4.4 [Group B Streptococci](#subparagraph582)\
+7.5 [Other priority pathogens](#paragraph55)\
+7.5.1 [*Mycobacterium tuberculosis*](#subparagraph510)\
+7.5.2 [*Mycoplasma genitalium*](#subparagraph512)\
+7.5.3 [*Mycoplasma pneumoniae*](#subparagraph553)\
+7.5.4 [*Clostridioides difficile*](#subparagraph515)\
+7.5.5 [*Helicobacter pylori*](#subparagraph513)\
+7.6 [Priority Fungal Pathogens](#paragraph56)\
+7.6.1 [*Aspergillus fumigatus*](#paragraph517)\
+7.6.2 [*Candida* spp.](#subparagraph516)\
+7.7 [Recent research highlights](#paragraph57)\
+7.7.1 [Prevalence of Multidrug-Resistant Organism Carriage in Belgian Nursing Home Residents: MDRO NH 2024-2025](#subparagraph571)\
+-->
+
+In 2017, the World Health Organization (WHO) published its [first-ever](https://www.who.int/publications-detail-redirect/WHO-EMP-IAU-2017.12)
+list of antibiotic-resistant "priority pathogens", which was updated in [2024](https://www.who.int/publications/i/item/9789240093461?).
+The highest priority "critical" group includes multidrug-resistant (MDR)
+bacteria that pose a particular threat in hospitals, nursing homes, and
+among patients whose care requires devices such as ventilators and
+intravenous catheters. "Critical" pathogens include *Acinetobacter* and
+various Enterobacterales (including *Klebsiella* spp. and *E. coli*).
+They can cause severe and often deadly infections such as bloodstream
+infections and healthcare-associated pneumonia. The second and third
+tiers in the list --- the high and medium priority categories --- contain
+other increasingly drug-resistant bacteria that are mainly responsible
+for community-acquired infectious diseases such as gonorrhea and food
+poisoning. In 2022, the WHO published its first [fungal priority list](https://www.who.int/publications-detail-redirect/9789240060241).
+In BELMAP 2026, we present available AMR data on pathogens highlighted
+in these documents, along with other priority, difficult-to-treat
+infections caused by pathogens such as *Clostridioides* (*Clostridium*)
+*difficile* and *Mycobacterium tuberculosis*.
+
+## 7.1 Methodology {#paragraph51}
+
+Two different systems are in place for the epidemiological monitoring of
+AMR in humans in Belgium:
+
+  *  the Belgian National Surveillance in Healthcare settings - Antimicrobial resistance [(NSIH-AMR)](https://www.sciensano.be/nl/projecten/nationale-surveillance-van-antimicrobiele-resistentie) surveillance of methicillin-resistant *Staphylococcus aureus* ("MRSA"), multi-resistant
+Gram-negative bacilli ("MRGN"), and vancomycin-resistant enterococci
+("VRE"). 
+  *  the Belgian branch of the European (EU) Antimicrobial Resistance Surveillance Network [("EARS-BE")](https://www.sciensano.be/en/projects/european-antimicrobial-resistance-surveillance-belgium). 
+
+**NSIH-AMR**\
+The [NSIH-AMR surveillances](https://www.sciensano.be/en/projects/national-surveillance-antimicrobial-resistance)
+are the main national surveillances for antimicrobial resistance and
+the incidence of multidrug-resistant organisms in Belgium. Under the Belgian Royal Decree of 25 April 2002 (Article 56, §2, as amended on 8 January 2015 and 10 September 2020), **participation is mandatory** for acute care hospitals for the
+MRSA and MRGN surveillances. VRE surveillance is one of four designated surveillance programs from which hospitals must select at least one in which to participate. Nevertheless, participation in VRE surveillance has remained consistently high (\>84%).
+Exceptionally, there was
+no legal obligation for hospitals to participate in the national
+surveillances (incl. MRSA and MRGN) in 2020 (collecting 2019 data)
+and 2021 (collecting 2020 data) due to the exceptional workload for
+hospitals during the COVID-19 pandemic.
+
+In the NSIH-AMR surveillance, **data for all clinical isolates** are
+collected retrospectively (year-1) and aggregated at the hospital
+level. The AMR surveillance protocol is defined by the
+'Healthcare-associated infections and antimicrobial resistance service'
+(NSIH) of Sciensano, in collaboration with the relevant national
+reference laboratories (NRCs). Here we report the crude resistance rates
+(percentage of isolates testing resistant) and the crude incidence per
+`r paste0("1", "\u00A0", "000")` patient-days (number of isolations/total number of patient-days
+$\times$ `r paste0("1", "\u00A0", "000")`).  Each patient is counted only once per hospitalization period. In this surveillance, carbapenem resistance is defined as resistance to meropenem. As of 2025, data on carbapenemase-producing Enterobacterales are also mandatorily collected. These data are reported as the incidence per `r paste0("1", "\u00A0", "000")` patient-days (number of isolates/total number of patient-days $\times$ `r paste0("1", "\u00A0", "000")`), as well as the total number of resistant isolates. For more information about this surveillance, including the
+protocol, the surveillance form, and the reports from previous years, the reader is referred to
+the [NSIH webpage](https://www.sciensano.be/en/projects/national-surveillance-antimicrobial-resistance).
+
+**EARS-Net**\
+[EARS-Net](https://www.ecdc.europa.eu/en/about-us/networks/disease-networks-and-laboratory-networks/ears-net-data)
+is the main EU epidemiological surveillance system for AMR, and its data
+serve as important indicators on the occurrence and spread of AMR in
+[European countries](https://www.ecdc.europa.eu/en/%20surveillance-atlas-infectious-diseases).
+On a yearly basis, this monitoring system collects and reports data from
+European countries on AMR against relevant antimicrobials within
+commonly occurring pathogens isolated from **clinical invasive samples (blood and cerebrospinal fluid, CSF)** in humans. EARS-Net collects
+such data on seven bacterial pathogens commonly causing infections in
+humans: *E. coli*, *K. pneumoniae*, *P. aeruginosa*, *Acinetobacter*
+species, *S. pneumoniae*, *S. aureus*, *E. faecalis* and *E. faecium*.
+In this surveillance, carbapenem resistance is defined as resistance to meropenem and/or imipenem.
+Importantly, these carbapenem resistance data do not identify carbapenemase-producing Enterobacterales. As the ECDC notes, not all carbapenemases, particularly those from the OXA-48-like family, may confer a completely resistant phenotype because of their weak carbapenem-hydrolyzing capacity. EU member states are requested to participate in EARS-Net by EU
+recommendation (Council Recommendation, 2009/C 151/01), with
+**participation voluntary** for laboratories in Belgium.
+
+National data is collected and submitted to the EU by the
+'Healthcare-associated infections and antimicrobial resistance service'
+of Sciensano (NSIH), through the ["EARS-BE surveillance"](https://www.sciensano.be/en/projects/european-antimicrobial-resistance-surveillance-belgium).
+EARS-BE differs from EARS-Net in three major points: (1) antimicrobial
+susceptibility testing (AST) results are also collected on urinary isolates (in
+addition to blood/CSF samples); (2) the inclusion of the pathogen
+*Proteus mirabilis*, a frequent cause of urinary tract infections; (3)
+the distinction between all *Acinetobacter* species and the pathogen *A.
+baumannii*, the predominant species of the genus that is included in the
+ESKAPE pathogens commonly associated with AMR. Data are collected
+retrospectively (year-1) and only the first sample taken from each patient in the surveillance year is included (compared to each patient being counted once per hospitalization period in NSIH-AMR).  Microbiology laboratories are asked to
+specify data up to the level of individual combinations of the
+antimicrobial tests performed and to transfer this file to Sciensano. To include the most recent available data at the time of writing the report, resistance data for Belgium from 2025 is included, data from Europe and neighboring countries are available until 2024.
+The data call, case, data definitions, and reports from previous years
+are available on the [NSIH
+website](https://www.sciensano.be/en/projects/national-surveillance-antimicrobial-resistance).
+
+**Invasive infections**\
+As described above, a critical difference between these two surveillance systems is the type of clinical isolates included. The NSIH-AMR surveillance includes all clinical isolates, while the European EARS-Net surveillance focuses on isolates from invasive samples (blood and CSF samples).  
+Invasive infections, such as bloodstream infections (BSIs), are among the most
+severe clinical syndromes, and are considered a leading cause of
+unfavorable outcomes, increasing treatment costs and length of hospital
+stay. BSIs are also one of the most frequent lethal conditions that are
+managed in intensive care units (ICUs), and require immediate
+antimicrobial therapy. Hospital-associated bloodstream infections
+(HABSIs, defined as BSIs diagnosed two or more days after
+admission to hospital) represent a significant proportion of [BSIs
+reported in Belgian hospitals](https://repository.sciensano.be/items/5b8092f0-0708-454b-afdc-4bdbaf1b6a36). For the analysis of these HABSIs and central line-associated BSI (CLABSIs), data up to and including 2024 were used, as the national surveillance report containing 2025 data is expected to be published in January 2027. In 2024, the average HABSI incidence was 8.54 per `r paste0("10", "\u00A0", "000")` patient-days. CLABSIs accounted for 22.6% of all HABSIs and 35.5% of ICU-associated BSIs. After increasing during the COVID-19 pandemic, CLABSI incidence has steadily declined since 2020 and is now approaching pre-pandemic levels.
+
+Aside from these two main resistance surveillances based on aggregated
+data, clinical laboratories can voluntarily send isolates to **National
+Reference Centres**
+[(NRCs)](https://www.sciensano.be/nl/nationale-referentiecentra-voor-humane-microbiologie)
+for phenotypic and genotypic characterization (including resistance
+profiles and confirmation of relevant resistance mechanisms) and/or
+molecular typing. These NRCs publish annual reports, from which data on
+resistance were extracted for inclusion in this report.
+
+\FloatBarrier
+
+## 7.2 Critical pathogens {#paragraph52}
+
+\FloatBarrier
+
+### 7.2.1 *Acinetobacter* spp. {#subparagraph53}
+
+*Acinetobacter* spp. are ubiquitous in nature and are able to persist on
+inanimate surfaces, facilitating their spread to- and within- healthcare
+facilities. Due to its higher virulence and intrinsic resistance to many
+antimicrobials, *A. baumannii* is one of the principal opportunistic
+pathogens that can cause severe healthcare-associated infections (HAI). Such
+cases most often occur in patients within intensive care units, and may
+be associated with pneumonia (often ventilator-associated), CLABSIs and urinary tract infections^[Note: *Acinetobacter* spp., other than *A. baumannii*, cannot be
+    considered as a UTI pathogen, and is mostly a colonizer or a
+    contaminant].
+Immune suppression, invasive procedures, burns and traumatic wounds,
+together with an extended hospital stay, are some of the risk factors
+for [*Acinetobacter* infections](https://data.europa.eu/doi/10.2900/22212). The
+environmental persistence of *A. baumannii* makes eliminating this
+pathogen very difficult and eases transmission, which can lead to
+difficult-to-control outbreaks. Due to historical difficulties for 
+clinical laboratories in correctly identifying *Acinetobacter* isolates at the species level, EARS-Net surveillance monitors the antimicrobial resistance of *Acinetobacter* spp. EARS-Net Belgium (EARS-BE) has collected AST data for the *A. baumannii* subgroup since 2018. In 2025, *A. baumannii* represented 25% of the *Acinetobacter* species (54/217) reported to EARS-BE.
+
+Figure 12 shows the evolution of carbapenem resistance among
+*Acinetobacter* spp. isolated from invasive blood and CSF samples in the EARS-BE surveillance (resistance to meropenem and/or imipenem) and from
+*A. baumannii* isolates from all clinical samples in acute hospitals
+in the NSIH-AMR surveillance (meropenem resistance). In 2025, carbapenem resistance remained low in Belgium, accounting for 3.7% of 217 isolates in the EARS-BEdataset and 5.8% of 781 isolates in the NSIH-AMR dataset. Fewer than 30% of hospitals reported at least one carbapenem-resistant *A. baumannii* isolate. Given the low number of invasive isolates, national prevalence estimates remain imprecise. Nevertheless, neither surveillance system showed a significant trend in carbapenem resistance over time.
+
+In any case, the low proportions of resistant isolates in Belgium and its neighboring
+countries (France, Germany, The Netherlands, and Luxembourg) contrast
+sharply with EU means (Figure 12A). The EU resistance rate increased during the COVID-19 years, from 46.1% in 2019 to a record 70.8% in 2021, but subsequently declined to 52.0% in 2024. These high percentages were strongly influenced by soaring numbers of carbapenem-resistant *Acinetobacter* spp. in Italy and Greece.
+
+\FloatBarrier
+
+```{r 5.2.3_Acinetobacter_spp., fig.dim=c(10,8), fig.cap="**Figure 12** — Proportion of A) *Acinetobacter* spp. or B) *A. baumannii* resistant to carbapenems from A) invasive clinical isolates isolated in Belgium, our neighboring countries (France, Germany, The Netherlands, and Luxembourg) and EU averages and B) all clinical isolates in acute care hospitals in Belgium. **Note:** Prior to 2021, non-susceptibility (susceptible at increased exposure (I) or resistant (R)) was asked in National Surveillance in Healthcare settings - Antimicrobial Resistance (NSIH-AMR) surveillance, post 2021 these cases refer to R cases only. Sources: A) EARS-BE and ECDC’s Surveillance Atlas of Infectious Diseases, B) NSIH-AMR. CSF = Cerebrospinal fluid"}
+
+
+Acinetobacter_graph_EARS <- graph_data_complete %>%
+  filter(Pathogen == "Acinetobacter", Antibiotic == "Carbapenem Resistance", !(Surveillance == "NSIH-AMR")) %>%
+   # filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 10,
+     Region == "Neighbouring countries" ~ 30,
+     Region == "Europe" ~ 50),
+     Region = ifelse(Region == "Neighbouring countries", "Neighboring countries", Region)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme)+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2011,2027), breaks = seq(2012,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance", caption = "Acinetobacter. spp")&
+    moiras_graph_theme_small()
+# 
+# 
+# 
+Acinetobacter_graph_AMR <- graph_data_complete %>%
+  filter(Surveillance == "NSIH-AMR", grepl ("A. baumanii", Pathogen)) %>%
+
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 10,
+     Region == "Neighbouring countries" ~ 30,
+     Region == "Europe" ~ 50),
+     Region = ifelse(Region == "Neighbouring countries", "Neighboring countries", Region)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    # facet_grid( Surveillance ~ Antibiotic)+
+    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2011,2027), breaks = seq(2012,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+#     # fill = NA, label.color = NA, # remove background and outline
+#     # label.padding = grid::unit(rep(0, 4), "pt")) +
+#   #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance", caption = "A. baumannii")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+# 
+Acinetobacter_graph_EARS / Acinetobacter_graph_AMR + plot_annotation(tag_levels = "A")
+# 
+
+```
+
+Although often MDR, *Acinetobacter* spp. infections are uncommon and
+identified in \<1% of HABSIs in Belgian patients. The incidence of
+carbapenem-resistant *A. baumannii* infections per `r paste0("1", "\u00A0", "000")` patient-days in
+Belgian acute care hospitals is among the lowest of all the pathogens
+monitored in NSIH-AMR, and has decreased significantly over time (Figure 13).
+
+\FloatBarrier
+
+```{r 5.2.3_Acinetobacter_spp.2, fig.dim=c(8,4), fig.cap="**Figure 13** — Crude incidence of carbapenem-resistant *Acinetobacter baumannii* in acute care hospitals in Belgium (per 1\u00A0000 patient-days) **Note:** Prior to 2021, non-susceptibility (susceptible at increased exposure (I) or resistant (R)) was asked in National Surveillance in Healthcare settings - Antimicrobial Resistance (NSIH-AMR) surveillance, post 2021 these cases refer to R cases only. Source: NSIH-AMR"}
+
+
+Acinetobacter_graph_AMR_incidence <- incidence_graph_data_complete %>%
+  filter(grepl ("A. baumanii", Pathogen)) %>%
+   mutate(y_coord = 0.001) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Incidence), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Incidence_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Incidence_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2011,2027.5), breaks = seq(2012,2025,1))+
+    scale_y_continuous(limits = c(0,0.02), breaks = seq(0,0.02,0.01))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "Incidence per 1\u00A0000 patient-days")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+
+Acinetobacter_graph_AMR_incidence
+
+
+```
+
+\FloatBarrier
+
+### 7.2.2 *Escherichia coli* {#subparagraph51}
+
+*Escherichia coli* is part of the commensal intestinal flora, but is
+also the most common pathogen in BSIs in Belgium, isolated in 19% of the
+hospital-associated [BSIs (HABSIs) in 2024](https://repository.sciensano.be/items/5b8092f0-0708-454b-afdc-4bdbaf1b6a36).
+The source of such *E. coli* are most often urinary tract or abdominal
+infections. A major change in its global epidemiology has been the
+emergence of resistance to 3^rd^-generation cephalosporins (3GC) primarily
+caused by extended-spectrum beta-lactamases (ESBL) especially of CTX-M
+family. Another major event is the global spread of one very successful
+clone (ST131) that has emerged over the last two decades.
+
+In Belgium, resistance to 3GC among *E. coli* isolated from invasive samples increased between 2011 and 2020. Although this proportion decreased during the COVID-19 pandemic years 2020-2022, it has increased again over the last five years. In 2025, 11.9% (633/`r paste0("5", "\u00A0", "317")`) of the isolates were resistant to 3GC (Figure 14A, left). This proportion was comparable to that reported in neighboring countries in 2024 (10.4%), but lower than the EU average (14.8%) and substantially below global estimates for 2023 (approximately 35–45%). In some regions, resistance rates reach [40%](https://doi.org/10.1128/AAC.00355-19) or [more](https://www.who.int/publications/i/item/9789240116337).
+
+Among all clinical isolates from Belgian acute-care hospitals, 3GC resistance remained more stable and slightly lower than in the invasive-isolate surveillance data, at 9.8% in 2025 (`r paste0("8", "\u00A0", "423")`/`r paste0("86", "\u00A0", "215")`, Figure 14B, left).
+
+Ciprofloxacin
+resistance among *E. coli* isolates from invasive samples also decreased over the past 10 years, from 24.5% in
+2016 to 19.2% in 2025 (Figure 14A, right). In contrast, resistance among *E. coli* isolates from
+urine samples has remained stable, with 18.6% resistant in 2025.
+Thus far, resistance to carbapenems and colistin among invasive *E.
+coli* isolates (not shown) remains low (\<0.15% and \<1.5% respectively)^[The distribution of colistin resistance is difficult to assess through EARS-Net, as colistin susceptibility testing is generally
+    not part of the initial routine antimicrobial susceptibility testing
+    (AST) panel for Enterobacterales, being performed instead at
+    national level after referral of MDR isolates to a
+    reference laboratory. In addition, colistin susceptibility testing
+    is methodologically challenging and limited to broth microdilution
+    (EUCAST). A survey among EARS-Net participating laboratories in 2017
+    showed that a majority of the local laboratories that responded did
+    not test for colistin susceptibility locally, or used methods that
+    are not recommended by EUCAST (unpublished data, ECDC/UK NEQAS).
+    This has led to the conclusion that data sources other than EARS-Net
+    are needed for colistin susceptibility surveillance until local
+    laboratory capacity has improved.].
+
+\FloatBarrier 
+
+
+```{r 5.2.1_Escherichia_coli, fig.dim=c(10,8), fig.cap="**Figure 14** — Proportion of *Escherichia coli* resistant to A) 3^rd^-generation cephalosporin (3GC) and ciprofloxacin from invasive clinical isolates isolated in Belgium, our neighboring countries (France, Germany, The Netherlands, and Luxembourg), and EU averages and urinary isolates in Belgium, and B) 3GC and carbapenems from all clinical isolates in acute care hospitals in Belgium. Note: Prior to 2021, isolates were asked for non-susceptibility (susceptible at increased exposure (I) or resistant (R)) in the National Surveillance in Healthcare settings - Antimicrobial Resistance (NSIH-AMR) surveillance, post 2021; these cases refer to R cases only. Furthermore, prior to 2018, non-susceptibility to 4^th^-generation cephalosporins was included. CSF: cerebrospinal fluid. Sources: A) EARS-BE and ECDC’s Surveillance Atlas of Infectious Diseases, B) NSIH-AMR. **Note: y axis scale adjusted to 0 - 30% to facilitate pattern visualization.** CSF = Cerebrospinal fluid"}
+
+
+E_coli_graph_EARS <- graph_data_complete %>%
+  filter(grepl ("E.coli|E. coli", Pathogen)) %>%
+   filter(Antibiotic %in% c("3GC Resistance","Ciprofloxacin Resistance")) %>%
+     filter(!(Surveillance == "NSIH-AMR")) %>%
+       filter(!grepl("Private|Hospital", Region)) %>%
+   #  group_by(Antibiotic) %>%
+   mutate(Surveillance1 = paste("EARS-BE", Matrix, sep = "\n"),
+      y_coord = case_when(
+          Region == "Belgium" ~ 8,
+          Region == "Neighbouring countries" ~ 16,
+          Region == "Europe" ~ 24),
+     Region = ifelse(Region == "Neighbouring countries", "Neighboring countries", Region)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance1 ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027.5), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2027, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()
+# 
+E_coli_AMR <- graph_data_complete %>%
+  filter(grepl ("E.coli|E. coli", Pathogen)) %>%
+     filter(Surveillance == "NSIH-AMR") %>%
+   mutate(y_coord = 10) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme, labels = NULL)+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+
+E_coli_graph_EARS / E_coli_AMR + plot_annotation(tag_levels = "A") +
+  plot_layout(heights = c(2,1))
+
+
+# E_coli_graph_EARS_table <- graph_data_complete %>%
+#   filter(grepl ("E.coli|E. coli", Pathogen)) %>%
+#   filter(grepl("3GC", Antibiotic)) %>%
+#   filter(!(Surveillance == "NSIH-AMR")) %>%
+#   filter(!(Matrix == "Urine")) %>%
+#   filter(!grepl("Private|Hospital", Region)) %>%
+#   dplyr::select(Year,Region,Percent_resistant, label) %>%
+#   pivot_wider(names_from = Year, values_from = Percent_resistant) %>%
+#   kable("rst", escape = F, align = "c")
+# 
+# E_coli_graph_EARS_table <- graph_data_complete %>%
+#   filter(grepl ("E.coli|E. coli", Pathogen)) %>%
+#   filter(grepl("3GC", Antibiotic)) %>%
+#   filter(!(Surveillance == "NSIH-AMR")) %>%
+#   filter(!(Matrix == "Urine")) %>%
+#   filter(!grepl("Private|Hospital", Region)) %>%
+# #    mutate(label_icon = case_when(
+# #      icon == "upward_arrow" ~ icons::fontawesome("arrow-up", style = "solid"),
+# #      icon == "downward_arrow" ~ icons::fontawesome("arrow-down", style = "solid"),
+# #      icon == "equals" ~ equals,icons::fontawesome("equals", style = "solid"),
+# #      icon == "oscilate" ~ oscillate,icons::fontawesome("wave-square", style = "solid"),
+# #      .default = ""
+# #    )) %>%
+# #    mutate(Label = if_else((is.na(signif_level) | signif_level == ""), label_icon, paste(label_icon,signif_level,sep=" "))) %>%
+#   dplyr::select(Year,Region,Percent_resistant) %>%
+#   pivot_wider(names_from = Year, values_from = Percent_resistant) %>%
+#     mutate(Trend = "")
+# 
+#   
+#   kable(E_coli_graph_EARS_table, escape = F, align = "c")
+# 
+#   flextable(E_coli_graph_EARS_table)
+
+```
+
+\FloatBarrier
+
+The incidence of 3GC-resistant *E. coli* cases in Belgian acute care hospitals is among the highest of all pathogen-antimicrobial combinations monitored by the NSIH-AMR surveillance. The incidence increased from 0.62 per `r paste0("1", "\u00A0", "000")` patient-days in 2014 to 0.76 per `r paste0("1", "\u00A0", "000")` patient-days in 2019. It subsequently declined during the COVID-19 pandemic, potentially reflecting the impact of containment measures, such as mask wearing, on the transmission of infectious diseases. In 2021, the incidence fell to 0.66 per `r paste0("1", "\u00A0", "000")` patient-days. From 2023 onward, it increased again, reaching 0.75 per `r paste0("1", "\u00A0", "000")` patient-days in 2025, approaching pre-pandemic levels.
+
+```{r 5.2.3_E.coli.2, fig.dim=c(10,4), fig.cap="**Figure 15** — Crude incidence of 3^rd^-generation cephalosporins (3GC) and carbapenem-resistant *Escherichia coli* in acute care hospitals in Belgium (per 1\u00A0000 patient-days) **Note:** Prior to 2021, non-susceptibility (susceptible at increased exposure (I) or resistant (R)) was asked in National Surveillance in Healthcare settings - Antimicrobial Resistance (NSIH-AMR) surveillance, post 2021, these cases refer to R cases only. Furthermore, prior to 2018, non-susceptibility to 4^th^-generation cephalosporins was included. Source: NSIH-AMR"}
+
+
+E_coli_AMR_incidence <- incidence_graph_data_complete %>%
+  filter(grepl ("E.coli|E. coli", Pathogen)) %>%
+    mutate(y_coord = 0.10) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Incidence), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Incidence_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Incidence_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme, labels = NULL)+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2027), breaks = seq(2014,2025,1))+
+    scale_y_continuous(limits = c(0,1), breaks = seq(0,1,0.5))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x = "", y = "Incidence per 1\u00A0000 patient-days")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+
+E_coli_AMR_incidence
+
+
+```
+
+\FloatBarrier
+
+### 7.2.3 *Klebsiella pneumoniae* {#subparagraph52}
+
+*Klebsiella pneumoniae* can cause numerous healthcare-associated
+infections and community-acquired acute or persistent invasive
+infections at various body sites. Globally, carbapenem-resistant *K. pneumoniae* (CRKP) has become one of the bacterial pathogens with the
+highest impact on public health, accounting in Europe alone for \>`r paste0("38", "\u00A0", "000")` infections and \>`r paste0("4", "\u00A0", "000")` deaths [in 2020](https://www.ecdc.europa.eu/en/publications-data/health-burden-infections-antibiotic-resistant-bacteria-2016-2020 ). CRKP are
+especially of concern, both because of their epidemic potential causing
+major healthcare-associated outbreaks through dissemination of high-risk
+clones (e.g., clonal complexes ST147, ST307), but also because of the
+risk of horizontal transfer of mobile genetic elements carrying
+[carbapenemase genes, including plasmids](https://doi.org/10.1016/S1473-3099(13)70190-7) (e.g., pOXA-48a plasmid).
+
+In Belgium, *K. pneumoniae* was isolated in 8% of [HABSIs in 2024](https://repository.sciensano.be/items/5b8092f0-0708-454b-afdc-4bdbaf1b6a36),
+making it the second most frequent Enterobacterales species. Figure 16
+shows the evolution of resistance in clinical isolates in 2011-2025.
+Between 2011 and 2025, we observe increases in both the total number of *K. pneumoniae*
+isolates from invasive samples (i.e. both resistant and non-resistant *K. pneumoniae*, from n = 534 to n = `r paste0("1", "\u00A0", "103")`), and the proportion of carbapenem-resistant (from 0.4% to 2.0%). This proportion is almost double that observed in our direct neighboring countries (1.2% in 2024), yet significantly lower than the EU average (12.3% in 2024), where an increase is observed in the last 5 years. The incidence of carbapenem-resistant *K. pneumoniae* lies at 0.021 per `r paste0("1", "\u00A0", "000")` patient-days (Figure 17).
+The proportion of MDR *K. pneumoniae* strains --- characterized by resistance to 3GCs, aminoglycosides and fluoroquinolones --- rose from 8.5% in 2011 to 10.4% in 2020. Despite a significant drop to 7.6% during the 2021 COVID-19 pandemic, resistance subsequently rose to 10.3% in 2025. In contrast, neighboring countries reported declining resistance trends.
+
+\FloatBarrier
+
+```{r 5.2.2_Klebsiella_pneumoniae, fig.dim=c(10,8), fig.cap="**Figure 16** — Proportion of resistance to a combination of aminoglycosides (AG), fluoroquinolones (FQ) and 3^rd^-generation cephalosporins (3GC) (left panel) and carbapenems (right panel) observed in *Klebsiella pneumoniae* in A) invasive clinical isolates in Belgium, neighboring countries (France, Germany, The Netherlands, and Luxembourg) and the EU average or urinary isolates in Belgium, and B) all clinical isolates in acute care hospitals in Belgium. Sources: A) EARS-BE data and ECDC’s Surveillance Atlas of Infectious Diseases, B) National Surveillance in Healthcare settings - Antimicrobial Resistance. CSF = Cerebrospinal fluid"}
+Klebsiella_graph_EARS <- graph_data_complete %>%
+  mutate(Antibiotic = if_else(grepl("AG, FQ And 3GC",Antibiotic),"MDR", Antibiotic)) %>%  
+  filter(grepl ("K.pneumoniae|K. pneumoniae", Pathogen),
+         !(Surveillance == "NSIH-AMR"),
+         grepl("Carbapenem Resistance|MDR", Antibiotic)
+         )%>%
+  mutate(Antibiotic = if_else(grepl("MDR",Antibiotic),"AG, FQ and 3GC Resistance", Antibiotic)) %>%
+    #   mutate(recent_years_sign = case_when(
+    #   grepl("Non",recent_years) ~ "arrow-right-long",
+    #   grepl("Up",recent_years) ~ "arrow-trend-up",
+    #   grepl("Down",recent_years) ~ "arrow-trend-down",
+#   #   is.na(recent_years) ~ ""
+#   # ),
+#   # label_icon2 = case_when(
+#   #     recent_years_sign == "arrow-right-long" ~ arrow_right,
+#   #     recent_years_sign == "arrow-trend-up" ~ arrow_trend_up,
+#   #     recent_years_sign == "arrow-trend-down" ~ arrow_trend_down,
+#   #     recent_years_sign == "" ~ "",
+#   #     is.na(recent_years_sign) ~ "",
+#   #     .default = ""
+#   #   )) %>%
+#   # mutate(adjusted_signif1 = if_else(is.na(adjusted_signif),"",adjusted_signif)) %>%
+#   # mutate(label_icon = paste(label_icon,adjusted_signif1," ",label_icon2, sep=" ")) %>%
+  mutate(Antibiotic = if_else(Antibiotic == "AG FQ And 3GC", "AG, FQ and 3GC", Antibiotic)) %>%
+  mutate(Surveillance1 = paste("EARS-BE", Matrix, sep = "\n")) %>%
+ #  filter(!(Matrix == "Urine")) %>%
+#  #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 40,
+     Region == "Neighbouring countries" ~ 60,
+     Region == "Europe" ~ 80),
+     Region = ifelse(Region == "Neighbouring countries", "Neighboring countries", Region)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance1 ~ Antibiotic)+
+#    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027.5), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+#     # fill = NA, label.color = NA, # remove background and outline
+#     # label.padding = grid::unit(rep(0, 4), "pt")) +
+#   #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()
+# 
+# 
+Klebsiella_graph_AMR <- graph_data_complete %>%
+  filter(grepl ("K.pneumoniae|K. pneumoniae", Pathogen)) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+       filter((Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 40,
+     Region == "Neighbouring countries" ~ 60,
+     Region == "Europe" ~ 80)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+        facet_grid( Surveillance ~ Antibiotic)+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027.5), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+# 
+# 
+# 
+Klebsiella_graph_EARS/Klebsiella_graph_AMR + plot_annotation(tag_levels = "A")+
+  plot_layout(heights = c(2,1))
+
+
+```
+
+
+Consistent with trends seen in *E. coli*, the incidence of 3GC-resistant *K. pneumoniae* in Belgian acute care hospitals was significantly higher than that of carbapenem-resistant strains in 2025 (0.32 vs. 0.021 cases per `r paste0("1", "\u00A0", "000")` patient-days). While the incidence of 3GC resistance increased from 2014 to 2021, it has since declined. Carbapenem resistance followed a similar pattern, increasing until 2021 before decreasing and remaining relatively stable.
+
+\FloatBarrier
+
+```{r 5.2.3_Klebsiella.2, fig.dim=c(10,4), fig.cap="**Figure 17** — Crude incidence of 3GC and carbapenem-resistant *Klebsiella pneumoniae* in acute care hospitals in Belgium (per 1\u00A0000 patient-days) **Note:** Prior to 2021, non-susceptibility (susceptible at increased exposure (I) or resistant (R)) was asked in National Surveillance in Healthcare settings - Antimicrobial Resistance (NSIH-AMR) surveillance, post 2021 these cases refer to R cases only. Source: NSIH-AMR."}
+
+
+Klebsiella_AMR_incidence <- incidence_graph_data_complete %>%
+  filter(grepl ("K.pneumoniae|K. pneumoniae", Pathogen)) %>%
+    mutate(y_coord = 0.7) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Incidence), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Incidence_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Incidence_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme, labels = NULL)+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2027), breaks = seq(2014,2025,1))+
+    scale_y_continuous(limits = c(0,1), breaks = seq(0,1,0.50))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "Incidence per 1\u00A0000 patient-days")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+
+Klebsiella_AMR_incidence
+
+
+```
+
+\FloatBarrier
+
+
+```{r table_CPE_AMR, fig.dim=c(18,10), fig.cap="", echo=FALSE}
+
+footer_font <- fp_text(font.family = "Gill Sans MT",font.size = 7)
+footer_italic <- fp_text( font.family = "Gill Sans MT", font.size = 7,  italic = TRUE)
+footer_bold <- fp_text( font.family = "Gill Sans MT",  font.size = 7,  bold = TRUE)
+
+
+#--------------------------------------------------------------------------#
+# Flex table table----
+#--------------------------------------------------------------------------#
+
+cpe_wide <- cpe_data %>%
+  mutate(
+    `Incidence` = as.numeric(`Incidence density`),
+    Pathogen = case_when(
+      Pathogen == "E. coli"~"Escherichia coli",
+      Pathogen == "K. pneumoniae"~ "Klebsiella pneumoniae",
+      TRUE ~Pathogen
+    ),
+    type = ifelse(type == "TOTAL", "All CPE (unique isolates)", type)
+  ) %>%
+  pivot_wider(
+    id_cols = type,
+    names_from = Pathogen,
+    values_from = c(
+      `Incidence`,
+      `Number of CPE+ clinical samples`
+    ),
+    names_glue = "{Pathogen}_{.value}",
+    names_vary = "slowest"
+  )
+# Define pathogens and header labels
+
+pathogens <- unique(cpe_wide %>%
+    dplyr::select(-type) %>%
+    names() %>%
+    str_remove("_.*")
+)
+
+header_names <- names(cpe_wide)
+header_labels <- names(cpe_wide) %>%
+  str_remove(".*_") %>%
+  #gsub("Incidence density", "Incidence/1\u00A0000")
+  dplyr::recode(
+    "Incidence" = "Incidence",
+    "Number of CPE+ clinical samples" = "Absolute numbers",
+    "type" = "Carbapenemase family"
+    )
+
+# Find which columns to italicise
+italic_cols <- which(pathogens %in% c("Escherichia coli", "Klebsiella pneumoniae"))%>%
+  lapply(function(x) c(2*x, 2*x + 1))%>% 
+  unlist()
+
+# Make flextable
+cpe_wide_ft <- flextable(cpe_wide) %>%
+  
+   add_header_row(
+    values = c("", pathogens),
+    colwidths = c(1, rep(2, length(pathogens)))
+  ) %>%
+  
+  # Set the labels of the bottom header row
+  set_header_labels(
+    values = setNames(header_labels, header_names)
+  ) %>%
+  
+  add_header_row(
+    values = "Carbapenemase-producing Enterobacterales (CPE)",
+    colwidths = ncol(cpe_wide)
+  ) %>%
+  
+  merge_h(part = "header") %>%
+  
+  bold(part = "header") %>%
+  align(align = "center", part = "header") %>%
+  
+
+  # Italicise pathogen names in title
+  italic(i = 2,j = italic_cols,part = "header") %>%
+  
+  # Body
+  align(j = "type", align = "left", part = "body") %>%
+  align(j = 2:ncol(cpe_wide),align = "center",part = "body") %>%
+  
+  
+  
+  # TOTAL rows
+  bold(i = cpe_wide$type == "TOTAL",part = "body") %>%
+  #bg(i = cpe_wide$type == "TOTAL", bg = "#a6cee3",part = "body") %>%
+  
+  # Borders
+  border_remove()%>%
+  border_outer(
+    border = fp_border(color = "black", width = 1)
+  ) %>%
+  
+  border_inner_h(
+    border = fp_border(color = "grey70", width = 0.5)
+  ) %>%
+  border(
+    i = 1,
+    part = "header",
+    border.bottom = fp_border(color = "black", width = 0.75)
+  ) %>%
+ vline(
+    j = c(1, seq(1, ncol(cpe_wide), by = 2)),
+    part = "all",
+    border = fp_border(color = "#BDBDBD", width = 0.75)
+   )%>%
+  
+  border(
+    i = 3,
+    part = "header",
+    border.top = fp_border(
+      color = "black",
+      width = 1,
+      style = "solid"
+    ),
+    border.bottom = fp_border(
+      color = "black",
+      width = 1,
+      style = "solid"
+    )
+  ) %>%
+  # Captions
+  add_footer_row(
+    values = as_paragraph(
+      as_chunk("Abbreviations: CPE, carbapenemase-producing Enterobacterales; NDM, New Delhi metallo-beta-lactamase; VIM, Verona integron-encoded metallo-beta-lactamase; KPC, ", props = footer_font),
+      as_chunk("Klebsiella pneumoniae", props = footer_italic),
+      as_chunk(" carbapenemase; OXA-48-like, OXA-48-like carbapenemases.\n", props = footer_font),
+      as_chunk("Notes: ", props = footer_bold),
+      as_chunk(
+        "Incidence is expressed as incidence per 1\u00A0000 patient-days. Other Enterobacterales includes Enterobacterales other than ", props = footer_font
+      ),
+      as_chunk("E. coli ", props = footer_italic),
+      as_chunk("or ", props = footer_font), 
+      as_chunk("K. pneumoniae.", props = footer_italic),
+      as_chunk(
+        " Carbapenemase families were reported at the gene-family level. An isolate producing carbapenemase from multiple families was counted once in each corresponding family-specific category. Consequently, family-specific counts may sum to more than the total number of unique CPE-positive isolates.", props = footer_font
+      )
+    ),
+    colwidths = 7
+  )%>%
+
+  set_caption("Table 2. Incidence per 1\u00A0000 patient-days and number of carbapenemase-producing Enterobacterales (CPE) by carbapenemase family and species group (Belgium, 2025). Source: National Surveillance in Healthcare settings - Antimicrobial Resistance (NSIH-AMR)"
+              ) %>%
+   # Font
+  font(fontname = "Gill Sans MT", part = "all") %>%
+  fontsize(size = 9, part = "all") %>%
+  fontsize(size = 9, part = "header") %>%
+  font(fontname = "Gill Sans MT", part = "header") %>%
+  
+  # Fixed column widths: total = 6.3 inches
+  width(
+    j = 1:7,
+    width = c(
+      1.00,
+      0.75, 0.75,
+      0.75, 0.75,
+      0.75, 0.75
+    )
+  ) %>%
+  
+  set_table_properties(
+    layout = "fixed",
+    width = 1
+  )
+  
+
+# cpe_wide_ft
+cpe_wide_ft_pdf <- cpe_wide_ft %>%
+  set_table_properties(
+    layout = "fixed",
+    width = 1,
+    opts_pdf = list(
+      tabcolsep = 2,
+      arraystretch = 1,
+      footer_repeat = TRUE
+    )
+  )
+
+ # cpe_wide_ft_pdf
+# print(cpe_wide_ft_pdf)
+# # cpe_ft
+# print(cpe_wide_ft, preview = "docx")
+
+```
+
+:::: {.blackbox data-latex=""}
+::: {.center data-latex=""}
+## Textbox 1: CPE-producing Enterobacterales{#paragraph52a}
+:::
+
+Data on carbapenemase-producing
+Enterobacterales (CPE) are collected through the
+[NSIH-AMR](https://www.sciensano.be/en/projects/national-surveillance-antimicrobial-resistance) surveillance. Reporting of CPE was optional for data collection in 2024, whereas it became mandatory in 2025. This surveillance complements the CPE surveillance conducted by the NRC.  
+The data provide additional insight into the distribution of carbapenemase families among CPE isolates recovered from human clinical samples. In 2025, OXA-48-like
+carbapenemases were the most frequently detected family among isolates analyzed. The incidence was 0.0177 per `r paste0("1", "\u00A0", "000")` patient-days for *E. coli*, 0.0239 for *K. pneumoniae*, and 0.0249 for Enterobacterales other than *E. coli* or *K. pneumoniae*.  
+The distribution of carbapenemase families varied by bacterial species. *E. coli* isolates produced almost exclusively OXA-48-like carbapenemases, whereas *K. pneumoniae*
+and other Enterobacterales showed more diverse distributions. In *K. pneumoniae*, New Delhi metallo-beta-lactamase (NDM) and *Klebsiella pneumoniae* carbapenemase (KPC) were also frequently
+detected, while Verona integron-encoded metallo-beta-lactamase (VIM) and NDM carbapenemases were also frequently detected among other Enterobacterales.  
+
+Continued surveillance will help monitor changes in CPE epidemiology and the distribution of carbapenemase families in Belgium. For more information on resistance mechanisms and typing, see the [NRC
+Reports](https://www.sciensano.be/en/nrc-nrl/national-reference-center-nrc-antibiotic-resistant-gram-negative-bacilli).
+
+```{r cpe-table, echo=FALSE}
+
+cpe_wide_ft_pdf
+```
+\begingroup
+\fontsize{7pt}{8pt}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\parindent}{0pt}
+
+Abbreviations: CPE, carbapenemase-producing Enterobacterales; NDM, New Delhi metallo-beta-lactamase; VIM, Verona integron-encoded metallo-beta-lactamase; KPC, \textit{Klebsiella pneumoniae} carbapenemase; OXA-48-like, OXA-48-like carbapenemases
+\textbf{Notes:}Incidence density is expressed as the number of CPE-positive isolates per 1 000 patient-days. Other Enterobacterales includes Enterobacterales other than Escherichia coli and Klebsiella pneumoniae. Carbapenemase families were reported at the gene-family level. An isolate producing carbapenemase from multiple families was counted once in each corresponding family-specific category. Consequently, family-specific counts may sum to more than the total number of unique CPE-positive isolates.
+\*  Incidence = incidence per patient-days.  
+CPE = carbapenemase-producing Enterobacterales.  
+Other Enterobacterales: Enterobacterales other than
+\textit{E. coli} or \textit{K. pneumoniae}.  
+ All CPE+ types were reported at the gene-family level,
+not at the species level.  
+
+\endgroup
+::::
+
+
+\FloatBarrier
+
+
+## 7.3 Pathogens with high risk {#paragraph53}
+
+\FloatBarrier
+
+### 7.3.1 *Enterococcus faecium* {#subparagraph56}
+
+Enterococci are part of the normal intestinal flora of humans and
+animals. However, when this commensal relationship is disrupted, they
+can cause a large variety of invasive diseases such as urinary tract
+infections, bloodstream infections, and endocarditis. The genus
+*Enterococcus* includes more than [100 species](https://lpsn.dsmz.de/search?word=Enterococcus+), but the vast
+majority of clinical enterococcal infections in humans are caused by *E. faecalis* and *E. faecium.* The [2022 PPS study](https://www.sciensano.be/en/biblio/point-prevalence-survey-healthcare-associated-infections-and-antimicrobial-use-belgian-acute-care) estimated that 5.0% of HAI
+were caused by *E. faecalis*. When considering BSIs, *E. faecalis* and *E. faecium* were associated with 5 and 6% of  [HABSIs in 2024](https://repository.sciensano.be/items/5b8092f0-0708-454b-afdc-4bdbaf1b6a36).
+
+Enterococci are intrinsically resistant to a broad range of
+antimicrobial agents including cephalosporins, sulfonamides, and low
+concentrations of aminoglycosides. Due to the expression of low affinity
+penicillin-binding proteins, they exhibit decreased susceptibility to
+many beta-lactam agents. However, there is commonly *in vitro* synergy
+between cell wall-active agents (penicillins or glycopeptides) and
+aminoglycosides. And yet, some enterococci have developed high
+resistance to aminoglycosides, causing [loss of any synergy with this class of antibiotic](http://www.ncbi.nlm.nih.gov/books/NBK190420/). Vancomycin-resistant *E. faecium* (VRE) is listed by the WHO as a high-priority
+antibiotic-resistant organism. While not shown below, NSIH-AMR also
+monitors vancomycin-resistant *E. faecalis*, with lower resistance
+observed (0.03% in 2025, 8/`r paste0("25", "\u00A0", "984")`, see appendix).
+
+As shown in Figure 18 below, in Belgium, the vancomycin
+resistance rate among *E. faecium* invasive clinical isolates remained low over the last decade, reaching 5.3% in 2025 (32/599 samples).
+Generally lower resistance rates are observed when considering all clinical
+cases in acute care hospitals (4.4% in 2025, 414/`r paste0("9", "\u00A0", "458")` samples). The
+highest resistance rate among invasive samples, detected in 2017 (5.5%), might be indicative of
+[local hospital outbreaks](https://hdl.handle.net/20.500.14493/2012).
+When comparing the annual medians, which are less
+sensitive to extreme values than the mean, the median resistance rate was 0.0% in 2017 and all other years.
+Notably, the trend in Belgium differs from the EU-wide trend, which demonstrates a
+clear increase in vancomycin resistance rate over the entire study period, with a further increase in the last 5 years, reaching 21.4% in 2023.
+
+
+```{r 5.2.6_Enterococcus_faecium,fig.dim=c(10,8), fig.cap="**Figure 18** — Proportion of invasive clinical isolates of vancomycin-resistant *Enterococcus faecium* isolated in Belgium in comparison to neighboring countries and the EU average. **Note.** Prior to 2016, vancomycin resistance was separated under vancomycin resistance (defined as vanco-R and susceptible to teicoplanin or susceptibility unknown) and glycopeptide resistance (defined as vanco-R and teicoplanin resistant). Since 2017, vancomycin resistance is questioned independently from the susceptibility to teicoplanin. Sources: A) EARS-BE data 2011–2025 and ECDC’s surveillance Atlas of Infectious Diseases, B) NSIH-AMR. **Note y axis scale adjusted 0 - 30% to facilitate pattern visualization.** CSF = Cerebrospinal fluid"}
+
+
+E_faec_graph_EARS <- graph_data_complete %>%
+  filter(grepl ("E. faecium|E.faecium", Pathogen)) %>%
+    filter(grepl("ancomy",Antibiotic)) %>%
+       filter(!(Surveillance == "NSIH-AMR"), !(Matrix == "All sample types")) %>%
+#     #filter(!(Matrix == "Urine")) %>%
+#  #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 8,
+     Region == "Neighbouring countries" ~ 16,
+     Region == "Europe" ~ 24),
+     Region = ifelse(Region == "Neighbouring countries", "Neighboring countries", Region)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid(Surveillance ~ Matrix)+
+#    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+#     # fill = NA, label.color = NA, # remove background and outline
+#     # label.padding = grid::unit(rep(0, 4), "pt")) +
+#   #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()
+
+# 
+E_faec_graph_AMR <- graph_data_complete %>%
+  filter(grepl ("E. faecium|E.faecium", Pathogen)) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+       filter((Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 5,
+     Region == "Neighbouring countries" ~ 10,
+     Region == "Europe" ~ 15)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid(Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()+
+  theme(strip.text.x.top = element_blank())
+
+E_faec_graph_EARS / E_faec_graph_AMR + plot_annotation(tag_levels = "A")
+# 
+
+
+```
+
+\FloatBarrier
+
+As depicted in Figure 19, the incidence of vancomycin-resistant *E. faecium* isolates per `r paste0("1", "\u00A0", "000")` patient-days decreased from 0.020 in 2015 onward, with a marked decrease during the COVID-19 pandemic, reaching a minimum of 0.010 in 2021. However, it has increased steadily since 2021, reaching a peak of 0.037 in 2025. This represents an increase compared with 2024 (0.024 per `r paste0("1", "\u00A0", "000")` patient-days) and more than a doubling compared with the prepandemic level in 2019 (0.015 per `r paste0("1", "\u00A0", "000")` patient-days). This trend is also reflected in the number of *E. faecium* isolates received by the NRC for analysis, which reached  687 in 2025, compared with 386 in both 2019 and 2024. For a more detailed analysis, readers are referred to the [NRC report for enterococci](https://www.sciensano.be/sites/default/files/nrc_nrl/report/Report%20NRC%20Enterococci%202012-2025%20%28English%20only%29.pdf) and the [NSIH-AMR annual reports](https://www.sciensano.be/en/projects/national-surveillance-antimicrobial-resistance).
+
+```{r 5.2.3_E.faec.2, fig.cap="**Figure 19** — Crude incidence of vancomycin-resistant *Enterococcus faecium* in acute care hospitals in Belgium (per 1\u00A0000 patient-days). **Note**: Prior to 2021 non-susceptibility (susceptible at increased exposure (I) or resistant (R)) was asked in National Surveillance in Healthcare settings - Antimicrobial Resistance (NSIH-AMR) surveillance", fig.dim=c(10,4)}
+
+
+E.faec_AMR_incidence <- incidence_graph_data_complete %>%
+  filter(grepl ("E. faecium|E.faecium", Pathogen)) %>%
+    mutate(y_coord = 0.01) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Incidence), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Incidence_predict), alpha = 0.25)+                   #remove trend analysis as KL advise
+    geom_smooth(aes(x=Year, colour = Region, y = Incidence_predict),stat = "identity")+    #remove trend analysis as KL advise
+    scale_fill_manual(values = BELMAP_location_colourscheme, labels = NULL)+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2013,2027), breaks = seq(2014,2025,1))+
+    scale_y_continuous(limits = c(0,0.05), breaks = seq(0,0.05,0.025))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,                    #remove trend analysis as KL advise
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "Incidence per 1\u00A0000 patient-days")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+
+E.faec_AMR_incidence
+
+
+```
+
+\FloatBarrier
+
+### 7.3.2 *Staphylococcus aureus* {#subparagraph55}
+
+*Staphylococcus aureus* is a bacterium that commonly colonizes the skin
+of healthy humans. However, it can also become an opportunistic
+pathogen, being a common cause of skin, soft tissue and bone infections.
+It is also one of the leading causes of bloodstream infections in [Europe](https://www.ecdc.europa.eu/sites/default/files/documents/antimicrobial-resistance-eu-annual-epidemiological-report-2024.pdf),
+with an [estimated mortality rate](https://doi.org/10.1016/j.cmi.2022.03.015) above 25% at 3 months (even for
+methicillin-susceptible *S. aureus*). In Belgium, *S. aureus* was isolated in 10% of [HABSIs in 2024](https://repository.sciensano.be/items/5b8092f0-0708-454b-afdc-4bdbaf1b6a36). In line with these results, the 2022 [Belgian point prevalence survey](https://hdl.handle.net/20.500.14493/4209) of healthcare-associated
+infections and antimicrobial use (PPS) estimated that 10.8% of
+healthcare-associated infections (HAI) were caused by *S. aureus*. That
+makes it the 2^nd^ most commonly isolated pathogen from HAI and HABSI in Belgium,
+consistent with the findings of the earlier 2011 and 2017 PPS studies.
+
+In Belgium and most EU countries, the proportion of MRSA among invasive isolates decreased steadily and significantly between 2011-2020. However, this trend reversed in Belgium since 2021, contrasting with the lower proportions reported in neighboring countries (5.7%) and across the EU (11.5%) (Figure 20). The initial decline was likely due to the effective implementation of national recommendations for MRSA prevention and control, as well as hand hygiene campaigns introduced in acute care hospitals from 2005 onward. Consequently, the increase observed since 2021 raises concerns about a possible deterioration in infection prevention and control practices, including hand hygiene compliance, in the post-pandemic period, although this cannot be established from these data alone. 
+From 2011 to 2016, MRSA resistance rates were comparable among invasive isolates reported through EARS and all clinical isolates reported through NSIH-AMR. However, after 2016, the proportion of MRSA among invasive isolates declined more remarkably, reaching 7.1% (139/`r paste0("1", "\u00A0", "950")` isolates) in 2025 compared with 9.0% (`r paste0("2", "\u00A0", "670")`/`r paste0("29", "\u00A0", "585")` isolates) among clinical isolates from  acute care hospitals.  
+Next to MRSA, vancomycin-resistant *S. aureus* (VRSA) is classified by the WHO as a high-priority antibiotic-resistant pathogen. In Belgium, resistance to vancomycin among invasive *S. aureus* isolates remains extremely rare.
+
+\FloatBarrier   
+
+```{r 5.2.5_Staphylococcus_aureus, fig.dim=c(10,8), fig.cap="**Figure 20** — Proportion of invasive clinical isolates of methicillin-resistant *Staphylococcus aureus* (MRSA)  isolated in Belgium  in comparison to neighboring countries and the EU average. Sources: A) EARS-BE data and ECDC’s Surveillance Atlas of Infectious Diseases. B) National Surveillance in Healthcare settings - Antimicrobial Resistance. **Note: y axis scale adjusted 0 - 30% to facilitate pattern visualization.** CSF = Cerebrospinal fluid"}
+
+Staph_graph_EARS <- graph_data_complete %>%
+  filter(grepl ("S. aureus|S.aureus", Pathogen)) %>%
+         filter(!(Surveillance == "NSIH-AMR")) %>%
+#     #filter(!(Matrix == "Urine")) %>%
+#  #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 10,
+     Region == "Neighbouring countries" ~ 15,
+     Region == "Europe" ~ 20),
+     Region = ifelse(Region == "Neighbouring countries", "Neighboring countries", Region)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Matrix ~ Antibiotic)+
+#    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+#     # fill = NA, label.color = NA, # remove background and outline
+#     # label.padding = grid::unit(rep(0, 4), "pt")) +
+#   #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()
+# 
+Staph_graph_AMR <- graph_data_complete %>%
+  filter(grepl ("S. aureus|S.aureus", Pathogen)) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+       filter((Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 15,
+     Region == "Neighbouring countries" ~ 20,
+     Region == "Europe" ~ 25)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+
+
+
+Staph_graph_EARS/Staph_graph_AMR+plot_annotation(tag_levels = "A")
+
+```
+
+Alongside the decline in the proportion of methicillin resistance in *S. aureus*, MRSA incidence has also decreased, according to the NSIH-AMR surveillance data. However, this decline has slowed since 2021, mirroring the stagnation observed in the proportion of MRSA over the same time period. Moreover, despite the overall decline, MRSA incidence remained the third highest among all pathogen-antimicrobial resistance combinations monitored, at 0.24 cases per `r paste0("1", "\u00A0", "000")` patient-days in 2025.
+
+\FloatBarrier   
+
+```{r 5.2.3_MRSA.2, fig.dim=c(10,4), fig.cap="**Figure 21** — Crude incidence of methicillin-resistant *Staphylococcus aureus* (MRSA) in acute care hospitals in Belgium (per 1\u00A0000 patient-days). Source: National Surveillance in Healthcare settings - Antimicrobial Resistance"}
+
+
+MRSA_AMR_incidence <- incidence_graph_data_complete %>%
+  filter(grepl ("S. aureus|S.aureus", Pathogen)) %>%
+    mutate(y_coord = 0.5) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Incidence), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Incidence_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Incidence_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme, labels = NULL)+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2026), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(0,1), breaks = seq(0,1,0.50))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "Incidence per 1\u00A0000 patient-days")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+
+MRSA_AMR_incidence
+
+
+```
+
+Resistance among methicillin-susceptible *S. aureus* (MSSA) also warrants attention. Among MSSA, penicillin resistance, mediated by the *blaZ*-encoded penicillinase, has historically been considered near-universal. However, [recent surveillance data](https://www.sciensano.be/sites/default/files/2026-06/book%2020260521.pdf) indicate that only 66.8% (207/310) of MSSA bloodstream isolates in 2025 carried *blaZ*, i.e., around 30% remained penicillin-susceptible. This is consistent with the re-emergence of penicillin-susceptible *S. aureus* reported in other countries. Since benzylpenicillin is a narrow-spectrum option for such infections, this proportion warrants continued monitoring.
+
+\FloatBarrier
+
+### 7.3.3 *Pseudomonas aeruginosa* {#subparagraph54}
+
+*Pseudomonas aeruginosa* is commonly found in aquatic and soil environments in
+nature. It is an opportunistic pathogen and a common cause of
+healthcare-associated pneumonia (including ventilator-associated
+pneumonia), bloodstream infections, and urinary tract infections. *P. aeruginosa* displays high intrinsic resistance to a large number of
+antimicrobial agents and has a high propensity to acquire and accumulate
+resistance mechanisms (chromosomal mutations and/or horizontal transfer of mobile elements), resulting in multidrug-resistant (MDR) phenotypes
+towards different antibiotic classes.
+
+Figure 22 displays the trends in multidrug resistance (MDR) among
+invasive clinical isolates reported through EARS and all clinical isolates reported through NSIH-AMR for *P. aeruginosa* from 2011 to 2025. In Belgian urinary isolates (EARS-BE), the proportion of 
+MDR *P. aeruginosa* isolates remained stable at around 4%.  Among invasive isolates, the proportion of MDR *P. aeruginosa* decreased significantly in Belgium, the EU, and neighboring countries between 2011 and 2020. This trend was interrupted by an increase in 2021, followed by a more gradual decrease, with the proportion reaching 7.1% (19/260) in Belgium in 2025. This was
+higher than the proportions among all clinical cases
+from acute care hospitals (3.3% in 2025, 580/`r paste0("17", "\u00A0", "375")`). No trend analysis
+was performed for the NSIH-AMR data, due to methodological changes as
+noted in Figure 22.
+
+```{r 5.2.4_Pseudomonas_aeruginosa, fig.dim=c(10,8), fig.cap="**Figure 22** — Proportion of multidrug resistant (MDR) *Pseudomonas aeruginosa* from A) invasive clinical isolates isolated in Belgium, our neighboring countries (France, Germany, The Netherlands, and Luxembourg) and EU averages and urinary samples in Belgium, and B) all clinical isolates in acute care hospitals in Belgium. **Note:** The definition of MDR *P. aeruginosa* differs between surveillances and changed over time. In the **national AMR surveillance**, it changed between 2016 and 2017 from reduced susceptibility (I or R) to at least one antibiotic in four out of the five following antibiotic classes to reduced susceptibility to at least three of the following antibiotic classes: fluoroquinolones (ciprofloxacin, levofloxacin), aminoglycosides (gentamicin, tobramycin, amikacin), carbapenems (meropenem, imipenem), 3^rd^- and/or 4^th^-generation cephalosporins (ceftazidime, cefepime) and anti-pseudomonas penicillins (piperacillin/tazobactam). In 2018, the criterion changed to reduced susceptibility to at least three of four antibiotic classes, excluding antipseudomonal penicillins (piperacillin/tazobactam). Since 2020, only resistance (R) is considered. **In EARS-BE**, the definition of MDR *P. aeruginosa* is: resistance (R) to at  least three of the following antibiotic classes : fluoroquinolones (ciprofloxacin, levofloxacin), aminoglycosides (tobramycin), carbapenems (meropenem, imipenem), 3^rd^-generation cephalosporins (ceftazidime) and anti-pseudomonas penicillins (piperacillin/tazobactam). Gentamycin was included in the aminoglycosides resistance until 2024. Sources: A) EARS-BE and ECDC’s Surveillance Atlas of Infectious Diseases, B) National Surveillance in Healthcare settings - Antimicrobial Resistance. **Note y axis scale adjusted 0 - 30% to facilitate pattern visualization.** CSF = Cerebrospinal fluid"}
+
+Pseudomonas_graph_EARS <- graph_data_complete %>%
+  filter(grepl ("P. aeruginosa|P.aeruginosa", Pathogen)) %>%
+    filter(grepl("MDR",Antibiotic )) %>%
+       filter(!(Surveillance == "NSIH-AMR")) %>%
+#     #filter(!(Matrix == "Urine")) %>%
+#  #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 10,
+     Region == "Neighbouring countries" ~ 15,
+     Region == "Europe" ~ 20),
+     Region = ifelse(Region == "Neighbouring countries", "Neighboring countries", Region)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+        facet_grid( Surveillance ~ Matrix)+
+#    # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+#     # fill = NA, label.color = NA, # remove background and outline
+#     # label.padding = grid::unit(rep(0, 4), "pt")) +
+#   #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()
+# 
+# 
+Pseudomonas_graph_AMR <- graph_data_complete %>%
+  filter(grepl ("P. aeruginosa|P.aeruginosa", Pathogen)) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+       filter((Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 5,
+     Region == "Neighbouring countries" ~ 10,
+     Region == "Europe" ~ 15)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+        facet_grid(Surveillance ~ Matrix)+
+    #geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    #geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    # geom_richtext(aes(x = 2024.5, y = y_coord,
+    #                   label = label,
+    #                   fill = Region), stat = "unique",
+    #                   colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+
+
+
+Pseudomonas_graph_EARS/Pseudomonas_graph_AMR + plot_annotation(tag_levels = "A")
+
+```
+
+\FloatBarrier
+
+In Belgium, *P. aeruginosa* was isolated in 5% of HABSIs in 2024. The incidence of MDR *P. aeruginosa* cases in acute care hospitals
+oscillates around 0.1 cases per `r paste0("1", "\u00A0", "000")` patient-days). Due to methodological
+changes, no trend analysis was performed on this dataset (Figure 23).
+
+\FloatBarrier
+
+```{r 5.2.3_Pseudomonas.2, fig.dim=c(8,4), fig.cap="**Figure 23** — Crude incidence of multidrug-resistant (MDR) *Pseudomonas aeruginosa* in acute care hospitals in Belgium (per 1\u00A0000 patient-days). **Note:** The definition of MDR *P. aeruginosa* changed over time. Between 2016 and 2017, it changed from reduced susceptibility (I or R) to at least one antibiotic in four out of the five following antibiotic classes to reduced susceptibility to at least three of these classes: fluoroquinolones (ciprofloxacin, levofloxacin), aminoglycosides (gentamicin, tobramycin, amikacin), carbapenems (meropenem, imipenem), 3^rd^-and/or 4^th^-generation cephalosporins (ceftazidime, cefepime) and anti-pseudomonas penicillins (piperacillin/tazobactam). In 2018, the criterion changed to reduced susceptibility to at least three of four antibiotic classes, excluding anti-pseudomonas penicillins. Since 2020, only resistance (R) is considered. Source: National Surveillance in Healthcare settings - Antimicrobial Resistance."}
+
+
+Pseudomonas_graph_AMR_Incidence <- incidence_graph_data_complete %>%
+  filter(grepl ("P. aeruginosa|P.aeruginosa", Pathogen)) %>%
+    mutate(y_coord = 0.02) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Incidence), fill = Region), stat="identity", position = "dodge")+
+#    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Incidence_predict), alpha = 0.25)+
+ #   geom_smooth(aes(x=Year, colour = Region, y = Incidence_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    facet_grid( Surveillance ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2011,2027), breaks = seq(2012,2025,1))+
+    scale_y_continuous(limits = c(0,0.2), breaks = seq(0,0.2,0.1))+
+ #   geom_richtext(aes(x = 2024.5, y = y_coord,
+ #                     label = label,
+ #                     fill = Region), stat = "unique",
+ #                     colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "Incidence per 1\u00A0000 patient-days")&
+    moiras_graph_theme_small()+
+  theme(legend.position = "none")
+
+Pseudomonas_graph_AMR_Incidence
+
+
+```
+
+\FloatBarrier
+
+### 7.3.4 Invasive *Salmonella* spp. {#subparagraph59}
+
+Although the most commonly known invasive *Salmonella* spp. are the typhoid serovars, they represent only a minority of invasive salmonellosis in Belgium (17.4% in 2025). The most frequent serotypes identified in non-typhoid cases were Enteritidis (31.7%), Dublin (5.6%), and Typhimurium (8.1%). In 2025, invasive infections represented 6.2% of the total isolates submitted annually to the NRC. Data on antimicrobial resistance (AMR) in invasive *Salmonella* infections stratified by serotype have only been available since 2019. Despite this relatively short observation period, resistance to ciprofloxacin increased from 16.9% in 2019 to 35% in 2025. Although this represents a decrease compared with the 45% resistance reported in 2024, the overall trend indicates an increase in ciprofloxacin resistance over time. In contrast, resistance to macrolides remains low, with fewer than 2% of invasive *Salmonella* isolates in Belgium showing resistance. However, these temporal comparisons should be interpreted with caution, as the prevalence of individual *Salmonella* serovars has changed over time and resistance levels vary considerably between serovars. Consequently, year-to-year changes in the overall resistance proportion may partly reflect shifts in the circulating serovar distribution rather than changes in resistance within individual serovars.
+
+\FloatBarrier
+
+\newpage
+
+```{r 5.2.9_Invasive_Salmonella_spp., fig.dim=c(10,4), fig.cap="**Figure 24** — Evolution of resistance to ciprofloxacin (CIP), 3^rd^-generation cephalosporins (3GC) and azithromycin (AZI) in invasive *Salmonella* spp. sent to the Belgian NRC for typing, 2019–2025."}
+
+
+salm_data <- graph_data_complete %>%
+  filter(grepl ("Salmonella", Pathogen)) %>%
+  arrange(Antibiotic)
+(Salmonella_graph <- graph_data_complete %>%
+  filter(grepl ("Salmonella", Pathogen)) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+    #   filter(!(Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+    grepl("Ciprofloxacin",Antibiotic) ~ 50,
+    grepl("3GC",Antibiotic) ~ 30,
+    grepl("Azithromycin",Antibiotic) ~ 10)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(salm_data$Antibiotic_label ))+ #, labels = graph_data_complete$Antibiotic_label
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(salm_data$Antibiotic_label ))+
+   # facet_grid( Matrix ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2018,2027), breaks = seq(2019,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()) 
+
+```
+
+\FloatBarrier
+
+### 7.3.5 *Neisseria gonorrhoeae* {#subparagraph511}
+
+The incidence of gonorrhea in Belgium has more than doubled between 2019 and 2025, increasing from 61/`r paste0("100", "\u00A0", "000")` to 141/`r paste0("100", "\u00A0", "000")` inhabitants. Nevertheless, this represented a slight decrease compared to 2024, when an incidence of 153/`r paste0("100", "\u00A0", "000")` was reported. Currently, it is the [most common sexually transmitted infection (STI) among men](https://www.sciensano.be/en/topics/sexually-transmitted-infectious-disease). More worrying is that *Neisseria gonorrhoeae*, the causative agent of gonorrhea, is acquiring resistance to every antibiotic that is given as treatment. To monitor antimicrobial susceptibility to multiple antimicrobials, Sciensano recommends that laboratories submit identified *N. gonorrhoeae* isolates to the NRC for STIs for further [antimicrobial susceptibility testing](https://www.sciensano.be/en/topics/sexually-transmitted-infectious-disease). Since 2020, the number of isolates received by the NRC-STI has increased steadily, reaching a record high of `r paste0("1", "\u00A0", "045")` *N. gonorrhoeae* isolates tested for antimicrobial resistance in 2025.
+
+Azithromycin resistance decreased substantially from 36.1% in 2023 to 24.4% in 2024, followed by a relative stabilization in 2025, when resistance was observed in 23.2% of isolates. This trend may reflect changes in treatment practices, as azithromycin is now used less frequently for the treatment of STIs, including *N. gonorrhoeae*. Ceftriaxone remains the recommended first-line treatment (1 g monotherapy), and only one ceftriaxone-resistant isolate (0.09%) was detected in 2025 (Figure 25). Ciprofloxacin resistance remained high in 2025 (65.5%) and appeared to have reached a plateau after the increase observed over the preceding decade. In response to the increasing use of doxycycline post-exposure prophylaxis (doxy-PEP, a 200 mg dose of doxycycline taken within 72 hours after condomless sex) and doxycycline for the treatment of other STIs, tetracycline susceptibility is now assessed annually in a subset of up to 200 *N. gonorrhoeae* isolates. In 2025, tetracycline resistance reached 86.6%, which is only a minor increase compared to 2024 (85.4%). 
+Resistance to any antimicrobial class is the highest among men having sex with men (MSM) with 65.6% and 24.1% resistance noted for ciprofloxacin and azithromycin, respectively, in 2025. Tetracycline resistance exceeds or approaches 90% among all male patients, regardless of sexual transmission type. The very high prevalence of tetracycline resistance suggests that doxy-PEP is unlikely to provide meaningful protection against *N. gonorrhoeae*  but [could also drive the selection of highly resistant strains](https://pubmed.ncbi.nlm.nih.gov/36952471/). Notably, tetracycline resistance mutations and genes are often linked to resistance mechanisms against other antibiotic classes. Doxycycline has largely replaced azithromycin as the first-line treatment for chlamydia and *Mycoplasma genitalium*. Therefore, the implementation of doxy-PEP warrants close monitoring for its impact on both individual- and population-level antimicrobial resistance across bacterial species, including *N. gonorrhoeae*.
+
+\FloatBarrier
+
+```{r 5.4.1_Neisseria_gonorrhoeae, fig.dim=c(10,4), fig.cap="**Figure 25** — Evolution of resistance (%) to ciprofloxacin (CIP), azithromycin (AZI), and ceftriaxone (CTR) in *Neisseria gonorrhoeae* isolates sent to the Belgian NRC for antimicrobial susceptibility testing, between 2013 and 2025."}
+neis_data <- graph_data_complete %>%
+  filter(grepl ("N. gonorrhea|N.gonorrhea", Pathogen)) %>%
+  arrange(Antibiotic)
+(N_gonorr_graph_EARS <- graph_data_complete %>%
+  filter(grepl ("N. gonorrhea|N.gonorrhea", Pathogen)) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+    #   filter(!(Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+    grepl("Ceftriaxone",Antibiotic) ~ 10,
+    grepl("Azithromycin",Antibiotic) ~ 30,
+    grepl("Ciprofloxacin",Antibiotic) ~ 50)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(neis_data$Antibiotic_label) )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(neis_data$Antibiotic_label))+
+   # facet_grid( Matrix ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2012,2027), breaks = seq(2013,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()) 
+
+
+```
+
+\FloatBarrier
+
+### 7.3.6 *Shigella* spp. {#subparagraph514}
+
+*Shigella* are Gram-negative pathogenic Enterobacterales that cause shigellosis, a gastrointestinal infection characterized by severe diarrhea, fever, and stomach cramps. Humans are the primary reservoir of *Shigella*, and transmission occurs mainly through contaminated food or water via the fecal-oral route. In Belgium, *S. sonnei* is the predominant species, although its prevalence in 2025 decreased to 61% of the approx. 500 isolates received annually by the NRC, while *S. flexneri* represented 36% of submitted isolates.
+
+```{r 5.5.1_Shigella_spp., fig.dim=c(10,8), fig.cap="**Figure 26** — Overview of resistance to azithromycin (AZI), ciprofloxacin (CIP) and 3^rd^-generation cephalosporins (3GC) among *Shigella* spp. in Belgium, as recorded by the Belgian NRC between 2011 and 2025. The observed peak in ciprofloxacin resistance in 2018 was related to a large outbreak of MDR *S. sonnei* in the MSM community. Data source: Belgian NRC *Shigella*"}
+shig_data <- graph_data_complete %>%
+  filter(Pathogen == "Shigella spp.") %>%
+  arrange(Antibiotic)
+(Shigella_graph_EARS <- graph_data_complete %>%
+  filter(Pathogen == "Shigella spp.") %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+    #   filter(!(Surveillance == "AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Antibiotic =="ESBL" ~ 10,
+     Antibiotic =="Ciprofloxacin Resistance" ~ 30,
+     Antibiotic == "Azithromycin Resistance" ~ 50)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(shig_data$Antibiotic_label) )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(shig_data$Antibiotic_label))+
+   # facet_grid( Matrix ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027.5), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()) 
+```
+
+As shown in a study of the [NRC in 2021](https://doi.org/10.1093/jac/dkab377), more and more ciprofloxacin and macrolide-resistant *S. sonnei* and *S. flexneri* lineages are internationally circulating among the MSM population. The extensive global dissemination of MDR *S. sonnei* subsequently led to sporadic outbreaks of extensively drug resistant (XDR) *S. sonnei*, that combine resistance against ciprofloxacin, azithromycin, and [resistance to extended-spectrum beta-lactam antibiotics (e.g., ceftriaxone)](https://doi.org/10.1038/s41467-023-37672-w). In Belgium, no less than 44% of all *S. sonnei* isolates in 2025 were ESBL-positive through presence of bla~CTX-M-15~ and bla~CTX-M-27~. In 2025, the [IGGI guidelines](https://adult.be.antibiotica.app/) were therefore changed to first-line meropenem treatment for hospitalized MSM patients with shigellosis. It is clear that this situation warrants careful monitoring, and targeted prevention campaigns to curb the spread of this successful clone.
+
+\FloatBarrier   
+
+## 7.4 Pathogens with medium risk {#paragraph54}
+
+### 7.4.1 *Streptococcus pneumoniae* {#subparagraph57}
+
+*Streptococcus pneumoniae* is a Gram-positive bacterium that often resides as a commensal in the human respiratory tract, with the highest carriage prevalence occurring in young children (<5 years). Nevertheless, asymptomatic carriage can also evolve into respiratory infections such as otitis media and pneumonia or even invasive pneumococcal disease (IPD) like bacteremia and meningitis. Over 100 pneumococcal serotypes have been defined based on their capsular type. After the introduction of pneumococcal conjugate vaccines (PCVs), the global annual number of severe cases in children dropped from 14.5 million in 2000 to 9.2 million in 2015. Belgium initiated a universal pediatric immunization PCV program, utilizing the 7-valent PCV, in 2007, followed by switches to the 13-valent PCV (PCV13) in 2011, a temporary switch to the 10-valent PCV in 2015-2016, and reintroduction of PCV13 in 2019. Despite the recommendation of PCV20 for children, PCV13 remains the vaccine product used in 2025. For adults, PCV20 and PCV21 are recommended, depending on age and risk group, however associated with a low uptake. Since 2011, over `r paste0("1", "\u00A0", "500")` isolates are annually submitted to the NRC in the context of epidemiological surveillance of IPD, except during the COVID-19 pandemic (2020–2021), when submissions temporarily declined. During this period, nationwide containment measures coincided with a 45% reduction in IPD incidence compared to pre-COVID-19 years, complicating comparisons between the pre-, during-, and post-COVID-19 years. From 2022 onward, the number of submitted isolates increased steadily, reaching [a record number of isolates in 2024](https://pubmed.ncbi.nlm.nih.gov/40966978/) (n = `r paste0("2", "\u00A0", "120")`), and even rising further to `r paste0("2", "\u00A0", "480")` isolates in 2025. To assess the recent increase in IPD incidence, a [recent study](https://hdl.handle.net/20.500.14493/12827) evaluated the potential impact of surveillance coverage and diagnostic activity. Surveillance coverage remained consistently high throughout the study period, averaging 95% since 2011 and exceeding 97% since 2019.
+
+Specific pneumococcal serotypes are associated with AMR. The
+introduction of the PCVs reduced the circulation of some penicillin-resistant serotypes, with an observed overall reduction in penicillin
+resistance shortly after the introduction of PCV7 in 2007. During the
+period of 2011 to 2019, penicillin resistance oscillated (mean of
+10% of resistant strains). This stable trend and the level of resistance
+were consistent with European data. An increase in
+penicillin resistance is observed in 2020 (Figure 27), due to a change in the
+antimicrobial susceptibility testing method in August 2020 at the NRC. Additionally, the COVID-19-related decline in cases complicates comparisons between pre- and post-pandemic years. In
+2025, penicillin resistance was 12.7% (314/2 480), lower than the peak of 18.3% (157/854) observed in 2021, and slightly lower than the 15.0% reported in 2024. For macrolides, resistance rates initially declined between 2011 and 2019, but increased in 2020-2021, and have remained relatively stable since. In 2025, 15.5% of isolates were resistant to macrolides, slightly lower than the 16.8% observed in 2024.
+Over the study period, rates of both penicillin and
+macrolide resistance are higher in Belgium when compared to EU levels.
+The difference in penicillin resistance between Belgium and other
+countries is probably due to methodological differences (interpretation/use of breakpoints), rather than representing a true difference in
+resistance rate. In Belgium, a consistent and low breakpoint of 0.06
+mg/L (epidemiological cut-off) for penicillin was used for resistance testing
+throughout the considered time period, in contrast to other European
+countries that used higher clinical breakpoints for the interpretation
+of the raw susceptibility testing results.
+
+\FloatBarrier
+
+```{r 5.2.7_Streptococcus_pneumoniae, fig.dim=c(10,7), fig.cap="**Figure 27** — Evolution of penicillin and macrolide resistance in invasive *Streptococcus pneumoniae* isolates sent to the Belgian NRC between 2011 and 2025, in comparison to EARS-Net data (2011–2024) for neighboring countries and the EU. For this report, strains from the Belgian NRC with penicillin MIC above 0.06 mg/L (=epidemiological cut-off) were categorized as penicillin resistant. Red line depicts a change mid-2020 in methodology that resulted in an increase in penicillin resistance rate in the period post-2019. Data source: Belgian NRC Invasive *S. pneumoniae* and ECDC’s Surveillance Atlas of Infectious Diseases"}
+
+(S_pneum_graph_EARS <- graph_data_complete %>%
+  filter(grepl ("S. pneumoniae|S.pneumoniae", Pathogen)) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 60,
+     Region == "Neighbouring countries" ~ 20,
+     Region == "Europe" ~ 40),
+     Region = ifelse(Region == "Neighbouring countries", "Neighboring countries", Region)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Region), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Region, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Region, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_location_colourscheme )+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+      geom_vline(aes(xintercept=2020), colour = "red", linewidth = 1)+
+    facet_grid( ~fct_rev(Antibiotic))+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Region), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small())  
+
+
+
+```
+
+\FloatBarrier
+
+### 7.4.2 *Haemophilus influenzae* {#subparagraph58}
+
+*Haemophilus influenzae* is a Gram-negative coccobacillus, and part of the normal
+upper respiratory tract flora. The presence or absence of a
+polysaccharide capsule allows the classification of *H. influenzae*
+strains into typeable (serotypes a to f) and non-typeable (NTHi)
+strains. The colonization of the upper respiratory tract begins early in
+infancy and is a dynamic process. At least 75% of healthy adults are
+colonized with *H. influenzae*, usually NTHi. As observed for *S. pneumoniae*, the nasopharynx acts as a potential reservoir for infection
+and asymptomatic carriage of *H. influenzae* can lead to both
+respiratory tract and systemic infections, including meningitis and
+bacteremia. In the early nineties, the introduction of an *H. influenzae*
+serotype b (Hib) conjugate vaccine in Belgium led to a sharp decrease in
+Hib invasive infections (from very common to rare) and most invasive
+infections now occur in older patients with concurrent conditions.
+
+Each year, more than 40 clinical laboratories refer invasive *H. influenzae* isolates to the NRC. In 2025, the NRC received 186 isolates from blood cultures and 203 invasive isolates in total, including those from blood, CSF, articular fluid, and other normally sterile sites.
+
+Ampicillin resistance in *H. influenzae* is mediated primarily by beta-lactamase production or, less frequently, by amino acid substitutions in the transpeptidase PBP3 encoded by *ftsI*. Between 2011 and 2025, ampicillin resistance among invasive *H. influenzae* isolates from blood cultures in Belgium remained at approximately 20%, reaching 20.4% in 2025 (Figure 28).
+
+\FloatBarrier
+
+```{r 5.2.8_Haemophilus_influenzae, fig.dim=c(10,4), fig.cap="**Figure 28** — Evolution of resistance to ampicillin (AMP) in invasive *Haemophilus influenzae* isolates from blood sent to the Belgian NRC for typing, 2011–2025. **Note y axis scale adjusted 0 - 30% to facilitate pattern visualization**"}
+ 
+H_influ_data <- graph_data_complete[graph_data_complete$Pathogen == "H. influenzae", ]
+(H_influ_graph_EARS <- H_influ_data %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+       filter(!(Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Region == "Belgium" ~ 10,
+     Region == "Neighbouring countries" ~ 30,
+     Region == "Europe" ~ 50)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(H_influ_data$Antibiotic_label) )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(H_influ_data$Antibiotic_label))+
+   # facet_grid( Matrix ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,10))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()) 
+
+```
+
+Across all invasive isolates, NTHi accounted for 68.5% of cases and was particularly prevalent among children under five years of age and adults aged 65 years or older. Among ampicillin-non-susceptible isolates from all invasive sites, 63.2% produced beta-lactamase, while 31 carried *ftsI* mutations. Of these, 29 were associated with low-level beta-lactam resistance and two with high-level resistance. Both high-level resistant isolates remained susceptible to 3^rd^-generation cephalosporins, although one was resistant to amoxicillin–clavulanic acid. Six isolates carried both beta-lactamase genes and *ftsI* mutations. [Further information are available from the NRC *H. influenzae* at LHUB-ULB.](https://www.sciensano.be/sites/default/files/2026-06/SSID2026_HIN.pdf)
+
+\FloatBarrier
+
+### 7.4.3 Group A streptococci {#subparagraph581}
+
+Group A streptococci, including *Streptococcus pyogenes*, cause a wide range of clinical symptoms. For samples received at the NRC for *S. pyogenes* and other invasive beta-hemolytic streptococci non-group B, septicemia is the most common presentation accounting for around half of all samples. Other reported presentations include symptoms such as cellulitis, wound infections, pneumonia, and mastitis. The greatest [number of *S. pyogenes* cases](https://www.sciensano.be/sites/default/files/nrc_nrl/report/Report%20Streptococci%202012-2025.pdf) are observed in children aged <5 years and adults aged >80 years. In 2024, the WHO added macrolide-resistant Group A Streptococci to their [priority pathogens list](https://www.who.int/publications/i/item/9789240093461), reflecting their substantial disease burden, particularly among vulnerable populations and in low- and middle-income countries. From 2012-2018, the [NRC for *Streptococcus pyogenes* and other invasive beta-hemolytic streptococci non-group B](https://www.sciensano.be/en/NRC-NRL/national-reference-center-nrc-streptococcus-pyogenes-and-other-beta-hemolytic-streptococci-non-group) tested all received invasive *S. pyogenes* isolates for phenotypic sensitivity to the macrolide erythromycin. Since 2019, the methodology was changed to testing 50 isolates each year (from a wide geographical range). When requested by the submitting lab, multiplex PCR or WGS were also performed to detect macrolide resistance genes. The variable sample size across years precludes formal trend analysis. Nevertheless, the proportion of isolates carrying macrolide resistance genes appeared to decline after 2019 before increasing again from 2024 to 2025, reaching 13% in 2025. In contrast, phenotypic macrolide resistance remained relatively stable at <10% throughout the surveillance period and was 8% in 2025. Historically, resistance genes were detected more frequently than phenotypic macrolide resistance (Figure 29). The lower prevalence of resistance genes observed compared to the phenotypic resistance observed in recent years may reflect the introduction of a more representative sampling strategy for molecular testing.
+
+```{r 5.2.8_s.pyogenes, fig.dim=c(10,4), fig.cap="**Figure 29** — Proportion (%) of invasive *Streptococcus pyogenes* isolates tested that were found to be resistant to macrolides (erythromycin) phenotypically (light blue), and to contain at least one macrolide resistance gene (dark blue). No trend analysis was performed because of the variable sample size across years. Note that only a subset of isolates was tested for macrolide resistance genes each year. From 2012–2018, all isolates were tested for phenotypic resistance, whereas from 2019–2025, a subset of 50 isolates was tested annually. Source: Belgian NRC for *Streptococcus pyogenes* and other invasive beta-hemolytic streptococci non-group B"}
+
+  s_pyo<- tibble(
+    Year = seq(2012,2025,1),
+    `Phenotypic macrolide resistance` = c(6.5,6,3.8,4,4.5, 4.8, 5, 5.5,10,6,2.5,8,8, 8),
+    `Macrolide resistance gene detected` = c(41,36,29,29,25,16,36,16,8,9,2,1,8, 13)
+  ) %>%
+    pivot_longer( cols = -"Year", names_to = "Resistance_measurement", values_to = "percent_res")
+
+  (s_pyo_figure <-  s_pyo %>%
+    ggplot() +
+    geom_bar(aes(x = as.character(Year),y = percent_res, fill = Resistance_measurement), stat = "identity", position = "dodge")+
+   labs(y = "Percent of Isolates", x = "", fill = "Method") +
+     scale_fill_manual(values = BELMAP_colourscheme_AMR)+
+      ylim(0,100)+
+     moiras_graph_theme_small()
+     )
+
+```
+
+\FloatBarrier
+
+### 7.4.4 Group B Streptococci {#subparagraph582}
+
+The WHO priority bacterial pathogens list was updated in 2024 to include penicillin resistance in Group B *Streptococcus* (GBS), also known as *S. agalactiae*. All clinical biological laboratories in Belgium are invited to collect and send to the NRC any GBS isolate of human origin associated with an invasive infection, with an emphasis on severe infections in the perinatal period. 
+
+Since 2012, between 175 and 306 invasive isolates confirmed as GBS have been received each year by the NRC and tested for penicillin resistance. All strains tested in this period, as well as strains previously collected since 1995, remain susceptible to penicillin. Penicillin is still the reference antibiotic for the treatment and prophylaxis of GBS infections. In routine clinical practice, penicillin susceptibility testing is used to infer susceptibility to other beta-lactams, including cephalosporins and carbapenems. 
+
+However, a number of strains with reduced susceptibility to penicillin G have been described, initially in Japan and subsequently in other regions worldwide. To correctly identify these strains, the CLSI and EUCAST guidelines recommend always repeating the susceptibility test of any strain that appears to be not susceptible and always having the result confirmed by a reference laboratory.
+
+For this purpose, since 2016, the NRC performs a systematic screening for reduced penicillin susceptibility in GBS for all received strains using the [Kirby Bauer method](https://pubmed.ncbi.nlm.nih.gov/19812274/) with ceftibuten, ceftizoxime and oxacillin disks. In 2019, 2020 and 2021, several strains demonstrated a potential reduced susceptibility to penicillin using this method, while remaining classified as susceptible to penicillin. These strains have been characterized by whole genome-sequencing to look for mutations leading to amino acid substitutions in the penicillin-binding protein (PBP). No mutations have been found for these strains showing a doubtful profile by the Kirby Bauer method with ceftibuten, ceftizoxime and oxacillin disks. So, to date, the GBS NRC did not detect any strain with reduced susceptibility to penicillin circulating in Belgium.
+
+More information is available in the annual [Belgian NRC reports](https://www.sciensano.be/en/nrc-nrl/national-reference-center-nrc-streptococcus-agalactiae).
+
+\FloatBarrier
+
+## 7.5 Other priority pathogens {#paragraph55}
+
+### 7.5.1 *Mycobacterium tuberculosis* {#subparagraph510}
+
+Tuberculosis (TB) is caused by infection with the bacterium
+*Mycobacterium tuberculosis* (Mtb) and predominantly affects the lungs,
+resulting in extensive tissue pathology. While not listed in the
+"Critical/High/Medium" groupings (due to its prioritization in other
+international programs), the WHO does highlight this pathogen as a
+primary priority for international research, citing TB as the number one
+global infectious disease killer, causing [1.23 million deaths and affecting >10 million people per year](https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2025/tb-disease-burden).
+
+Drug-resistant TB is the most common and lethal airborne AMR disease
+worldwide today, responsible for `r paste0("250", "\u00A0", "000")` deaths each year. Of high
+global concern are relapse infections of multidrug-resistant (MDR-TB)
+strains, for which only a limited number of second-line medicines are
+available; these are largely highly toxic and only 52% of patients are
+successfully treated globally. Of MDR-TB cases, 8.5% are extensively
+drug resistant (XDR-TB), with treatment only successful in 1 in 3
+patients. This XDR-TB is a rare type of MDR-TB that is resistant to
+isoniazid and rifampin, plus any fluoroquinolone and at least one of
+linezolid or bedaquiline. In Belgium, annual registers of infections
+with *M. tuberculosis* (TB) are published by [Respiratoire Gezondheid](https://www.respiratoiregezondheid.be/bibliotheek/tuberculoseregister-2024) (formerly the Vlaamse Vereniging voor
+Respiratoire Gezondheidszorg en Tuberculosebestrijding, VRGT) and Fonds
+des Affections Respiratoires (FARES), based on the [mandatory reporting of cases](https://www.fares.be/tuberculose). These publications
+show a non-significant increase in TB to 8.1/`r paste0("100", "\u00A0", "000")` inhabitants in 2024 (compared to 7.4/`r paste0("100", "\u00A0", "000")` in 2023),
+thereby returning to the incidence of the pre-COVID-19 years 2017-2019.
+
+The majority of Belgian TB isolates remain pan-susceptible to
+antibiotics. In 2024, 5.4% (37/687) of the isolates were monoresistant
+to isoniazid and 1.6% were MDR-TB. In the considered period
+(2011-2024), the proportion of drug-resistant strains fluctuated but no increasing or decreasing trend was discerned (Figure 30). 
+
+```{r 5.3.1_Mycobacterium_tuberculosis, fig.dim=c(10,4), fig.cap="**Figure 30** — Overview of AMR in Belgian *Mycobacterium tuberculosis* isolates, indicating the percentage of strains monoresistant against isoniazid and MDR strains (black). Data source: TB registers 2011–2024.**Note y axis scale adjusted 0 - 30% to facilitate pattern visualization**"}
+TB_data <-  graph_data_complete %>%
+  filter(grepl ("M. tuberculosis|M.tuberculosis", Pathogen)) %>%
+arrange(Antibiotic) 
+(TB_graph_EARS <- graph_data_complete %>%
+  filter(grepl ("M. tuberculosis|M.tuberculosis", Pathogen)) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+    #   filter(!(Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+    grepl("MDR",Antibiotic) ~ 5,
+    grepl("Monoresistant isoniazid",Antibiotic) ~ 10)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(TB_data$Antibiotic_label) )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(TB_data$Antibiotic_label))+
+   # facet_grid( Matrix ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2026), breaks = seq(2011,2024,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2025.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()) 
+
+
+
+```
+
+\FloatBarrier
+
+### 7.5.2 *Mycoplasma genitalium* {#subparagraph512}
+
+*Mycoplasma genitalium* causes non-gonococcal non-chlamydial urethritis/cervicitis but is also frequently found in asymptomatic individuals. This microorganism is of increasing concern due to the rapid speed with which it is acquiring resistance to the first- and second-line treatments (i.e., azithromycin and moxifloxacin). The number of *M. genitalium*\-positive samples submitted to the NRC-STI for AMR testing has changed considerably over time. Until 2021, approximately 30–50 samples were analyzed annually. In 2022, the NRC-STI conducted a nationwide surveillance study involving 21 laboratories to estimate the burden of *M. genitalium* AMR in Belgium, resulting in the inclusion of 232 samples. Following this surveillance study, annual submissions remained higher than before 2022, with 84 samples analyzed in 2023, 159 in 2024 and 137 in 2025. The NRC estimated resistance to azithromycin and moxifloxacin by detecting resistance-associated mutations (RAMs) in the 23S rRNA gene and the *parC* gene leading to alteration in ParC position 83/87.
+
+As shown in Figure 31, the presence of RAMs to macrolides and fluoroquinolones remains high, and increased compared to 2024, when lower proportions had been observed. In 2025, 73% of isolates harbored macrolide RAMs, while 46.7% carried RAMs to both antimicrobial classes, representing increases of 30% and 62%, respectively, compared with 2024. This reversal occurred despite the discontinuation of azithromycin as empirical treatment for STIs (see [Section 7.3.5](#subparagraph511)). However, year-to-year trends should be interpreted with caution because of the relatively small and varying number of samples submitted to the NRC-STI and potential changes in the population represented by these samples. Consequently, these routine surveillance data cannot establish whether the observed increase reflects a true increase in resistance at the population level. To obtain a more representative estimate of AMR prevalence and assess temporal changes since 2022, the nationwide surveillance study will be repeated in 2026 and expanded to include additional molecular typing and genomic analyses.
+
+[Current recommendations](https://www.bcfi.be/nl/chapters/12?frag=8000010) for *M. genitalium* management advise an initial 7-day course of doxycycline (200 mg daily) to reduce bacterial load, followed by targeted treatment with azithromycin or moxifloxacin based on macrolide resistance status which is tested by the NRC-STI. Due to the increasing prevalence of resistance to the first- and second-line treatments globally, and the largely asymptomatic presentation of infection, it is not recommended to screen for this microorganism or to treat asymptomatic infections.
+
+```{r 5.4.2_Mycoplasma_genitalum, fig.dim=c(10,4), fig.cap="**Figure 31** — Evolution of macrolide (orange) and macrolide + fluoroquinolone (black) resistance in *Mycoplasma genitalium* isolates sent to the Belgian NRC for resistance typing, between 2016 and 2025. No statistical analysis was performed due to historically limited sample size."}
+
+(M_gen_graph_EARS <- graph_data_complete %>%
+  filter(grepl ("M. genitalium|M.genitalium", Pathogen)) %>%
+   filter(Surveillance == "NRC")%>%
+   #group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+    grepl("Macrolide and Fluoroquinolone", Antibiotic) ~ 10,
+    grepl("Macrolide", Antibiotic) ~ 30)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+#   geom_point(aes(x=2022, y = 55.2), stroke = 2, weight = 2, colour = "#f46d43", shape = 4)+
+#   geom_point(aes(x=2022, y = 21.6), stroke = 2, weight = 2,colour = "#4d4d4d", shape = 4)+
+#    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+#    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme)+
+   # facet_grid( Matrix ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2015,2026), breaks = seq(2016,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+#    geom_richtext(aes(x = 2025.5, y = y_coord,
+#                      label = label,
+#                      fill = Antibiotic), stat = "unique",
+#                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small())
+
+
+
+```
+
+\FloatBarrier
+
+### 7.5.3 *Mycoplasma pneumoniae* {#subparagraph553}
+
+*Mycoplasma pneumoniae* mainly causes mild and self-limiting respiratory tract infections, but can also cause non-pulmonary symptoms including gastrointestinal symptoms (e.g., nausea, vomiting and diarrhea), encephalitis, Guillain-Barré syndrome, cardiac and renal disease. *M. pneumoniae* is endemic, with peaks in infection numbers every 4-7 years, and while individuals of any age can be infected, most cases are reported in young people. As it has no cell wall, *M. pneumoniae* is inherently resistant to antibiotics targeting cell wall synthesis; and macrolides are selected as the first-line treatment. During the COVID-19 pandemic (2020–2021), behavioral changes substantially reduced *M. pneumoniae* transmission, leading to a marked decline in incidence. This was followed by a resurgence in 2023, with increased reports of severe disease and non-pulmonary manifestations. Accordingly, the number of isolates submitted to the NRC increased markedly in 2023 and 2024 (average annual number of samples between 2012 and 2022: 27; 121 isolates in 2023 and 158 in 2024), but declined to 13 isolates in 2025. One of these isolates (7.7%) harbored a macrolide resistance-associated mutation, although this proportion should be interpreted with caution given the limited number of samples analyzed.
+
+
+```{r 5.4.3_Mycoplasma_pneu, fig.cap="**Figure 32** — Evolution of macrolide  resistance in *Mycoplasma pneumoniae* isolates sent to the Belgian NRC for typing. No statistical analysis was performed due to limited sample size. **Note y axis scale for B adjusted 0 - 30% to facilitate pattern visualization**", fig.dim=c(10,4), warning=FALSE}
+
+m_pneudata <- graph_data_complete[graph_data_complete$Pathogen == "M. pneumoniae",] 
+
+(M_pneu_graph_EARS <- m_pneudata %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+    #   filter(!(Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = 5) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    # geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    # geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(m_pneudata$Antibiotic_label) )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(m_pneudata$Antibiotic_label))+
+   # facet_grid( Matrix ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2011,2026), breaks = seq(2012,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+#    geom_richtext(aes(x = 2025.5, y = y_coord,
+#                      label = label,
+#                      fill = Antibiotic), stat = "unique",
+#                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small())
+
+
+
+```
+
+
+\FloatBarrier
+
+### 7.5.4 *Clostridioides difficile* {#subparagraph515}
+
+*Clostridioides difficile* is an anaerobic, spore-forming bacterium which can colonize the intestine of humans and animals. Pathogenic *C. difficile* strains can produce protein toxins (toxin A and/or B, and/or binary toxin) that disrupt the intestinal wall and thereby cause a range of symptoms from mild diarrhea to a severe life-threatening infection, resulting in a high clinical and economic burden.
+
+At the [national level](https://repository.sciensano.be/entities/publication/c46f6cb7-0adf-4566-a511-11e855b1bdea), the total incidence of *C. difficile* infections (CDI) in acute care fluctuated from year to year between 2022 and 2025, ranging from 2.74 to 2.91 cases per `r paste0("10", "\u00A0", "000")` patient-days. In 2025, healthcare-associated CDI (HA-CDI) remains stable at 1.52 per `r paste0("10", "\u00A0", "000")` patient-days, as does the percentage of recurrent CDI (10%). Despite variability across provinces and hospitals, Belgium’s CDI incidence stayed comparable to that of other European countries with robust CDI surveillance.    
+[A recent study](https://www.sciencedirect.com/science/article/pii/S0195670126000721#appsec1) documented a marked decline in the hypervirulent ribotype 027/NAP1/BI in Belgium, with no isolates detected in 2024 and only three identified in 2025. Historically responsible for major outbreaks and associated with high recurrence and mortality rates, this ribotype continues to circulate in several Eastern European countries. Other ribotypes associated with enhanced virulence or epidemic potential have also been detected. RT078 and RT023 were associated with complicated and recurrent CDI, with RT078 ranking as the second most common ribotype in Belgium in 2024. RT181\* circulated sporadically in Belgium during the reporting period [but was recently responsible for an outbreak in Spain](https://academic.oup.com/ofid/article/13/Supplement_1/ofaf695.1219/8421331). In addition, two outbreak-associated ribotypes were detected in Belgium for the first time in 2025: RT955, represented by one isolate, and RT244, represented by two isolates.
+
+Since 2019, antimicrobial susceptibility testing has been performed on a representative sample of isolates submitted to the NRC, focusing on antimicrobials either associated with an increased risk of CDI or used for CDI treatment. In 2025, 215 isolates representing 54 ribotypes circulating in Belgium were tested. All isolates remained susceptible to the antimicrobials currently recommended for CDI treatment, including vancomycin, metronidazole and fidaxomicin. Resistance was highest for clindamycin (97.7%), followed by erythromycin (15.8%), moxifloxacin (10.2%), tetracycline (6.5%), rifampicin (1.9%), and chloramphenicol (0.5%). Compared with 2024, resistance rates remained broadly stable, except for clindamycin resistance, which increased from 91.0% to 97.7%, with only five susceptible isolates among those tested. [RT012, RT126 and RT078, which are among the ribotypes commonly detected in Belgium, showed resistance to multiple antimicrobials, particularly clindamycin, erythromycin, tetracycline and/or moxifloxacin](https://link.springer.com/book/10.1007/978-3-031-42108-2).
+
+Although no vancomycin-resistant isolates were detected, five isolates had a vancomycin MIC of 2 mg/L, corresponding to the upper limit of the susceptible range. These isolates belonged to four ribotypes: RT600, RT029, RT015\* and RT027 with two isolates belonging to RT027. One of the RT027 isolates was sequenced and carried the VanR-Cd T115A substitution, [previously associated with elevated vancomycin MICs in clinical isolates from the United States](https://doi.org/10.1128/spectrum.03777-22). The RT955 isolate had a metronidazole MIC of 2 mg/L, also at the upper limit of the susceptible range, and carried the P*nimB<sup>G</sup>* promoter mutation together with the NimB L155I substitution. [These genetic markers have previously been described in epidemic RT955 isolates exhibiting heme-dependent reduced susceptibility to metronidazole](https://www.eurosurveillance.org/content/10.2807/1560-7917.ES.2025.30.21.2400675). Overall, resistance to most antimicrobials remains relatively limited in Belgium compared with [other European countries, with the notable exception of clindamycin](https://academic.oup.com/jacamr/article/6/4/dlae112/7718472).
+
+
+```{r 5.5.1_Clostridioides_difficile, fig.dim=c(10,4), fig.cap="**Figure 33** — Overview of resistance to moxifloxacin (MOX, light orange) and rifampicin (RIF, light blue)  among *Clostridioides difficile* in Belgium, as recorded by the Belgian NRC from 2019 to 2025. **Note y axis scale for B adjusted 0 - 30% to facilitate pattern visualization.** Data source: Belgian NRC"}
+
+clos_data <- graph_data_complete %>%
+  filter(Pathogen == "C. difficile") %>%
+    filter(Antibiotic %in% c("Rifampicin Resistance",
+                           "Moxifloxacin Resistance")) %>%
+  arrange(Antibiotic)   
+
+
+
+(C.difficile_graph_EARS <- graph_data_complete %>%
+  filter(Pathogen == "C. difficile") %>%
+  filter(Antibiotic %in% c("Rifampicin Resistance","Moxifloxacin Resistance" ))%>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+    #   filter(!(Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     Antibiotic == "Rifampicin Resistance" ~ 5,
+     Antibiotic == "Moxifloxacin Resistance" ~ 25)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(clos_data$Antibiotic_label) )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(clos_data$Antibiotic_label))+
+   # facet_grid( Matrix ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2018,2027.5), breaks = seq(2019,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    # geom_richtext(data = label_data,
+    #               aes(x = 2026, y = y_coord, label = label, fill = Antibiotic),
+    #               stat = "unique",colour = "white", show.legend = FALSE)+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()) 
+
+```
+
+\FloatBarrier
+### 7.5.5 *Helicobacter pylori* {#subparagraph513}
+
+*Helicobacter pylori* is a Gram-negative bacterium that colonizes the
+antrum and corpus of the stomach. It is known to induce chronic
+inflammation of the underlying mucosa (chronic active gastritis) and can
+cause major upper gastrointestinal diseases: gastric and duodenal peptic
+ulcers, gastric cancer and gastric mucosa-associated lymphoid-tissue
+(MALT) lymphoma. The prevalence of *H. pylori* infections varies
+according to geographical regions, as well as between different ethnic,
+social or age groups, and can reach up to 50% in developing countries.
+In a [study](https://hdl.handle.net/20.500.14017/8f3c10d6-04c4-4e4b-b7cc-28dc4043f337) in 2011, a sample of Belgian asymptomatic children and young
+adults was tested for *H. pylori* with an overall prevalence of 11% recorded, with a strong correlation between *H. pylori* presence and country of birth.
+
+The [Maastricht IV/Florence Consensus report](https://doi.org/10.1136/gutjnl-2022-327745 ) for management of *H. pylori* advised that therapy should preferentially be guided by individual AST where available. When AST is not feasible, empirical treatment should be selected according to regional clarithromycin resistance rates (15% resistance rate considered as the threshold).
+The NRC of *H. pylori* reported stable primary resistance (no
+exposure to previous *H. pylori* eradication treatment) rates to
+clarithromycin around 20% (Figure 34) among *H. pylori* (more than 700
+isolates per year) detected in samples collected from 27
+hospital-based endoscopic units, distributed across Wallonia (n = 16), Flanders (n = 10), and Brussels (n = 1).
+
+In 2018, a prospective multicenter, multinational European study
+investigated the proportion of primary antibiotic resistance cases of
+*H. pylori* and correlated data collected in 2008--2017 with the
+antibiotic consumption in the community from [18 European countries](https://doi.org/10.1136/gutjnl-2021-324032). The mean *H. pylori* CLA-R rate was 21.4% overall (17.4% in Belgium) and was
+significantly higher in Central/Western/Southern than in the Northern
+European countries (p\<0.03). A significant association was found
+between *H. pylori* CLA-R and consumption of macrolides in the community
+(p=0.0003). Based on currently moderate resistance rates to clarithromycin
+and to levofloxacin (both above 15%), *H. pylori* standard triple
+therapy regimens including one of these two antibiotics should not be
+prescribed without susceptibility testing.
+
+\FloatBarrier   
+
+```{r 5.5.1_Helicobacter_pylori, fig.dim=c(10,4), fig.cap="**Figure 34** — Evolution of clarithromycin (CLA) resistance in *Helicobacter pylori* isolates send to the Belgian NRC for typing, between 2016 and 2025. **Note y axis scale for B adjusted 0 - 30% to facilitate pattern visualization**"}
+ hpydata <- graph_data_complete[graph_data_complete$Pathogen == "H. pylori",]
+  
+(H_pylori_graph_EARS <- graph_data_complete %>%
+  filter(Pathogen == "H. pylori") %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+    #   filter(!(Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = 10) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(hpydata$Antibiotic_label) )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, labels = unique(hpydata$Antibiotic_label))+
+   # facet_grid( Matrix ~ Antibiotic)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2015,2027), breaks = seq(2016,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance")&
+    moiras_graph_theme_small()) 
+
+
+
+
+```
+
+
+\FloatBarrier
+
+
+
+## 7.6 Priority Fungal Pathogens {#paragraph56}
+
+### 7.6.1 *Aspergillus fumigatus* {#paragraph517}
+
+*Aspergillus fumigatus* is an environmental, globally distributed mold that can cause a variety of diseases that vary in severity and clinical presentation, affecting diverse populations, from patients with asthma to immunocompromised patients. In the latter patient population, invasive aspergillosis is an important cause of morbidity and mortality, causing >`r paste0("200", "\u00A0", "000")` infections annually worldwide. Risk factors for invasive fungal infections have evolved over time, with, for instance, a significant association between *A. fumigatus* infection and the viral infections influenza and COVID-19, especially for patients in Intensive Care Units.
+
+Resistance to triazole antifungals (posaconazole, voriconazole, isavuconazole and itraconazole) in *A. fumigatus* is emerging and is becoming a worldwide concern. A person can develop a triazole-resistant infection after prolonged antifungal therapy or by inhalation of resistant spores. The most commonly reported mechanisms associated with antifungal resistance in *A. fumigatus* are mutations in the *cyp51A* gene. Since 2016, all *A. fumigatus* complex isolates are screened for triazole-resistance at the NRC. A fluctuating, increasing trend was observed (Figure 35), with an overall triazole-resistance prevalence of 8.1% in 2025. This prevalence was calculated at the isolate level, without deduplication of multiple isolates from the same patient. The majority of these resistant isolates displayed resistance to all triazole antifungals tested. [The reported prevalence of triazole-resistance worldwide in *A. fumigatus* varies between 0.6% and 36.3%.](https://pubmed.ncbi.nlm.nih.gov/40341104/) In 2011-2012, [a multicenter cohort study](https://pubmed.ncbi.nlm.nih.gov/25987612/) on triazole resistance among patients with *Aspergillus* disease in Belgium was published, showing a rate of 4.6% for invasive aspergillosis. Recently, a new national surveillance effort was conducted in 2022-2023, including isolates from around 300 patients suffering from invasive *Aspergillus* infections collected in hospitals across the entire country. The triazole resistance rate for *Aspergillus fumigatus* had doubled within the 10 years between studies, from 4.6% in 2011 to 9.7% in 2023. Over 85% of resistant isolates showed resistance to all four tested azoles, with strong regional differences between the Flemish provinces observed; [read more in Eurosurveillance](https://pmc.ncbi.nlm.nih.gov/articles/PMC12066980/).
+
+```{r 5.6.2_Aspergillus_fumigatus, fig.dim=c(10,4), fig.cap="**Figure 35** — Overview of resistance to the azole class among *Aspergillus fumigatus* species complex in Belgium, as recorded by the Belgian NRC between A) 2011- 2016 and B) 2017 - 2025. Prior to 2017, no systematic screening of triazole-resistance was in place, available data are shown but not included in trend analysis due to small sample sizes and potential bias in sampling. **Note y axis scale for B adjusted 0 - 30% to facilitate pattern visualization.** ", warning=FALSE}
+
+
+Asperg_graph_EARS1 <- graph_data_complete %>%
+  filter(Pathogen == "A. fumigatus",
+         Year < 2017) %>%
+  # mutate(y_coord = 10) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", show.legend = TRUE)+
+   # geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+   # geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+  # geom_vline(aes(xintercept=2015.5), colour = "red", size = 1)+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, guide = "none")+
+   # facet_grid(  ~ Pathogen)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2017), breaks = seq(2011,2016,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+   # geom_richtext(aes(x = 2025.5, y = y_coord,
+    #                  label = label,
+     #                 fill = Antibiotic), stat = "unique",
+     #                 colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance", fill ="Antifungal")&
+    moiras_graph_theme_small()&
+   theme(legend.position = "none")
+
+
+
+Asperg_graph_EARS2 <- graph_data_complete %>%
+  filter(Pathogen == "A. fumigatus",
+         Year > 2016) %>%
+   mutate(y_coord = 10) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge", show.legend = TRUE)+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), 
+                alpha = 0.25, show.legend = FALSE)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+ #  geom_vline(aes(xintercept=2015.5), colour = "red", size = 1)+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme )+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, guide = "none")+
+   # facet_grid(  ~ Pathogen)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2016,2027), breaks = seq(2017,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    labs(x="", y= "% Resistance", fill ="Antifungal")&
+    moiras_graph_theme_small()&
+   theme(strip.text = element_text(face = "italic"))
+
+
+(Asperg_graph_EARS1 + Asperg_graph_EARS2) +
+  plot_layout(widths = c(6, 9), guides = "collect") &
+  theme(
+    legend.position = "top",
+    legend.direction = "horizontal"
+  )
+
+```
+
+\FloatBarrier
+
+### 7.6.2 *Candida* spp. {#subparagraph516}
+
+Over 200 *Candida* species have been identified, with both *C. albicans* and *C. glabrata* (*Nakaseomyces glabratus*) being ubiquitous commensals of the human skin, oral cavity and gastrointestinal tract. However, they are also the two most common pathogenic yeasts. Under certain predisposing factors, they can cause superficial and invasive infections, associated with high morbidity and mortality, being responsible for >60% of all systemic candidiasis. In Belgium, *C. albicans* and *C. glabrata* were identified in 3% and 2%, respectively, of [HABSIs in 2024](https://repository.sciensano.be/items/5b8092f0-0708-454b-afdc-4bdbaf1b6a36), making them the most frequently reported fungal pathogens in this surveillance system. Moreover, candidemia was estimated to cause over 500 cases and 200 deaths annually in Belgium.
+
+While *C. albicans* is considered to be susceptible to all antifungals and resistance is rarely reported, *C. glabrata* always displays decreased susceptibility to fluconazole and, most worryingly, an emerging resistance to echinocandins. Based on data of the NRC between 2011 and 2025, antifungal resistance of *C. albicans* to fluconazole has further increased, but remains relatively low (6.7% in 2025, Figure 36), and lower than internationally reported data (7–12%). Antifungal resistance is more concerning for *C. glabrata*, with 20.3% of strains received at the Belgian NRC in 2025 confirmed to be resistant to fluconazole. However, this data is characterized by large fluctuations in prevalence over time, possibly influenced by sample sizes (ranging from 68 to 332 samples per year, Figure 36). Internationally, levels of resistance up to 36% have been reported, remaining fairly constant over the last years. By contrast, echinocandins, the preferred treatment for *C. glabrata*, are currently faced with emerging resistance worldwide. Data of the NRC show oscillating prevalence of resistance to anidulafungin, with a decrease observed between 2024-2025 (0.7% in 2025), thereby reversing the four consecutive annual increases from 2021-2024.
+
+*Candida parapsilosis* is another commensal yeast of humans and animals with pathogenic potential and has emerged as an important cause of candidemia, particularly in critically ill and immunocompromised patients. Since 2018, increasing numbers of fluconazole-resistant isolates and healthcare-associated outbreaks [have been reported worldwide](https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(23)00067-8/fulltext), warranting close surveillance. In Belgium, annual sample sizes were limited (13–67 isolates), precluding formal trend analysis. Nevertheless, fluconazole resistance fluctuated over time, peaking at 22.4% in 2023 before declining to 8.3% in 2025 (4/48 isolates), thereby returning to levels below 10%.
+
+\FloatBarrier
+
+```{r 5.6.1_Candida_spp., fig.dim=c(10,7), fig.cap="**Figure 36** — Overview of resistance to fluconazole and the echinocandin anidulafungin among *Candida albicans*, *Candida glabrata* (*Nakaseomyces glabratus*), and *Candida parapsilosis* in Belgium, as recorded by the Belgian NRC between 2011 and 2025. **Note y axis scale for B adjusted 0 - 30% to facilitate pattern visualization.**", warning=FALSE}
+
+Candida_parap_graph <-  graph_data_complete %>%
+  filter(Pathogen == "C. parapsilosis",
+         is.na(Percent_resistant_predict))%>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+    #   filter(!(Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     grepl("Anidulafungine",Antibiotic) ~ 10,
+     grepl("Fluconazole",Antibiotic) ~ 25)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme, guide = "none")+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, guide = "none")+
+    facet_grid(  ~ Pathogen)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance", fill ="Antifungal")+
+    moiras_graph_theme_small()+
+        theme(strip.text = element_text(face="italic", family = "sans"),
+              axis.text.x = element_text(size=12))
+
+Candida_graph_EARS <- graph_data_complete %>%
+  filter(grepl ("C. albicans|C. glabrata", Pathogen)) %>%
+   # # filter(!(Antibiotic == "Colistin")) %>%
+    #   filter(!(Surveillance == "NSIH-AMR")) %>%
+    #filter(!(Matrix == "Urine")) %>%
+ #  group_by(Antibiotic) %>%
+   mutate(y_coord = case_when(
+     grepl("Anidulafungine",Antibiotic) ~ 10,
+     grepl("Fluconazole",Antibiotic) ~ 25)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme)+
+    scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme, guide = "none")+
+    facet_grid(  ~ Pathogen)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,30), breaks = seq(0,30,15))+
+    geom_richtext(aes(x = 2026, y = y_coord,
+                      label = label,
+                      fill = Antibiotic), stat = "unique",
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(x="", y= "% Resistance", fill ="Antifungal")+
+    moiras_graph_theme_small()+
+  theme(strip.text.x = element_text(face="italic", family = "sans"),
+        axis.text.x = element_text(size=12))
+(Candida_graph_EARS + Candida_parap_graph)+
+  plot_layout(widths = c(10, 5), guides = "collect") &
+  theme(
+    legend.position = "top",
+    legend.direction = "horizontal",
+    strip.text = element_text(face = "italic", family = "sans"),
+    axis.text.x = element_text(size = 12)
+  )
+
+```
+
+\FloatBarrier
+
+*Candida auris* is an emerging MDR fungal pathogen that has caused outbreaks of invasive healthcare-associated infections worldwide. It is a yeast that has the ability to persistently colonize the skin and medical surfaces, making it highly transmissible. Outbreaks are frequently associated with high mortality, and, due to its multidrug resistant nature, very few treatment options remain. In Belgium, 22 cases have been confirmed by the NRC for mycosis between 2016 and 2025, with six new cases in 2025. All six isolates were characterized by resistance to fluconazole, while no resistance to amphotericin B or echinocandins was observed for the year 2025.
+
+\FloatBarrier
+
+## 7.7 Recent research highlights {#paragraph57}
+
+### Prevalence of Multidrug-Resistant Organism Carriage in Belgian Nursing Home Residents: MDRO NH 2024-2025 {#subparagraph571}
+
+[Vilain et al. (2026) *Sciensano Report*](https://hdl.handle.net/20.500.14493/13080)\
+
+Antimicrobial resistance (AMR) remains a major public health concern in nursing homes (NHs), where residents are particularly vulnerable due to advanced age, frailty, healthcare exposure, and antibiotic use. Belgium has conducted nationwide surveys of multidrug-resistant organisms (MDROs) in NHs since 2005. The fourth national survey, conducted in 2024–2025, aimed to determine the prevalence and determinants of carriage of methicillin-resistant *Staphylococcus aureus* (MRSA), extended-spectrum beta-lactamase-producing Enterobacterales (ESBL-E), carbapenemase-producing Enterobacterales (CPE), and vancomycin-resistant enterococci (VRE), assess changes over time, and evaluate wastewater surveillance as a complementary approach for monitoring ESBL-E and CPE.  
+NHs were selected through systematic sampling of the national register, complemented by targeted recruitment due to participation difficulties. Twenty-four NHs participated, and `r paste0("1", "\u00A0", "009")` residents were included, with up to 51 residents per NH systematically selected and reserve residents available to replace non-participants. Standardized microbiological methods included pooled nasal, throat, and perineal swabs for MRSA and rectal swabs for ESBL-E, CPE, and VRE. Isolates underwent molecular characterization, including resistance determinants and multi-locus sequence typing (MLST). Resident questionnaires collected demographic, clinical, functional, healthcare exposure, and antibiotic-use data.  
+In 11 NHs (12 sampling sites), wastewater surveillance specifically targeted ESBL-E and CPE. Twenty-four-hour composite samples were collected and analyzed for resistant Enterobacterales, resistance determinants, and sequence types. The focus on ESBL-E and CPE reflected their intestinal origin and suitability for detection through fecal shedding. Wastewater findings were compared with resident screening results to assess their potential for facility-level AMR surveillance.  
+MRSA carriage was 2.9%, ESBL-E 14.0%, CPE 0.8%, and VRE was not detected. MRSA prevalence declined markedly from 19.5% in 2005 to 2.9% in 2024–2025, whereas ESBL-E increased from 7.1% in 2011 to 14.0%. Molecular analyses showed limited MRSA clonal diversity, consistent with occasional transmission and repeated introductions. ESBL-E were genetically diverse, predominantly *Escherichia coli* carrying CTX-M-15 or CTX-M-27, with globally disseminated lineages such as ST131 and ST69. CPE isolates were sporadic, although one probable local transmission event involving VIM-1-producing *Klebsiella pneumoniae* was identified. Determinants of ESBL-E carriage increasingly reflected resident vulnerability, including impaired mobility, urinary incontinence, and pressure sores.    
+Wastewater captured several epidemiological features also identified through resident screening, including CTX-M-15 and high-risk clones such as *E. coli* ST131 and *K. pneumoniae* ST307, while also revealing a broader resistance spectrum. Concordance with resident screening was incomplete, particularly for CPE: VIM-1 was detected in wastewater from one NH but not in isolates from screened residents, while OXA-48 was detected in wastewater and in isolates from residents of another NH, but in different bacterial species. These findings highlight the complementary value of wastewater surveillance in detecting resistance determinants and bacterial reservoirs that may be missed by resident screening. However, wastewater cannot provide quantitative estimates of resistance prevalence among residents, as it integrates contributions from residents, staff, visitors, and environmental sources. Practical challenges included variable flow, dilution, and sampling-site constraints; 24-hour composite sampling was found to be the most practical approach.  
+Overall, ESBL-E now represent the dominant AMR burden in Belgian NHs, while MRSA has declined substantially. Sustained infection prevention and control, antimicrobial stewardship, and integrated resident- and wastewater-based surveillance are needed to monitor evolving AMR patterns.  
+
+![**Figure 37** - Prevalence of MDRO carriage in Belgian nursing homes.
+Note: MDRO = multidrug-resistant organisms; MRSA = methicillin-resistant *Staphylococcus aureus*; ESBLE = extended-spectrum beta-lactamase-producing Enterobacterales; CPE = carbapenemase-producing Enterobacterales; VRE = vancomycin-resistant enterococci. Trends show the prevalence of MDRO carriage in Belgian nursing homes (NHs) from 2005 to 2024/2025. Although the methodology was comparable across surveys, the number of participating NHs and residents varied between surveys, which should be considered when interpreting trends.](www/BELMAP_MDRO_NH_2026.png)
+
+\FloatBarrier
+
+\newpage

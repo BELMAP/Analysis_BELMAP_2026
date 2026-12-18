@@ -1,0 +1,59 @@
+Year,Measurement,Value,Unit,Sector,kg.active.product,tonnes.of.biomass,Category,Year_simple,icon,signif,icon_weight,signif_weight
+,,,,,,,,,,,,
+2012,Total,141.5475992,mg/kg biomass,Human - Ambulatory,97274.71818,687222.6636,Human - Ambulatory_Total,0,downward_arrow,**,downward_arrow,*
+2013,Total,127.0694418,mg/kg biomass,Human - Ambulatory,87814.14676,691072.106,Human - Ambulatory_Total,1,downward_arrow,**,downward_arrow,*
+2014,Total,125.9141321,mg/kg biomass,Human - Ambulatory,87348.22908,693712.6728,Human - Ambulatory_Total,2,downward_arrow,**,downward_arrow,*
+2015,Total,128.1451215,mg/kg biomass,Human - Ambulatory,89350.42031,697259.6323,Human - Ambulatory_Total,3,downward_arrow,**,downward_arrow,*
+2016,Total,127.6160202,mg/kg biomass,Human - Ambulatory,89590.68272,702033.1974,Human - Ambulatory_Total,4,downward_arrow,**,downward_arrow,*
+2017,Total,120.9385831,mg/kg biomass,Human - Ambulatory,85236.01094,704787.577,Human - Ambulatory_Total,5,downward_arrow,**,downward_arrow,*
+2018,Total,120.7571796,mg/kg biomass,Human - Ambulatory,85507.04383,708090.7663,Human - Ambulatory_Total,6,downward_arrow,**,downward_arrow,*
+2019,Total,115.5250068,mg/kg biomass,Human - Ambulatory,82268.54561,712127.5983,Human - Ambulatory_Total,7,downward_arrow,**,downward_arrow,*
+2020,Total,86.2315854,mg/kg biomass,Human - Ambulatory,61823.95722,716952.5753,Human - Ambulatory_Total,8,downward_arrow,**,downward_arrow,*
+2021,Total,91.31789947,mg/kg biomass,Human - Ambulatory,65727.54765,719766.3113,Human - Ambulatory_Total,9,downward_arrow,**,downward_arrow,*
+2022,Total,112.124133,mg/kg biomass,Human - Ambulatory,81217.4397,724352.8896,Human - Ambulatory_Total,10,downward_arrow,**,downward_arrow,*
+2023,Total,114.6922767,mg/kg biomass,Human - Ambulatory,84052.83551,732855.2363,Human - Ambulatory_Total,11,downward_arrow,**,downward_arrow,*
+2024,Total,111.8026438,mg/kg biomass,Human - Ambulatory,82587.35301,738688.7306,Human - Ambulatory_Total,12,downward_arrow,**,downward_arrow,*
+2025,Total,101.4089284,mg/kg biomass,Human - Ambulatory,75450.13983,744018.7072,Human - Ambulatory_Total,13,downward_arrow,**,downward_arrow,*
+2012,Total,25.66746045,mg/kg biomass,Human - Hospital,17639.26054,687222.6636,Human - Hospital_Total,0,equals,,upward_arrow,**
+2013,Total,25.14719627,mg/kg biomass,Human - Hospital,17378.52588,691072.106,Human - Hospital_Total,1,equals,,upward_arrow,**
+2014,Total,25.36685336,mg/kg biomass,Human - Hospital,17597.30764,693712.6728,Human - Hospital_Total,2,equals,,upward_arrow,**
+2015,Total,25.94507715,mg/kg biomass,Human - Hospital,18090.45495,697259.6323,Human - Hospital_Total,3,equals,,upward_arrow,**
+2016,Total,25.97378141,mg/kg biomass,Human - Hospital,18234.45681,702033.1974,Human - Hospital_Total,4,equals,,upward_arrow,**
+2017,Total,25.93286984,mg/kg biomass,Human - Hospital,18277.1645,704787.577,Human - Hospital_Total,5,equals,,upward_arrow,**
+2018,Total,26.38054935,mg/kg biomass,Human - Hospital,18679.82341,708090.7663,Human - Hospital_Total,6,equals,,upward_arrow,**
+2019,Total,25.85549972,mg/kg biomass,Human - Hospital,18412.41492,712127.5983,Human - Hospital_Total,7,equals,,upward_arrow,**
+2020,Total,23.962354,mg/kg biomass,Human - Hospital,17179.87141,716952.5753,Human - Hospital_Total,8,equals,,upward_arrow,**
+2021,Total,24.82422718,mg/kg biomass,Human - Hospital,17867.64243,719766.3113,Human - Hospital_Total,9,equals,,upward_arrow,**
+2022,Total,25.58751011,mg/kg biomass,Human - Hospital,18534.38689,724352.8896,Human - Hospital_Total,10,equals,,upward_arrow,**
+2023,Total,26.19141514,mg/kg biomass,Human - Hospital,19194.51573,732855.2363,Human - Hospital_Total,11,equals,,upward_arrow,**
+2024,Total,26.10178834,mg/kg biomass,Human - Hospital,19281.0969,738688.7306,Human - Hospital_Total,12,equals,,upward_arrow,**
+2025,Total,25.27096368,mg/kg biomass,Human - Hospital,18802.06973,744018.7072,Human - Hospital_Total,13,equals,,upward_arrow,**
+2012,Total,167.2150597,mg/kg biomass,Human,114913.9787,687222.6636,Human_Total,0,downward_arrow,**,downward_arrow,**
+2013,Total,152.2166381,mg/kg biomass,Human,105192.6726,691072.106,Human_Total,1,downward_arrow,**,downward_arrow,**
+2014,Total,151.2809854,mg/kg biomass,Human,104945.5367,693712.6728,Human_Total,2,downward_arrow,**,downward_arrow,**
+2015,Total,154.0901987,mg/kg biomass,Human,107440.8753,697259.6323,Human_Total,3,downward_arrow,**,downward_arrow,**
+2016,Total,153.5898016,mg/kg biomass,Human,107825.1395,702033.1974,Human_Total,4,downward_arrow,**,downward_arrow,**
+2017,Total,146.8714529,mg/kg biomass,Human,103513.1754,704787.577,Human_Total,5,downward_arrow,**,downward_arrow,**
+2018,Total,147.1377289,mg/kg biomass,Human,104186.8672,708090.7663,Human_Total,6,downward_arrow,**,downward_arrow,**
+2019,Total,141.3805065,mg/kg biomass,Human,100680.9605,712127.5983,Human_Total,7,downward_arrow,**,downward_arrow,**
+2020,Total,110.1939394,mg/kg biomass,Human,79003.82862,716952.5753,Human_Total,8,downward_arrow,**,downward_arrow,**
+2021,Total,116.1421266,mg/kg biomass,Human,83595.19008,719766.3113,Human_Total,9,downward_arrow,**,downward_arrow,**
+2022,Total,137.7116431,mg/kg biomass,Human,99751.82658,724352.8896,Human_Total,10,downward_arrow,**,downward_arrow,**
+2023,Total,140.8836918,mg/kg biomass,Human,103247.3512,732855.2363,Human_Total,11,downward_arrow,**,downward_arrow,**
+2024,Total,137.9044321,mg/kg biomass,Human,101868.4499,738688.7306,Human_Total,12,downward_arrow,**,downward_arrow,**
+2025,Total,126.6798921,mg/kg biomass,Human,94252.20956,744018.7072,Human_Total,13,downward_arrow,**,downward_arrow,**
+2011,Total,146.5,mg/kg biomass,Veterinary,298654.021,2038594,Veterinary_Total,0,downward_arrow,***,downward_arrow,***
+2012,Total,136.5,mg/kg biomass,Veterinary,277916.457,2036018,Veterinary_Total,1,downward_arrow,***,downward_arrow,***
+2013,Total,127.9,mg/kg biomass,Veterinary,259505.9025,2028975,Veterinary_Total,2,downward_arrow,***,downward_arrow,***
+2014,Total,129.4,mg/kg biomass,Veterinary,268035.925,2071375,Veterinary_Total,3,downward_arrow,***,downward_arrow,***
+2015,Total,123.2,mg/kg biomass,Veterinary,260227.968,2112240,Veterinary_Total,4,downward_arrow,***,downward_arrow,***
+2016,Total,117.3,mg/kg biomass,Veterinary,242583.438,2068060,Veterinary_Total,5,downward_arrow,***,downward_arrow,***
+2017,Total,108.5,mg/kg biomass,Veterinary,222674.55,2052300,Veterinary_Total,6,downward_arrow,***,downward_arrow,***
+2018,Total,94.8,mg/kg biomass,Veterinary,197917.1832,2087734,Veterinary_Total,7,downward_arrow,***,downward_arrow,***
+2019,Total,87.3,mg/kg biomass,Veterinary,176561.4564,2022468,Veterinary_Total,8,downward_arrow,***,downward_arrow,***
+2020,Total,87.8,mg/kg biomass,Veterinary,182098.3414,2074013,Veterinary_Total,9,downward_arrow,***,downward_arrow,***
+2021,Total,81.2,mg/kg biomass,Veterinary,171650.304,2113920,Veterinary_Total,10,downward_arrow,***,downward_arrow,***
+2022,Total,70.3,mg/kg biomass,Veterinary,140158.9378,1993726,Veterinary_Total,11,downward_arrow,***,downward_arrow,***
+2023,Total,55.2,mg/kg biomass,Veterinary,103117.9608,1868079,Veterinary_Total,12,downward_arrow,***,downward_arrow,***
+2024,Total,59,mg/kg biomass,Veterinary,117545.8695,1994218,Veterinary_Total,13,downward_arrow,***,downward_arrow,***
+2025,Total,51.4,mg/kg biomass,Veterinary,102500,1992962,Veterinary_Total,14,downward_arrow,***,downward_arrow,***

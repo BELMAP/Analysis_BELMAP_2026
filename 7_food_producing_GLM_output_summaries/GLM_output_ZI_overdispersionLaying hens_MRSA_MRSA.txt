@@ -1,0 +1,144 @@
+[1] "checking ZI GLM analysis of Laying hens_MRSA_MRSA"
+[1] "underdisperal model summary"
+$DF
+              Estimate     SE  z-value   p-value
+X:(Intercept)  -5.8584 0.5590 -10.4801 1.066e-25
+X:Year_simple   0.0668 0.0781   0.8562    0.3919
+S:(Intercept)  -2.0707 2.3689  -0.8741    0.3821
+
+$DF.lambda
+NULL
+
+$DF.nu
+   Estimate     SE
+nu   0.1261 0.2987
+
+$n
+[1] 5
+
+$loglik
+[1] -6.956924
+
+$aic
+[1] 19.91385
+
+$bic
+[1] 18.74216
+
+$optim.method
+[1] "L-BFGS-B"
+
+$opt.message
+[1] "CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH"
+
+$opt.convergence
+[1] 0
+
+$elapsed.sec
+[1] 0.04727197
+
+[1] "compare underdisperal model"
+$teststat
+[1] 2.957283
+
+$pvalue
+[1] 0.08549151
+
+$df
+[1] 1
+
+$teststat
+[1] 2.957283
+
+$pvalue
+[1] 0.08549151
+
+$df
+[1] 1
+
+$teststat
+[1] 2.957283
+
+$pvalue
+[1] 0.08549151
+
+$df
+[1] 1
+
+[1] "Output from ZI NB model"
+
+Call:
+zeroinfl(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)) | Year_simple, data = dataset_analysis, 
+    dist = "negbin", link = "logit")
+
+Pearson residuals:
+     Min       1Q   Median       3Q      Max 
+-0.35849 -0.25365 -0.10282 -0.00193  0.28183 
+
+Count model coefficients (negbin with log link):
+            Estimate Std. Error z value Pr(>|z|)   
+(Intercept)  -2.8154     0.8853  -3.180  0.00147 **
+Year_simple  -0.2854     0.2050  -1.392  0.16395   
+Log(theta)   13.1482   353.5341   0.037  0.97033   
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)   12.443    503.391   0.025    0.980
+Year_simple   -8.839    414.932  -0.021    0.983
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta = 513065.2669 
+Number of iterations in BFGS optimization: 72 
+Log-likelihood: -3.56 on 5 Df
+[1] "Output from ZI Poisson model"
+
+Call:
+zeroinfl(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)) | Year_simple, data = dataset_analysis, 
+    dist = "poisson", link = "logit")
+
+Pearson residuals:
+      Min        1Q    Median        3Q       Max 
+-0.358491 -0.253656 -0.102819 -0.006935  0.281826 
+
+Count model coefficients (poisson with log link):
+            Estimate Std. Error z value Pr(>|z|)   
+(Intercept)  -2.8154     0.8853  -3.180  0.00147 **
+Year_simple  -0.2854     0.2050  -1.392  0.16395   
+
+Zero-inflation model coefficients (binomial with logit link):
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)    9.884    140.086   0.071    0.944
+Year_simple   -9.609   4324.914  -0.002    0.998
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Number of iterations in BFGS optimization: 37 
+Log-likelihood: -3.56 on 4 Df
+[1] "AIC of ZI NB model 17.1208214302518"
+[1] "AIC of ZI Poisson model 15.1208969521574"
+[1] "Vuong Test NB vs ZI NB model   "
+NULL
+[1] "Vuong Test Poisson vs ZI Poisson model   "
+NULL
+[1] "LR Test ZI Poisson vs NB model   "
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   4 -3.5604                    
+2   5 -3.5604  1 1e-04     0.9931
+[1] "LR Test ZI NB vs ZI Poisson model   "
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   5 -3.5604                    
+2   4 -3.5604 -1 1e-04     0.9931
+[1] "All models give no significant changes -- no model change has been performed"

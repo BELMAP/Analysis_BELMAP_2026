@@ -1,0 +1,238 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{\includegraphics[width=6in,height=\textheight,keepaspectratio]{4_Intersectoral_AMC_revised_files/BELMAP-logo.png}}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{5. Intersectoral Comparisons of Antimicrobial Consumption}
+\author{}
+\date{\vspace{-2.5em}Last compiled on August 19, 2026}
+
+\begin{document}
+\maketitle
+
+\newpage
+
+\section{5. Intersectoral antimicrobial
+consumption}\label{intersectoral-antimicrobial-consumption}
+
+\textbf{Contents}
+
+5.1 \hyperref[paragraph48]{Methodology}\\
+5.2 \hyperref[paragraph49]{Total consumption}\\
+5.3 \hyperref[paragraph410]{Consumption by class}
+
+The BELMAP report is grounded in the ``One Health'' concept, which
+underscores the importance of intersectoral exchanges and cooperation to
+effectively tackle antimicrobial resistance (AMR). Comparing
+antimicrobial consumption across human and veterinary sectors poses
+challenges due to differing metrics. In this chapter, we use two common
+metrics - antibiotic consumption (mg) per estimated biomass(kg) and
+tonnes of active product - to facilitate discussions on AMC across both
+sectors.
+
+\subsection{5.1 Methodology}\label{paragraph48}
+
+In order to enable comparisons with previous European reports, our
+calculations follow the methodology used in the
+\href{https://data.europa.eu/doi/10.2900/056892}{JIACRA reports}, with
+slight modifications in the selection of veterinary medicines included
+in the total consumption analysis - here adapted to be aligned with the
+BelVet-SAC reporting of the sales data. The rationale behind the
+selection of antimicrobial classes for further analysis can be found in
+Table 3 of the JIACRA III report.
+
+Human consumption data for Belgium, stratified by sector (community and
+hospital) were retrieved from the TESSy database, hosted by ECDC, in
+September 2025. These data, which contain information on reimbursed AMC
+sources from the National Institute for Health and Disability Insurance
+(NIHDI), were converted into mg of active substance following the JIACRA
+methodology. In short, the TESSy database reports AMC at the substance
+level (ATC codes, 5\textsuperscript{th} ATC group level) including
+information on the route of administration (e.g.~oral, parenteral,
+inhalation) expressed in defined daily doses (DDD) as defined by the WHO
+Collaborating Centre for Drug Statistics Methodology (WHO CC). We
+included consumption of antimicrobials from ATC group J01,
+antibacterials for systemic use, reported from 2012 to 2024 in Belgium,
+using the 2023 ATC/DDD index from the WHO CC. The latest ATC/DDD index
+is available at \url{http://www.whocc.no/atc_ddd_index} and contains all
+valid ATC codes and corresponding DDDs. As the database includes
+information on product strength, the mass of active product can be
+calculated based on the DDD consumed. This data was then aggregated by
+antimicrobial class.
+
+Annual human biomass in Belgium was estimated based on demographic data
+(population count by age and gender, from
+\href{https://ec.europa.eu/eurostat/cache/metadata/en/demo_pop_esms.html}{Eurostat})combined
+with body mass estimates by age and gender (from the European Food
+Safety Agency in their report
+\href{https://www.efsa.europa.eu/en/efsajournal/pub/2579}{`Guidance on
+selected default values to be used by the EFSA Scientific Committee,
+Scientific Panels and Units in the absence of actual measured data'}).
+
+Data on antimicrobial sales in animals, already expressed in mg/kg
+biomass, were obtained from the
+\href{https://www.fagg-afmps.be/nl/DIERGENEESKUNDIG_gebruik/geneesmiddelen/geneesmiddelen/goed_gebruik/Antibiotica_0}{BelVet-SAC
+reports} and Chapter 4 of this report.
+
+\subsection{5.2 Total Consumption}\label{paragraph49}
+
+In 2024, 17\% more antibiotics were consumed in the veterinary sector
+compared to the human sector (117 tonnes vs 100 tonnes), based on sales
+and reimbursement data respectively. This follows an increase in
+veterinary consumption, after 2023 was the first year that the
+veterinary sector did not consume a larger total volume (in tonnes) than
+the human sector (Figure 10A) and does coincide with a 7\% increase in
+the estimated biomass of the domesticated animal population from 1,868
+thousand tonnes in 2023 to 2,002 thousand tonnes in 2024. At the same
+time, the estimated human population biomass increased to 739 thousand
+tonnes (733 thousand tonnes in 2023).
+
+Figure 10B shows the population-weighted comparison of AMC in humans --
+considering both the community and hospital sectors- and animals,
+expressed in mg per kg of estimated biomass for the years 2012-2024.
+Significant reductions in total AMC (expressed in mg/kg estimated
+biomass) are observed over time both in humans and animals. The
+consumption in humans and animals within years also correlates
+(Spearman's rank correlation coefficient, rho = 0.81, p = 0.001),
+suggesting that antimicrobial stewardship efforts have effectively led
+to reductions in AMC in both sectors at similar time points. However,
+from 2021 onwards, human consumption began to increase, primarily driven
+by a rise in the community sector, while veterinary consumption
+continued to decrease until 2023 before increasing.
+
+These overall reductions in human and veterinary consumption align with
+patterns observed in Europe as reported in the
+\href{https://data.europa.eu/doi/10.2900/056892}{JIACRA report}.
+However, there are notable deviations in the Belgian data when compared
+with the European data. Firstly, Europe-wide reports indicate that 2016
+was the first year when average population-weighted consumption (mg/kg
+estimated biomass) in human medicine exceeded that of animals; in
+Belgium, this pattern has been consistent throughout the surveillance
+period. Secondly, while European reports stated hospital consumption
+comprises on average 10\% of total consumption, Belgian hospitals
+accounted for 20\% of human AMC in 2024. Furthermore, while considerable
+reductions are observed in community AMC, consumption within hospitals
+has remained stationary resulting in an overall increase in the relative
+contribution of hospitals to the total consumption (15.3\% in 2012,
+20.0\% in 2024).
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 10 ---A. Total consumption (tonnes) and B. Population-weighted mean of the total consumption of antimicrobials in humans and animals, for 2011 - 2024. Source: Human data: Reimbursed consumption ESAC-Net, Veterinary: Total sales BelVet-SAC report}]{4_Intersectoral_AMC_revised_files/4_Intersectoral_AMC_revised_files/figure-latex/4.2_AMC_total-1.pdf}}
+\caption{\textbf{Figure 10} ---A. Total consumption (tonnes) and B.
+Population-weighted mean of the total consumption of antimicrobials in
+humans and animals, for 2011 - 2024. Source: Human data: Reimbursed
+consumption
+\href{https://www.ecdc.europa.eu/en/about-us/partnerships-and-networks/disease-and-laboratory-networks/esac-net}{ESAC-Net},
+Veterinary: Total sales
+\href{https://www.fagg-afmps.be/nl/DIERGENEESKUNDIG_gebruik/geneesmiddelen/geneesmiddelen/goed_gebruik/Antibiotica_0}{BelVet-SAC
+report}}
+\end{figure}
+
+\subsection{5.3 Consumption by class}\label{paragraph410}
+
+Figure 11 shows consumption of selected antimicrobial classes in 2024.
+Similar to European averages, penicillins,
+1\textsuperscript{st}/2\textsuperscript{nd} generation cephalosporins
+and macrolides were the classes with the highest consumption in human
+medicine, when measured in mg per kg of estimated biomass. Hospital
+consumption contributed significantly to penicillins and
+1\textsuperscript{st}/2\textsuperscript{nd} generation cephalosporins,
+whereas macrolides consumption was minimal in hospitals. Carbapenems and
+3\textsuperscript{rd}/4\textsuperscript{th} generation cephalosporins
+were almost exclusively consumed in hospital settings, with virtually
+all human polymyxin consumption also occurring in the hospital setting.
+
+In the veterinary sector, the top selling antimicrobial classes in 2024
+(in mg per kg biomass) were penicillins, tetracyclines and
+trimethoprim/sulfonamides.
+
+Overall, humans exhibited higher population-corrected consumption (mg/kg
+biomass) for penicillins, cephalosporins (all generations), and
+quinolones. In contrast, animals had higher consumption of the remaining
+considered antimicrobial classes (trimethoprim/sulfonamides,
+tetracyclines, aminoglycosides, macrolides, polymyxins). Macrolides and
+polymyxins represented the antibacterial groups with the most similar
+consumption volumes in humans and animals(in mg per kg estimated
+biomass). It should be noted that no medicinal products containing
+carbapenems have been, nor are, licensed for use in animals.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 11 --- Comparison of consumption of antimicrobial classes in humans and animals, 2024 Source: Human data: Reimbursed consumption ESAC-Net, Veterinary: Sales data BelVet-SAC report 2024}]{4_Intersectoral_AMC_revised_files/4_Intersectoral_AMC_revised_files/figure-latex/4.3_AMC_molecule-1.pdf}}
+\caption{\textbf{Figure 11} --- Comparison of consumption of
+antimicrobial classes in humans and animals, 2024 Source: Human data:
+Reimbursed consumption
+\href{https://www.ecdc.europa.eu/en/about-us/partnerships-and-networks/disease-and-laboratory-networks/esac-net}{ESAC-Net},
+Veterinary: Sales data
+\href{https://www.fagg-afmps.be/nl/DIERGENEESKUNDIG_gebruik/geneesmiddelen/geneesmiddelen/goed_gebruik/Antibiotica_0}{BelVet-SAC
+report 2024}}
+\end{figure}
+
+\end{document}

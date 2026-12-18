@@ -1,0 +1,122 @@
+Year,Measurement,ATC_Group,Value,Unit,Sector,Region,Source,LB_label,Year_simple,icon,signif
+,,,,,,,,,,,
+2011,Proportion 3rd and 4th generation CSP,J01DD & J01DE,6.41,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",0,upward_arrow,***
+2012,Proportion 3rd and 4th generation CSP,J01DD & J01DE,6.35,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",1,upward_arrow,***
+2013,Proportion 3rd and 4th generation CSP,J01DD & J01DE,6.52,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",2,upward_arrow,***
+2014,Proportion 3rd and 4th generation CSP,J01DD & J01DE,6.36,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",3,upward_arrow,***
+2015,Proportion 3rd and 4th generation CSP,J01DD & J01DE,6.7,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",4,upward_arrow,***
+2016,Proportion 3rd and 4th generation CSP,J01DD & J01DE,6.38,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",5,upward_arrow,***
+2017,Proportion 3rd and 4th generation CSP,J01DD & J01DE,6.52,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",6,upward_arrow,***
+2018,Proportion 3rd and 4th generation CSP,J01DD & J01DE,6.6,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",7,upward_arrow,***
+2019,Proportion 3rd and 4th generation CSP,J01DD & J01DE,7.04,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",8,upward_arrow,***
+2020,Proportion 3rd and 4th generation CSP,J01DD & J01DE,7.37,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",9,upward_arrow,***
+2021,Proportion 3rd and 4th generation CSP,J01DD & J01DE,7.06,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",10,upward_arrow,***
+2022,Proportion 3rd and 4th generation CSP,J01DD & J01DE,6.93,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",11,upward_arrow,***
+2023,Proportion 3rd and 4th generation CSP,J01DD & J01DE,7.1,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",12,upward_arrow,***
+2024,Proportion 3rd and 4th generation CSP,J01DD & J01DE,7.2,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",13,upward_arrow,***
+2025,Proportion 3rd and 4th generation CSP,J01DD & J01DE,7.76,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",14,upward_arrow,***
+2011,Proportion FQ,J01MA,13.51,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",0,downward_arrow,***
+2012,Proportion FQ,J01MA,13.73,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",1,downward_arrow,***
+2013,Proportion FQ,J01MA,13.23,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",2,downward_arrow,***
+2014,Proportion FQ,J01MA,12.84,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",3,downward_arrow,***
+2015,Proportion FQ,J01MA,12.72,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",4,downward_arrow,***
+2016,Proportion FQ,J01MA,12.14,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",5,downward_arrow,***
+2017,Proportion FQ,J01MA,11.66,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",6,downward_arrow,***
+2018,Proportion FQ,J01MA,10.55,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",7,downward_arrow,***
+2019,Proportion FQ,J01MA,9.96,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",8,downward_arrow,***
+2020,Proportion FQ,J01MA,9.54,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",9,downward_arrow,***
+2021,Proportion FQ,J01MA,9.45,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",10,downward_arrow,***
+2022,Proportion FQ,J01MA,9.41,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",11,downward_arrow,***
+2023,Proportion FQ,J01MA,9.24,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",12,downward_arrow,***
+2024,Proportion FQ,J01MA,8.88,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",13,downward_arrow,***
+2025,Proportion FQ,J01MA,8.51,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",14,downward_arrow,***
+2011,Proportion glycopeptides,J01XA,2.29,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",0,upward_arrow,***
+2012,Proportion glycopeptides,J01XA,2.36,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",1,upward_arrow,***
+2013,Proportion glycopeptides,J01XA,2.46,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",2,upward_arrow,***
+2014,Proportion glycopeptides,J01XA,2.57,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",3,upward_arrow,***
+2015,Proportion glycopeptides,J01XA,2.51,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",4,upward_arrow,***
+2016,Proportion glycopeptides,J01XA,2.51,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",5,upward_arrow,***
+2017,Proportion glycopeptides,J01XA,2.56,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",6,upward_arrow,***
+2018,Proportion glycopeptides,J01XA,2.57,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",7,upward_arrow,***
+2019,Proportion glycopeptides,J01XA,2.57,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",8,upward_arrow,***
+2020,Proportion glycopeptides,J01XA,2.85,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",9,upward_arrow,***
+2021,Proportion glycopeptides,J01XA,3.09,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",10,upward_arrow,***
+2022,Proportion glycopeptides,J01XA,2.81,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",11,upward_arrow,***
+2023,Proportion glycopeptides,J01XA,2.92,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",12,upward_arrow,***
+2024,Proportion glycopeptides,J01XA,2.9,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",13,upward_arrow,***
+2025,Proportion glycopeptides,J01XA,2.97,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",14,upward_arrow,***
+2011,Proportion Linezolid,J01XX08,0.41,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",0,equals,NA
+2012,Proportion Linezolid,J01XX08,0.39,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",1,equals,NA
+2013,Proportion Linezolid,J01XX08,0.42,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",2,equals,NA
+2014,Proportion Linezolid,J01XX08,0.43,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",3,equals,NA
+2015,Proportion Linezolid,J01XX08,0.38,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",4,equals,NA
+2016,Proportion Linezolid,J01XX08,0.39,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",5,equals,NA
+2017,Proportion Linezolid,J01XX08,0.35,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",6,equals,NA
+2018,Proportion Linezolid,J01XX08,0.39,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",7,equals,NA
+2019,Proportion Linezolid,J01XX08,0.37,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",8,equals,NA
+2020,Proportion Linezolid,J01XX08,0.36,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",9,equals,NA
+2021,Proportion Linezolid,J01XX08,0.4,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",10,equals,NA
+2022,Proportion Linezolid,J01XX08,0.38,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",11,equals,NA
+2023,Proportion Linezolid,J01XX08,0.39,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",12,equals,NA
+2024,Proportion Linezolid,J01XX08,0.39,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",13,equals,NA
+2025,Proportion Linezolid,J01XX08,0.43,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",14,equals,NA
+2011,Proportion piperacillin + INH,J01CR05,4.33,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",0,upward_arrow,***
+2012,Proportion piperacillin + INH,J01CR05,4.95,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",1,upward_arrow,***
+2013,Proportion piperacillin + INH,J01CR05,5.21,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",2,upward_arrow,***
+2014,Proportion piperacillin + INH,J01CR05,5.53,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",3,upward_arrow,***
+2015,Proportion piperacillin + INH,J01CR05,5.71,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",4,upward_arrow,***
+2016,Proportion piperacillin + INH,J01CR05,5.99,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",5,upward_arrow,***
+2017,Proportion piperacillin + INH,J01CR05,6.27,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",6,upward_arrow,***
+2018,Proportion piperacillin + INH,J01CR05,6.57,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",7,upward_arrow,***
+2019,Proportion piperacillin + INH,J01CR05,6.43,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",8,upward_arrow,***
+2020,Proportion piperacillin + INH,J01CR05,7.57,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",9,upward_arrow,***
+2021,Proportion piperacillin + INH,J01CR05,7.74,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",10,upward_arrow,***
+2022,Proportion piperacillin + INH,J01CR05,7.67,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",11,upward_arrow,***
+2023,Proportion piperacillin + INH,J01CR05,7.67,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",12,upward_arrow,***
+2024,Proportion piperacillin + INH,J01CR05,7.67,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",13,upward_arrow,***
+2025,Proportion piperacillin + INH,J01CR05,7.68,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",14,upward_arrow,***
+2011,Proportion Polymixins,J01XB,0.17,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",0,downward_arrow,**
+2012,Proportion Polymixins,J01XB,0.16,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",1,downward_arrow,**
+2013,Proportion Polymixins,J01XB,0.19,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",2,downward_arrow,**
+2014,Proportion Polymixins,J01XB,0.19,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",3,downward_arrow,**
+2015,Proportion Polymixins,J01XB,0.17,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",4,downward_arrow,**
+2016,Proportion Polymixins,J01XB,0.21,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",5,downward_arrow,**
+2017,Proportion Polymixins,J01XB,0.2,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",6,downward_arrow,**
+2018,Proportion Polymixins,J01XB,0.16,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",7,downward_arrow,**
+2019,Proportion Polymixins,J01XB,0.15,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",8,downward_arrow,**
+2020,Proportion Polymixins,J01XB,0.19,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",9,downward_arrow,**
+2021,Proportion Polymixins,J01XB,0.18,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",10,downward_arrow,**
+2022,Proportion Polymixins,J01XB,0.15,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",11,downward_arrow,**
+2023,Proportion Polymixins,J01XB,0.12,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",12,downward_arrow,**
+2024,Proportion Polymixins,J01XB,0.1,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",13,downward_arrow,**
+2025,Proportion Polymixins,J01XB,0.1,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",14,downward_arrow,**
+2011,Proportions carbapenems (%),J01DH,2.99,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",0,downward_arrow,*
+2012,Proportions carbapenems (%),J01DH,3.01,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",1,downward_arrow,*
+2013,Proportions carbapenems (%),J01DH,3.04,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",2,downward_arrow,*
+2014,Proportions carbapenems (%),J01DH,3.25,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",3,downward_arrow,*
+2015,Proportions carbapenems (%),J01DH,3.2,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",4,downward_arrow,*
+2016,Proportions carbapenems (%),J01DH,3.08,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",5,downward_arrow,*
+2017,Proportions carbapenems (%),J01DH,3.02,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",6,downward_arrow,*
+2018,Proportions carbapenems (%),J01DH,3.04,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",7,downward_arrow,*
+2019,Proportions carbapenems (%),J01DH,2.95,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",8,downward_arrow,*
+2020,Proportions carbapenems (%),J01DH,3.19,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",9,downward_arrow,*
+2021,Proportions carbapenems (%),J01DH,3.1,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",10,downward_arrow,*
+2022,Proportions carbapenems (%),J01DH,2.83,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",11,downward_arrow,*
+2023,Proportions carbapenems (%),J01DH,2.69,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",12,downward_arrow,*
+2024,Proportions carbapenems (%),J01DH,2.48,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",13,downward_arrow,*
+2025,Proportions carbapenems (%),J01DH,2.37,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",14,downward_arrow,*
+2011,Proportions monobactams (%),J01DF,0.11,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",0,oscilate,NA
+2012,Proportions monobactams (%),J01DF,0.15,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",1,oscilate,NA
+2013,Proportions monobactams (%),J01DF,0.27,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",2,oscilate,NA
+2014,Proportions monobactams (%),J01DF,0.29,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",3,oscilate,NA
+2015,Proportions monobactams (%),J01DF,0.27,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",4,oscilate,NA
+2016,Proportions monobactams (%),J01DF,0.29,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",5,oscilate,NA
+2017,Proportions monobactams (%),J01DF,0.28,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",6,oscilate,NA
+2018,Proportions monobactams (%),J01DF,0.27,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",7,oscilate,NA
+2019,Proportions monobactams (%),J01DF,0.28,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",8,oscilate,NA
+2020,Proportions monobactams (%),J01DF,0.3,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",9,oscilate,NA
+2021,Proportions monobactams (%),J01DF,0.22,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",10,oscilate,NA
+2022,Proportions monobactams (%),J01DF,0.25,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",11,oscilate,NA
+2023,Proportions monobactams (%),J01DF,0.24,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",12,oscilate,NA
+2024,Proportions monobactams (%),J01DF,0.23,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",13,oscilate,NA
+2025,Proportions monobactams (%),J01DF,0.21,%,Hospital,Belgium,ESAC-Net,"HC Broad ATC4&5 from ESAC-Net, Country comparation",14,oscilate,NA

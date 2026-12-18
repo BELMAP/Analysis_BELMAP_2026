@@ -1,0 +1,22 @@
+Year;Pathogen;Number of CPE+ clinical samples;Patient_days;Incidence density;type
+2025;E. coli;221;10939805;0.0202;TOTAL
+2025;E. coli;193;10882246;0.0177;OXA-48-like
+2025;E. coli;28;10882246;0.0026;NDM
+2025;E. coli;4;10882246;0.0004;VIM
+2025;E. coli;1;10882246;0.0001;KPC
+2025;E. coli;0;10882246;0.0000;OTHER
+2025;E. coli;4;10939805;0.0004;UNKNOWN
+2025;K. pneumoniae;395;10939805;0.0361;TOTAL
+2025;K. pneumoniae;257;10749077;0.0239;OXA-48-like
+2025;K. pneumoniae;95;10691518;0.0089;NDM
+2025;K. pneumoniae;19;10691518;0.0018;VIM
+2025;K. pneumoniae;36;10691518;0.0034;KPC
+2025;K. pneumoniae;3;10691518;0.0003;OTHER
+2025;K. pneumoniae;2;10939805;0.0002;UNKNOWN
+2025;Other Enterobacterales;398;10939805;0.0364;TOTAL
+2025;Other Enterobacterales;269;10791450;0.0249;OXA-48-like
+2025;Other Enterobacterales;60;10791450;0.0056;NDM
+2025;Other Enterobacterales;70;10791450;0.0065;VIM
+2025;Other Enterobacterales;7;10791450;0.0006;KPC
+2025;Other Enterobacterales;2;10791450;0.0002;OTHER
+2025;Other Enterobacterales;8;10939805;0.0007;UNKNOWN

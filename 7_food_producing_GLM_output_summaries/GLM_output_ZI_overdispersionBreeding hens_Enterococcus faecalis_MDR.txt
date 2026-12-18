@@ -1,0 +1,80 @@
+[1] "checking ZI GLM analysis of Breeding hens_Enterococcus faecalis_MDR"
+[1] "Error in optim(par.init, loglik, method = optim.method, control = optim.control,  : \n  L-BFGS-B needs finite values of 'fn'"
+[1] "Output from ZI NB model"
+
+Call:
+zeroinfl(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)) | Year_simple, data = dataset_analysis, 
+    dist = "negbin", link = "logit")
+
+Pearson residuals:
+       Min         1Q     Median         3Q        Max 
+-2.464e-01 -1.385e-01 -3.094e-06 -1.177e-08  4.640e-01 
+
+Count model coefficients (negbin with log link):
+             Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -2.98307    0.62500  -4.773 1.82e-06 ***
+Year_simple  -0.05166    0.54576  -0.095    0.925    
+Log(theta)   12.47523  345.63087   0.036    0.971    
+
+Zero-inflation model coefficients (binomial with logit link):
+             Estimate Std. Error z value Pr(>|z|)
+(Intercept)   -118.08  493589.80       0        1
+Year_simple     47.23  195795.13       0        1
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Theta = 261772.2582 
+Number of iterations in BFGS optimization: 26 
+Log-likelihood: -3.76 on 5 Df
+[1] "Output from ZI Poisson model"
+
+Call:
+zeroinfl(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)) | Year_simple, data = dataset_analysis, 
+    dist = "poisson", link = "logit")
+
+Pearson residuals:
+       Min         1Q     Median         3Q        Max 
+-2.464e-01 -1.385e-01 -3.094e-06 -1.177e-08  4.640e-01 
+
+Count model coefficients (poisson with log link):
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -2.98307    0.62500  -4.773 1.82e-06 ***
+Year_simple -0.05166    0.54576  -0.095    0.925    
+
+Zero-inflation model coefficients (binomial with logit link):
+             Estimate Std. Error z value Pr(>|z|)
+(Intercept)   -118.08  493589.62       0        1
+Year_simple     47.23  195794.99       0        1
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+
+Number of iterations in BFGS optimization: 7 
+Log-likelihood: -3.76 on 4 Df
+[1] "AIC of ZI NB model 17.5206634771865"
+[1] "AIC of ZI Poisson model 15.5206461567045"
+[1] "Vuong Test NB vs ZI NB model   "
+NULL
+[1] "According to DHARMA no zero inflation for NB (p = 0.856)"
+[1] "Vuong Test Poisson vs ZI Poisson model   "
+NULL
+[1] "According to DHARMA no zeri inflation for Poisson (p = 0.92)"
+[1] "LR Test ZI Poisson vs NB model   "
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   4 -3.7603                    
+2   5 -3.7603  1     0     0.9967
+[1] "LR Test ZI NB vs ZI Poisson model   "
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size)) | 
+    Year_simple
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   5 -3.7603                    
+2   4 -3.7603 -1     0     0.9967

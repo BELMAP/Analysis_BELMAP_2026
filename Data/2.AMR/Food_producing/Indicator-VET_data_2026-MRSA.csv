@@ -1,0 +1,121 @@
+;Year;Sample_size;Percent_resistance;Number_resistants;Pathogen;Host;Indicator
+1;2011;NA;NA;NA;MRSA;Veal Calves;MRSA
+2;2012;104;47,1;49;MRSA;Veal Calves;MRSA
+3;2013;NA;NA;NA;MRSA;Veal Calves;MRSA
+4;2014;NA;NA;NA;MRSA;Veal Calves;MRSA
+5;2015;147;78,9;116;MRSA;Veal Calves;MRSA
+6;2016;NA;NA;NA;MRSA;Veal Calves;MRSA
+7;2017;NA;NA;NA;MRSA;Veal Calves;MRSA
+8;2018;145;54,5;79;MRSA;Veal Calves;MRSA
+9;2019;NA;NA;NA;MRSA;Veal Calves;MRSA
+10;2020;NA;NA;NA;MRSA;Veal Calves;MRSA
+11;2021;145;54,5;79;MRSA;Veal Calves;MRSA
+12;2022;NA;NA;NA;MRSA;Veal Calves;MRSA
+13;2023;NA;NA;NA;MRSA;Veal Calves;MRSA
+14;2024;145;44,1;64;MRSA;Veal Calves;MRSA
+15;2025;NA;NA;NA;MRSA;Veal Calves;MRSA
+16;2011;NA;NA;NA;MRSA;Bovines for meat;MRSA
+17;2012;187;10,2;19;MRSA;Bovines for meat;MRSA
+18;2013;NA;NA;NA;MRSA;Bovines for meat;MRSA
+19;2014;NA;NA;NA;MRSA;Bovines for meat;MRSA
+20;2015;104;15,4;16;MRSA;Bovines for meat;MRSA
+21;2016;NA;NA;NA;MRSA;Bovines for meat;MRSA
+22;2017;NA;NA;NA;MRSA;Bovines for meat;MRSA
+23;2018;103;8,7;9;MRSA;Bovines for meat;MRSA
+24;2019;NA;NA;NA;MRSA;Bovines for meat;MRSA
+25;2020;NA;NA;NA;MRSA;Bovines for meat;MRSA
+26;2021;85;4,7;4;MRSA;Bovines for meat;MRSA
+27;2022;NA;NA;NA;MRSA;Bovines for meat;MRSA
+28;2023;NA;NA;NA;MRSA;Bovines for meat;MRSA
+29;2024;85;9,4;8;MRSA;Bovines for meat;MRSA
+30;2025;NA;NA;NA;MRSA;Bovines for meat;MRSA
+31;2011;NA;NA;NA;MRSA;Fattening pigs;MRSA
+32;2012;NA;NA;NA;MRSA;Fattening pigs;MRSA
+33;2013;NA;NA;NA;MRSA;Fattening pigs;MRSA
+34;2014;NA;NA;NA;MRSA;Fattening pigs;MRSA
+35;2015;NA;NA;NA;MRSA;Fattening pigs;MRSA
+36;2016;177;63,3;112;MRSA;"Fattening pigs (old isolation method ""2-S"")";MRSA
+37;2017;NA;NA;NA;MRSA;Fattening pigs;MRSA
+38;2018;NA;NA;NA;MRSA;Fattening pigs;MRSA
+39;2019;180;58,3;105;MRSA;"Fattening pigs (old isolation method ""2-S"")";MRSA
+40;2020;NA;NA;NA;MRSA;Fattening pigs;MRSA
+41;2021;NA;NA;NA;MRSA;Fattening pigs;MRSA
+42;2022;141;87,9;124;MRSA;"Fattening pigs (new isolation method ""1-S"")";MRSA
+43;2023;NA;NA;NA;MRSA;Fattening pigs;MRSA
+44;2024;NA;NA;NA;MRSA;Fattening pigs;MRSA
+45;2025;99;99;98;MRSA;Fattening pigs from slaughterhouses only;MRSA
+46;2011;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+47;2012;141;9,9;14;MRSA;Dairy Cattle;MRSA
+48;2013;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+49;2014;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+50;2015;96;10,4;10;MRSA;Dairy Cattle;MRSA
+51;2016;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+52;2017;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+53;2018;93;14;13;MRSA;Dairy Cattle;MRSA
+54;2019;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+55;2020;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+56;2021;128;11,7;15;MRSA;Dairy Cattle;MRSA
+57;2022;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+58;2023;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+59;2024;126;9,5;12;MRSA;Dairy Cattle;MRSA
+60;2025;NA;NA;NA;MRSA;Dairy Cattle;MRSA
+61;2011;NA;NA;NA;MRSA;SOWS;MRSA
+62;2012;NA;NA;NA;MRSA;SOWS;MRSA
+63;2013;NA;NA;NA;MRSA;SOWS;MRSA
+64;2014;NA;NA;NA;MRSA;SOWS;MRSA
+65;2015;NA;NA;NA;MRSA;SOWS;MRSA
+66;2016;153;59,5;91;MRSA;"SOWS (old isolation method ""2-S"")";MRSA
+67;2017;NA;NA;NA;MRSA;SOWS;MRSA
+68;2018;NA;NA;NA;MRSA;SOWS;MRSA
+69;2019;179;46,4;83;MRSA;"SOWS (old isolation method ""2-S"")";MRSA
+70;2020;NA;NA;NA;MRSA;SOWS;MRSA
+71;2021;NA;NA;NA;MRSA;SOWS;MRSA
+72;2022;133;52,6;70;MRSA;"SOWS (new isolation method ""1-S"")";MRSA
+73;2023;NA;NA;NA;MRSA;SOWS;MRSA
+74;2024;NA;NA;NA;MRSA;SOWS;MRSA
+75;2025;NA;NA;NA;MRSA;SOWS;MRSA
+76;2011;92;3,3;3;MRSA;"Broilers (old isolation method ""2-S"")";MRSA
+77;2012;NA;NA;NA;MRSA;Broilers;MRSA
+78;2013;NA;NA;NA;MRSA;Broilers;MRSA
+79;2014;79;2,5;2;MRSA;"Broilers (old isolation method ""2-S"")";MRSA
+80;2015;NA;NA;NA;MRSA;Broilers;MRSA
+81;2016;NA;NA;NA;MRSA;Broilers;MRSA
+82;2017;80;2,5;2;MRSA;"Broilers (old isolation method ""2-S"")";MRSA
+83;2018;NA;NA;NA;MRSA;Broilers;MRSA
+84;2019;NA;NA;NA;MRSA;Broilers;MRSA
+85;2020;60;3,3;2;MRSA;"Broilers (old isolation method ""2-S"")";MRSA
+86;2021;NA;NA;NA;MRSA;Broilers;MRSA
+87;2022;NA;NA;NA;MRSA;Broilers;MRSA
+88;2023;96;1;1;MRSA;"Broilers (new isolation method ""1-S"")";MRSA
+89;2024;NA;NA;NA;MRSA;"Broilers (new isolation method ""1-S"")";MRSA
+90;2025;NA;NA;NA;MRSA;"Broilers (new isolation method ""1-S"")";MRSA
+91;2011;280;0;0;MRSA;"Laying hens (old isolation method ""2-S"")";MRSA
+92;2012;NA;NA;NA;MRSA;Laying hens;MRSA
+93;2013;NA;NA;NA;MRSA;Laying hens;MRSA
+94;2014;246;2,4;6;MRSA;"Laying hens (old isolation method ""2-S"")";MRSA
+95;2015;NA;NA;NA;MRSA;Laying hens;MRSA
+96;2016;NA;NA;NA;MRSA;Laying hens;MRSA
+97;2017;236;1,3;3;MRSA;"Laying hens (old isolation method ""2-S"")";MRSA
+98;2018;NA;NA;NA;MRSA;Laying hens;MRSA
+99;2019;NA;NA;NA;MRSA;Laying hens;MRSA
+100;2020;28;0;0;MRSA;"Laying hens (old isolation method ""2-S"")";MRSA
+101;2021;NA;NA;NA;MRSA;Laying hens;MRSA
+102;2022;NA;NA;NA;MRSA;Laying hens;MRSA
+103;2023;33;0;0;MRSA;"Laying hens (new isolation method ""1-S"")";MRSA
+104;2024;NA;NA;NA;MRSA;"Laying hens (new isolation method ""1-S"")";MRSA
+105;2025;NA;NA;NA;MRSA;"Laying hens (new isolation method ""1-S"")";MRSA
+106;2011;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+107;2012;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+108;2013;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+109;2014;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+110;2015;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+111;2016;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+112;2017;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+113;2018;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+114;2019;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+115;2020;18;11,1;2;MRSA;"Fattening turkeys (old isolation method ""2-S"")";MRSA
+116;2021;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+117;2022;NA;NA;NA;MRSA;Fattening turkeys;MRSA
+118;2023;27;18,5;5;MRSA;"Fattening turkeys (new isolation method ""1-S"")";MRSA
+119;2024;NA;NA;NA;MRSA;"Fattening turkeys (new isolation method ""1-S"")";MRSA
+120;2025;NA;NA;NA;MRSA;"Fattening turkeys (new isolation method ""1-S"")";MRSA

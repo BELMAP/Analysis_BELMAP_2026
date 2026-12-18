@@ -1,0 +1,406 @@
+---
+title: "![](BELMAP-logo.png){width=6in}"
+subtitle: 8. AMR in food-producing animals
+date: "Last compiled on `r format(Sys.time(), '%B %d, %Y')`"
+output:
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+  pdf_document: default
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+header-includes:
+- \usepackage{placeins}
+- \usepackage{caption}
+- \captionsetup[figure]{labelformat=empty}
+- \captionsetup[table]{labelformat=empty}
+---
+
+```{r setup6, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+```{r load_data_and_themes6, include=FALSE}
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+library(ggnewscale)
+library(flextable)
+
+arrow_right <-  "<span style='font-family:fa-solid'>&#xf061;</span>"
+arrow_trend_up <- "<span style='font-family:fa-solid'>&#xe098;</span>"
+arrow_trend_down <- "<span style='font-family:fa-solid'>&#xe097;</span>"
+
+BELMAP_Indicator_colourscheme <- c("MDR"="#e31a1c",
+                                    "pan-S" = "#33a02c",
+                                    "MRSA" = "#1f78b4",
+                                    "ESBL producers" = "#a6cee3",
+                                    "Ciprofloxacin resistance" = "#b2df8a",
+                                    "Colistin resistance" = "#1f78b4")
+#-----------------------------------------------------------------------------------
+#2. Load data-----
+
+# Indicator_vet_data <- read_csv2("/Indicator-VET_data_2025_combined.csv",
+#                                 col_types = cols(
+#                                   "Year" = col_double(),
+#                                   "Sample_size"= col_double(),
+#                                   "Percent_resistant"= col_double(),
+#                                   "Number_resistants"= col_double(),
+#                                   "Pathogen" = col_character(),
+#                                   "Host" = col_character(),
+#                                   "Indicator" = col_character()
+#                                 ),
+#                                 na = c("", "NA"),
+#                                 trim_ws = TRUE
+#                                 ) %>%
+#   mutate(Year_simple = Year - 2011) %>%
+#   filter(!is.na(Sample_size)) 
+
+
+
+#load graph data --------------------------------------------------
+graph_data_complete <- read.csv("7_food_producing_data_and_GLM_predictions_adjusted_2026_v01.csv") %>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate,
+    is.na(icon) ~ ""),
+    adjusted_signif = ifelse(is.na(adjusted_signif), " ", adjusted_signif),
+    label_icon2 = case_when(
+      recent_years_sign == "arrow-right-long" ~ arrow_right,
+      recent_years_sign == "arrow-trend-up" ~ arrow_trend_up,
+      recent_years_sign == "arrow-trend-down" ~ arrow_trend_down,
+      recent_years_sign == "" ~ "",
+      is.na(recent_years_sign) ~ "",
+      .default = ""
+    )) %>%
+  mutate(Level_indicator = if_else(Indicator %in% c("MDR", "pan-S"),"Primary","Secondary")) %>%
+  mutate(label = paste(label_icon,adjusted_signif," ",label_icon2, sep=" "))%>%
+  mutate( CI_upper = if_else( CI_upper>100,100, CI_upper))
+
+
+
+y_coords_last_year <-   graph_data_complete %>%
+
+  # Take the most recent year for each indicator
+  group_by(Host, Pathogen, Level_indicator, Indicator) %>%
+  filter(Year == max(Year, na.rm = TRUE)) %>%
+  ungroup() %>%
+  
+  # Rank indicators separately within each Host/Pathogen/Level
+  group_by(Host, Pathogen, Level_indicator) %>%
+  mutate(
+    rank = rank(
+      Percent_resistant_predict,
+      ties.method = "first"
+    ),
+    y_coord = case_when(
+      rank == 1 ~ 10,
+      rank == 2 ~ 30,
+      rank == 3 ~ 50
+    )
+  ) %>%
+  ungroup() %>%
+  
+  dplyr::select(Host, Pathogen, Indicator, y_coord)
+
+# MRSA is not shown in 2026 -- not used
+
+# y_coords_mr <- graph_data_complete %>%
+#   mutate(Level_indicator = if_else(grepl("MDR|pan-S",Indicator), "Primary","Secondary")) %>%
+#   filter(grepl("MRSA",Pathogen))%>%
+#   filter(grepl("2021|2022|2023",Year)) %>%
+#   filter(!is.na(Percent_resistant_predict))%>%
+#   group_by(Host,Pathogen,Level_indicator)%>%
+#   mutate(rank = rank(Percent_resistant_predict))%>%
+#   ungroup() %>%
+#   mutate(y_coord = case_when(
+#     rank == 1 ~ 10,
+#     rank == 2 ~ 30,
+#     rank == 3 ~ 50
+#   )) %>%
+# dplyr::select(Host,Pathogen,Indicator,y_coord)
+
+
+
+graph_data_complete_labels <- left_join(graph_data_complete,y_coords_last_year, by = c("Host","Pathogen","Indicator"))
+```
+
+\newpage
+
+# 9. AMR in food-producing animals
+
+<!--
+**Contents**
+
+9.1 [Methodology](#paragraph71f)\    
+9.2 [*Escherichia coli*](#paragraph72f)\     
+9.3 [MRSA](#paragraph73f)\
+9.4 [*Enterococcus faecalis* and *Enterococcus faecium*](#paragraph74f)\   
+9.5 [Recent research highlights](#paragraph75f)\
+  9.5.1 [Genomic characterization of non-CC398 methicillin-resistant *Staphylococcus aureus* from Belgian livestock reveals high similarity to human-associated lineages](#subparagraph751f)\
+-->
+
+Resistance levels in *E. coli* isolated from healthy animals reflect the selective pressure exerted by antimicrobial use and can therefore indicate the emergence and evolution of AMR in animal populations. Enterococci, particularly *E. faecalis* and *E. faecium*, are also commensal bacteria and are considered suitable indicators of AMR among Gram-positive bacteria. Their monitoring therefore complements that of *E. coli*. In addition, MRSA is monitored in different animal categories to assess the prevalence of this resistant zoonotic bacterium and its resistance to other antibiotics.
+
+## 9.1 Methodology {#paragraph71f}
+
+For commensal *E. coli* monitoring, the Federal Agency for the Safety of the Food Chain (FASFC) collects samples as part of the nationwide surveillance program established in 2011 and EU prescriptions ([Decision (EU) 2020/1729](https://eur-lex.europa.eu/eli/dec_impl/2020/1729/oj/eng)). Previously, monitoring was done each year on cattle, pigs, and poultry, with sampling at slaughterhouses and on farms. Since 2025, because of economic restrictions, on-farm sampling was stopped. The sampling scheme was restricted at slaughterhouses to the mandatory animal categories monitored according to the Decision (EU) 2020/1729: cecal content collected from fattening pigs and veal calves in odd-numbered years and from poultry in even-numbered years. Sampling and isolation of indicator *E. coli* strains are performed according to standardized technical instructions, as described in the Sciensano-FASFC reports (available in English; the FASFC websites are in [Dutch](https://favv-afsca.be/nl/antibioticaresistentie-resultaten#sciensano) and [French](https://favv-afsca.be/fr/antibioresistance-resultats#sciensano)).
+
+*E. coli* isolates are tested for susceptibility to ciprofloxacin, cefotaxime, colistin, and 12 other antibiotics as determined by European legislation ([2013/652/EU](https://eur-lex.europa.eu/eli/dec_impl/2013/652/oj/eng) and [2020/1729](https://eur-lex.europa.eu/eli/dec_impl/2020/1729/oj/eng)). *E. coli* isolates are classified as multidrug resistant (MDR) if resistant to at least three different classes of antimicrobials. Since 2014, all the isolates showing resistance to a third-generation cephalosporin are considered potential beta-lactamase-producing *E. coli*, and are analyzed in detail for their beta-lactamase activity. For more details, please see the Sciensano-FASFC reports (in English, available on the [Dutch](https://favv-afsca.be/nl/antibioticaresistentie-resultaten#sciensano) and [French](https://favv-afsca.be/fr/antibioresistance-resultats#sciensano) websites of FASFC).
+
+The surveillance of MRSA follows a three-year cycle and usually includes farm samples (pooled nasal swabs) from the poultry, cattle, or pig sector, depending on the year. AMR testing of MRSA strains is detailed in the reports available on the FASFC websites ([Dutch](https://favv-afsca.be/nl/antibioticaresistentie-resultaten#sciensano) and [French](https://favv-afsca.be/fr/antibioresistance-resultats#sciensano)). The method used to isolate MRSA strains from pooled nasal swabs changed in 2022 to the so-called 1-S isolation method, according to the [EURL-AR protocol version from 2018](https://www.eurl-ar.eu/CustomerData/Files/Folders/21-protocols/430_mrsa-protocol-final-19-06-2018.pdf), in which the second enrichment step with cefoxitin and aztreonam applied for the previous monitoring years (the so-called 2-S isolation method) is excluded. However, in 2025, as part of the European baseline study organized this year, MRSA prevalence was monitored on a one-off basis exclusively in fattening pigs, using samples collected at the slaughterhouse rather than on farms. No additional farm sampling was performed in 2025. The 1-S method [has been reported](https://www.eurosurveillance.org/content/10.2807/1560-7917.ES.2017.22.28.30573) elsewhere to have higher sensitivity for detecting MRSA in swine samples than the 2-S method. It is therefore not possible to compare the results in 2016 and 2019 with those in 2022 or 2025 for porcine samples. Reliable assessment of trends in MRSA prevalence in pigs will require several years of monitoring using the same sampling and isolation methods. The 1-S method was also applied to broilers, laying hens, and fattening turkeys in 2023 and to cattle in 2024. Belgian studies comparing the 1-S and 2-S methods found no significant differences in their performance for [poultry](https://doi.org/10.1080/03079457.2013.805183) (layers and broilers) or [cattle](https://doi.org/10.1186/1746-6148-10-153). Therefore, trend analyses remain possible for poultry and cattle despite the change in isolation method. Confirmed MRSA isolates are *spa*\-typed using whole-genome sequencing (WGS) to retrieve the repetitive region of the *spa* gene encoding staphylococcal protein A. Isolates are classified as livestock-associated MRSA (LA-MRSA) when genomic analysis identifies them as belonging to *S. aureus* clonal complex CC398.
+
+AMR in *E. faecalis* and *E. faecium* resumed in 2019. This report analyzes data from the most recent seven-year period. The following categories of food-producing animals are included: broiler chickens, breeding hens, laying hens, veal calves, and pigs. In 2025, only veal calves and pigs were monitored. The sampling (at farms for breeding hens and laying hens, and at slaughterhouse for broilers, veal calves and pigs) and isolation of *Enterococcus* spp. strains are performed in the framework of the national control program of the FASFC and according to standardized technical instructions, details of which are available in the Sciensano-FASFC reports (in English, available on the [Dutch](https://favv-afsca.be/nl/antibioticaresistentie-resultaten#sciensano) and [French](https://favv-afsca.be/fr/antibioresistance-resultats#sciensano) website of FASFC). After identification of *E. faecalis* or *E. faecium* species by MALDI-TOF, isolates are tested for susceptibility to linezolid, vancomycin, daptomycin and 9 other antibacterials, as determined by European legislation (2020/1729/EU).
+
+## 9.2 *Escherichia coli* {#paragraph72f}
+
+The BELMAP report presents the antimicrobial susceptibility of commensal *E. coli* from four animal production categories: veal calves, pigs, young beef cattle, and broiler chickens. In 2025, surveillance was limited to pigs and veal calves at slaughterhouses. Data for broiler chickens and young beef cattle are presented up to 2024 for completeness, as surveillance of broiler chickens was not conducted and surveillance in beef cattle was discontinued in 2025.
+
+Compared with 2024, the proportion of multidrug-resistant (MDR) *E. coli* increased in fattening pigs, from 29.4% to 32.0%, corresponding to an absolute increase of 2.6 percentage points (8.7% relative change). In veal calves, it decreased from 46.2% to 41.8%, corresponding to a decrease of 4.2 percentage points (\-9.5% relative change). The proportion in veal calves was therefore similar to that observed in 2023 (41.5%). Over the entire surveillance period (2011–2025), the proportion of MDR *E. coli* has generally decreased in pigs and veal calves. These trends are also reflected in the proportion of fully susceptible *E. coli* isolates, shown in green in Figure 40. In veal calves and pigs, the decrease in MDR *E. coli* has been accompanied by an increase in fully susceptible isolates. In veal calves, 40.1% of isolates were fully susceptible in 2025, compared with 14.7% in 2011. In pigs, 43.6% were fully susceptible in 2025, markedly higher than the 24.8% observed in 2011, although slightly lower than in 2024 (44.7%) and 2023 (46.0%). 
+
+```{r 7.2_e.coli, fig.dim=c(18,16), fig.cap="**Figure 40** - Proportion of *E. coli* isolates found to be fully sensitive  (pan-S), multidrug resistant (MDR), ciprofloxacin resistant (CIP), colistin resistant (COL), or ESBL producers isolated from beef cattle, pigs, broiler chickens and veal calves, from 2011 to 2025. As the surveillance of ESBL producers only began in 2017, there was no comparison of the trend prior to and within the last 5 years; these data therefore only have one icon. Surveillance of chickens and beef cattle was not performed in 2025, so the trend only reflects the analysis up to 2024. In 2021, amikacin was added to the antimicrobial testing panel considered when identifying MDRO. ESBL: extended-spectrum beta-lactamase. Data source: Sciensano-FASFC reports"}
+
+(E_coli_graph <- graph_data_complete_labels %>%
+  filter(Pathogen == "E. coli") %>%
+    mutate(Host = if_else(Host == "Poultry", "Chickens",Host),
+           x_coordinate = ifelse(Host %in% c("Pigs", "Veal calves"), 2026.5, 2025.5)) %>%
+    ggplot(aes(label = label_icon))+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Indicator), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Indicator, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Indicator, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Indicator_colourscheme,breaks=c("MDR", "pan-S", "Ciprofloxacin resistance", "Colistin resistance", "ESBL producers"))+
+    scale_colour_manual(values = BELMAP_Indicator_colourscheme,breaks=c("MDR", "pan-S", "Ciprofloxacin resistance", "Colistin resistance", "ESBL producers"))+
+    facet_grid(Level_indicator ~ Host)+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-5,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = x_coordinate, y = y_coord, 
+                      label = label, 
+                      fill = Indicator), stat = "unique", 
+                      colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+  #make this additional for interactive report
+    labs(y= "% Resistance")&
+    moiras_graph_theme()   &
+   theme(strip.text.y = element_blank(),
+          axis.text = element_text(size = 20),
+          axis.title  = element_text(size = 25),
+          strip.text=element_text(size = 20),
+          legend.title = element_text(size = 20),
+          legend.text = element_text(size = 20)
+         )
+ )
+
+
+```
+
+Encouraging results are also observed regarding resistance against selected antibiotics. In veal calves, the sector with the second highest ciprofloxacin resistance (MIC > 0.06 µg/ml), a significant decrease in ciprofloxacin resistance is observed when considering the entire 2011–2025 period (Figure 40). Since surveillance began in 2011, the number of ESBL-producing *E. coli* strains detected in fattening pigs and veal calves has been oscillating at relatively low rates (maximum prevalence of 10%). In 2024, the prevalence of ESBL was higher in broiler chickens than in other animal species, as was also observed in other European countries. However, a decreasing trend was observed over the period 2011–2025. The higher prevalence in broilers may be associated with various risk factors, such as the shorter lifespan of broilers compared to pigs and veal calves, but it may also be due to the use of antibiotics that select for ESBL-producing *E. coli* strains, namely aminopenicillins. Resuming surveillance in the coming years will therefore be important to assess whether this decreasing trend continues and to further characterize trends in this population.
+
+Since the discovery of horizontal transmission mechanisms for colistin resistance, the polymyxin class of antibiotics has been reevaluated by the WHO, which now considers it a class of antibiotics of “critical importance and highest priority” [for public health](https://iris.who.int/server/api/core/bitstreams/a88a03a0-90f3-4a74-b6be-0000ce766647/content). Colistin is the only antibiotic belonging to this class used in food-producing animals. Colistin resistance in *E. coli* from healthy food-producing animals has historically remained low to very low. In veal calves, a decreasing trend was observed over the period 2011–2025, while resistance in pigs remained low and fluctuated over time. No colistin-resistant isolates were detected in veal calves or pigs in 2025, nor in broilers in 2024.
+
+\FloatBarrier
+
+## 9.3 MRSA {#paragraph73f}
+
+
+MRSA isolates from animals are resistant to most beta-lactam antibiotics and are also often resistant to several other classes of antibiotics. In 2025, the prevalence of MRSA was monitored on a one-off basis exclusively in fattening pigs via sampling at the slaughterhouse, and no additional sampling took place on pig farms. Consequently, the 2025 prevalence estimates are not directly comparable with those from previous years because the sampling locations differed (slaughterhouses vs. farms). At the slaughterhouse in 2025, MRSA was confirmed in 99% of the analyzed fattening pig slaughter batches (n= 98/99). From 2026 onward, it is planned to resume monitoring for MRSA on livestock farms. Given the change in sampling location, no trend analysis or graphical representation is presented for pigs. The complete dataset for pigs is provided in the appendix.
+
+The prevalence of MRSA in other animal species (poultry and bovines) observed in previous years on farms is shown in Figure 41. The situation in the different categories of bovines, as well as in broilers and laying hens, remains stable since 2012 and 2011, respectively, and in fattening turkeys compared with 2020. Higher proportions were observed in veal calves (44.1% in 2024) compared with dairy cows (9.5%) and beef cattle (9.4%). However, there is some evidence that the prevalence of MRSA may be reducing in veal calves; although time was not estimated to have a significant effect in the BELMAP analyses of aggregated data (Poisson regression p-value = 0.052), when analyzed using a logistic regression in the Sciensano-FASFC reports (in English, available on the [Dutch](https://favv-afsca.be/nl/antibioticaresistentie-resultaten#sciensano) and [French](https://favv-afsca.be/fr/antibioresistance-resultats#sciensano) website of FASFC), a small but statistically significant reduction over time was observed (Odds Ratio = 0.95; 95% CI [0.91;0.98]). In broilers and laying hens, the prevalence remained low (<3.5%), while in fattening turkeys it was moderate (observed range 11.1-18.5%).
+
+```{r 7.3_mrsa, fig.dim=c(18,16), fig.cap="**Figure 41** — Prevalence of MRSA in poultry (broilers, laying hens, and fattening turkeys), dairy cows, veal calves, and bovines for meat, observed since 2011 based on a 3-year rotating on-farm monitoring. The fattening turkeys monitoring started in 2020. Red line denotes a change in methodology in isolating MRSA since 2022. Due to the tri-annual sampling, no comparison of trends prior to and within the last 5 years was performed. Data source: Sciensano-FASFC reports", echo=FALSE}
+
+
+graph_data_MRSA <- graph_data_complete_labels %>%
+  filter(Pathogen == "MRSA") %>%
+    filter(!(grepl("pigs|Sow",Host) ))
+
+graph_data_MRSA <- graph_data_complete_labels %>%
+  filter(
+    Pathogen == "MRSA",
+    !grepl("pigs|sow", Host, ignore.case = TRUE)
+  ) %>%
+  mutate(
+    xintercept = case_when(
+      grepl("Broiler|hen|turkey", Host, ignore.case = TRUE) ~ 2022,
+      grepl("Calve|Cattle|Bovine", Host, ignore.case = TRUE) ~ 2023,
+      TRUE ~ NA_real_
+    )
+  )
+# 
+
+ordered_MRSA_Host <- c("Bovines for meat", "Dairy cattle","Veal calves","Broilers" ,"Fattening turkeys","Laying hens")      
+
+(MRSA_graph <- graph_data_MRSA %>%
+      mutate(
+    Host = factor(Host, levels = ordered_MRSA_Host)
+  )%>%
+   ggplot()+
+    
+
+    # Vertical lines to mark difference in isolation method
+    geom_vline(
+      data = graph_data_MRSA %>%
+      filter(!is.na(xintercept)) %>%
+      distinct(Host, xintercept),
+      aes(xintercept = xintercept),
+      colour = "red",linetype = "dashed"
+  )+
+    
+    # Predicted lines
+   geom_smooth(data =graph_data_MRSA, 
+               aes(x=Year, colour = Indicator, 
+                   y = Percent_resistant_predict), stat = "identity"
+               )+    
+    
+
+
+  # Confidence intervals
+  geom_ribbon(
+    aes(
+      x = Year,
+      ymin = CI_lower,
+      ymax = CI_upper,
+      fill = Indicator,
+      group = Indicator
+    ),
+    alpha = 0.25
+  ) +
+    
+        # Observed prevalence
+   geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), 
+                fill = Indicator), stat="identity", 
+                position = "dodge", size = 1)+
+    
+    # Labels 
+    geom_richtext(aes(x = 2026.5, y = y_coord,
+                      label = label,
+                      fill = Indicator), stat = "unique",
+                  colour= "white", show.legend = FALSE)+
+                  # fill = NA, label.color = NA, # remove background and outline
+                  # label.padding = grid::unit(rep(0, 4), "pt")) +    
+    scale_colour_manual(values = c("white","red"))+
+     new_scale_colour() +
+
+    # Themes
+    scale_fill_manual(values = BELMAP_Indicator_colourscheme)+
+    scale_colour_manual(values = BELMAP_Indicator_colourscheme)+
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+    
+    facet_wrap(~ fct_relevel(Host,ordered_MRSA_Host), nrow = 2)+
+   
+ #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+
+    labs(y= "Prevalence MRSA", x = "")&
+    moiras_graph_theme()+
+   theme(legend.position = "none",
+          axis.text = element_text(size = 20),
+          axis.title  = element_text(size = 25),
+          strip.text=element_text(size = 20),
+          legend.title = element_text(size = 20),
+          legend.text = element_text(size = 20))
+)
+
+
+
+```
+
+
+In all monitored animal categories, most of the MRSA isolates were genotyped as livestock-associated (LA)-MRSA. The detailed genotypes and their relative occurrence can be found in the different yearly Sciensano reports available on the FASFC website (in [NL](https://favv-afsca.be/nl/antibioticaresistentie-resultaten#sciensano)/[FR](https://favv-afsca.be/fr/antibioresistance-resultats#sciensano), reports in English). During the last years of the MRSA monitoring in poultry (2023), cattle (2024), and fattening pigs (2025), the prevalence of LA-MRSA among all isolated MRSA was 100% (6/6), 98.8% (83/84), and 99.0 (97/98), respectively. Hospital-associated (HA) or community-associated (CA) MRSA genotypes have also been found in animal samples (pigs, cattle or poultry) sporadically over the past years, although the source of acquisition for such cases has never been traced. Recently, a [study](https://doi.org/10.3389/fpubh.2026.1894809) (see Research highlights) used WGS to characterize seventeen non-typical (i.e., non-CC398) MRSA isolates collected between 2011 and 2021 from Belgian livestock, providing insights into their genomic diversity, spread, and potential public health relevance.
+
+\FloatBarrier
+
+## 9.4 *Enterococcus faecalis* and *Enterococcus faecium* {#paragraph74f}
+
+Surveillance of *Enterococcus faecalis* and *Enterococcus faecium* focuses on vancomycin and linezolid resistance, as well as multidrug resistance (MDR), defined as resistance to at least three of the 11 tested antibiotic classes. MDR rates are presented in Figures 42 and 43, respectively. No data were available for poultry (broilers, breeding hens, and laying hens) in 2025; data up to 2024 are therefore included for completeness.
+
+The highest MDR rates were observed for *E. faecalis* from veal calves and *E. faecium* from broilers. In veal calves, MDR in *E. faecalis* decreased significantly between 2019 and 2025 from 67.8% to 32.7% in 2025. The high MDR rate in *E. faecalis* from veal calves was mainly driven by resistance to chloramphenicol. Although chloramphenicol is no longer used in animals, use of florfenicol, which belongs to the same amphenicol class, may select for chloramphenicol-resistant strains. Chloramphenicol resistance declined from 62.6% in 2019 to 30.9% in 2025 but remained higher than in other animal categories. Resistance to erythromycin and tetracycline also declined but were still high and extremely high, respectively, in 2025 in *E. faecalis* from veal calves (reported in the English Sciensano-FASFC reports available on the [Dutch](https://favv-afsca.be/nl/antibioticaresistentie-resultaten#sciensano) and [French](https://favv-afsca.be/fr/antibioresistance-resultats#sciensano) website of the FASFC).
+
+
+
+```{r 7.4e_faecalis, fig.dim=c(16,7), fig.cap="**Figure 42** - Proportion of multidrug-resistant *Enterococcus faecalis* isolated from breeding hens, broilers, laying hens, pigs and veal calves, from 2019 to 2025. The resistance to quinupristin/ dalfopristin was not included in the multidrug resistance of *E. faecalis* due to the intrinsic resistance of this species to this antimicrobial. No data was collected for any poultry category in 2025. Data source: Sciensano-FASFC reports"}
+
+(E_faecalis_graph <- graph_data_complete_labels %>%
+   filter(Host != "Fattening turkeys")%>%
+    filter(grepl("Enterococcus faecalis",Pathogen)) %>%
+    ggplot()+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Indicator), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Indicator, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Indicator, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Indicator_colourscheme)+
+    scale_colour_manual(values = BELMAP_Indicator_colourscheme)+
+    facet_wrap(~Host, nrow = 1)+
+    scale_x_continuous(limits = c(2018,2027), breaks = seq(2019,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+   geom_richtext(aes(x = 2026.5, y = y_coord, 
+                     label = label, 
+                     fill = Indicator), stat = "unique", 
+                 colour= "white", show.legend = FALSE)+
+ #   geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+
+    labs(y= "% MDR", x= "")+
+    moiras_graph_theme()
+)  
+  
+
+
+```
+
+In contrast to *E. faecalis*, MDR rates increased in *E. faecium* from veal calves from 25.9% in 2019 to 30.8% in 2025. This trend was not significant in the BELMAP analyses on aggregated data (Poisson regression *P*-value = 0.114) but was significant in the logistic regression performed for the Sciensano-FASFC reports (reports in English, website in [NL](https://favv-afsca.be/nl/antibioticaresistentie-resultaten#sciensano)/[FR](https://favv-afsca.be/fr/antibioresistance-resultats#sciensano); Odds Ratio = 1.09; 95% CI [1.02-1.16]).
+
+Linezolid and vancomycin are critically important antibiotics in human medicine, used to treat challenging infections such as those caused by vancomycin-resistant enterococci (VRE) or MRSA. Neither linezolid nor vancomycin is licensed for common use in food-producing animals, and yet linezolid-resistant and vancomycin-resistant enterococci have been reported in food-producing animals in Belgium. Indeed, resistance to these critically important antimicrobials was observed in very low to moderate levels in *E. faecalis* throughout the study period. In *E. faecalis*, linezolid resistance ranged from low to moderate levels, reaching 10.0% in pigs in 2025 and peaking at 13.3% in veal calves in 2022 (3.6% in 2025). Resistance was also detected in broilers (0.6%) and breeding hens (3.6%) in 2021. Vancomycin resistance was detected in *E. faecalis* from pigs (1.8% in 2019) and veal calves (1.1% in 2020 and 0.9% in 2021). In *E. faecium*, linezolid resistance remained low (≤2.8%) across all animal populations, while vancomycin resistance was not detected during the study period.
+
+In this regard, it is worth mentioning that a [2019 study](https:/doi.org/10.1093/jac/dkab376) assessing the rate of linezolid-resistant staphylococci and enterococci in Belgian food-producing animals found that resistance rates varied between production categories (0–6.1% in poultry, 16.4% in veal calves, and 11.0–25.7% in pigs), with transferable resistance genes present in most isolates (97.3%, 143/147 isolates). In 2025, all linezolid-resistant strains (n=12) were characterized by the presence of the *optrA* gene (n=12 with 4 (2 *E. faecalis* and 2 *E. faecium*) isolated from veal calves and 8 (3 *E. faecalis* and 5 *E. faecium*) isolated from pigs. In addition to linezolid resistance, this gene also confers resistance to phenicols. This raises the possibility of cross-selection through the use of antibiotics other than linezolid, which is not used in animals. For instance, as [previously reported](https://doi.org/10.3390/antibiotics13080707), the use of florfenicol was associated with an increased likelihood of detecting linezolid-resistant bacteria in veal calves, sows, and fattening pigs, particularly in the digestive and respiratory tracts.
+
+```{r 7.4e_faecium, fig.dim=c(16,7), fig.cap="**Figure 43** - Proportion of multidrug-resistant (MDR) *Enterococcus faecium* isolated from breeding hens, broilers, laying hens, pigs and veal calves, 2019–2025. No data was available for any poultry category in 2025. Data source: Sciensano-FASFC reports"}
+
+
+
+(E_faecium_graph <- graph_data_complete_labels %>%
+    filter(Pathogen == "Enterococcus faecium") %>%
+    filter(Host != "Fattening turkeys")%>%
+    ggplot()+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Indicator), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Indicator, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Indicator, y = Percent_resistant_predict),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Indicator_colourscheme)+
+    scale_colour_manual(values = BELMAP_Indicator_colourscheme)+
+    geom_richtext(aes(x = 2026.5, y = y_coord, 
+                      label = label, 
+                      fill = Indicator), stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    facet_wrap(~Host, nrow = 1)+
+    scale_x_continuous(limits = c(2018,2027), breaks = seq(2019,2025,1))+
+    scale_y_continuous(limits = c(-1,100), breaks = seq(0,100,50))+
+  #  geom_text(aes(x = Year, y = 2, label = Sample_size.x), na.rm = TRUE, size = 2.5)+
+    labs(y= "% MDR", x = "")+
+    moiras_graph_theme()
+)     
+  
+```
+
+
+
+\FloatBarrier
+
+## 9.5 Recent research highlights {#paragraph75f}
+
+
+### 9.5.1 Genomic characterization of non-CC398 methicillin-resistant *Staphylococcus aureus* from Belgian livestock reveals high similarity to human-associated lineages {#subparagraph751f}
+
+
+[Bogaerts et al. (2026) *Frontiers in Public Health*](https://doi.org/10.3389/fpubh.2026.1894809)
+
+Methicillin-resistant *Staphylococcus aureus* (MRSA) is a bacterial pathogen resistant to several widely used antibiotics. Although MRSA has historically been associated with hospital- and community-associated infections, livestock-associated MRSA (LA-MRSA) has emerged as a public health concern worldwide. While the majority of studies on LA-MRSA have focused on the CC398 lineage, little is known about the other lineages circulating in livestock. This study reports the whole-genome sequencing (WGS)-based characterization of 17 non-CC398 MRSA isolates with *spa* types typically associated with human infections. The isolates were collected from healthy food-producing farm animals in Belgium between 2011 and 2021. WGS was used for typing and detecting antimicrobial resistance, virulence genes, and plasmids. Core-genome multi-locus sequence typing and single nucleotide polymorphism-based phylogenomic analyses were performed to investigate the relationship between isolates, and to compare them with publicly available genomic data. Five sequence types (STs) were identified: ST1 (*n* = 1), ST22 (*n* = 6), ST80 (*n* = 1), ST239 (*n* = 8), and ST612 (*n* = 1), all belonging to clonal complexes other than the typical livestock-associated CC398. For ST22 and ST239, we identified several isolates that showed very high genomic similarity, indicating either transmission between farms or acquisition from a common source. For ST239, we identified a shared lineage among isolates collected from laying hens and cattle throughout the study period. A comparison with public datasets revealed a high genomic similarity between the isolates from this study and globally circulating human-associated lineages, suggesting shared ancestry and clonal spread rather than direct evidence of zoonotic transmission. This study provides insights into the genomic diversity, spread, and potential public health relevance of non-CC398 MRSA lineages circulating in Belgian livestock.
+
+\newpage
+
+
+     

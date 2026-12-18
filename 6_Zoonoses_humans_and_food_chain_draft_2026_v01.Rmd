@@ -1,0 +1,641 @@
+---
+title: "![](BELMAP-logo.png){width=6in}"
+subtitle: 6. AMR in Zoonotic Pathogens
+date: "Last compiled on `r format(Sys.time(), '%B %d, %Y')`"
+output:
+  pdf_document: default
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+header-includes:
+- \usepackage{placeins}
+- \usepackage{caption}
+- \captionsetup[figure]{labelformat=empty}
+- \captionsetup[table]{labelformat=empty}
+---
+
+```{r setup5, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+```{r load_data_and_themes5, include=FALSE}
+
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+library(flextable)
+library(ftExtra)
+
+font_add("ITC Avant Garde Gothic", "./font_awesome_font_files/fontawesome-free-6.4.0-desktop/otfs/ITC_Avant_Garde_Gothic_Medium.otf")
+
+arrow_right <-  "<span style='font-family:fa-solid'>&#xf061;</span>"
+arrow_trend_up <- "<span style='font-family:fa-solid'>&#xe098;</span>"
+arrow_trend_down <- "<span style='font-family:fa-solid'>&#xe097;</span>"
+
+BELMAP_Indicator_colourscheme <- c("MDR"="#e31a1c",
+                                    "pan-S" = "#33a02c",
+                                    "MRSA" = "#1f78b4",
+                                    "ESBL producers" = "#a6cee3",
+                                    "Ciprofloxacin resistance" = "#b2df8a",
+                                    "Colistin resistance" = "#1f78b4")
+#-----------------------------------------------------------------------------------
+#2. Load data-----
+
+
+
+Zoonoses_data_campylobacter <- read_csv2(paste0(DATA_ROOT, "/Data/2.AMR/Zoonotic_AMR/C.jejuni/Campylobacter_data_2026.csv"),
+                                         trim_ws = TRUE) %>%
+  mutate(Sample_size = as.numeric(Sample_size),
+         Number_resistants = as.numeric(Number_resistants))%>%
+  filter(!is.na(Sample_size)) %>%
+  mutate(
+    Source = str_to_title(Source),
+    Pathogen = str_replace(Pathogen, "^C\\. ", "Campylobacter "),
+    Antibiotic = str_to_title(Antibiotic)
+  ) %>%
+  
+  group_by(Year, Source, Pathogen, Antibiotic) %>% # combine CHU Liege and ULB data
+  summarise(
+    Sample_size = sum(Sample_size),
+    Number_resistants = sum(Number_resistants),
+    .groups = "drop"
+  ) %>%
+  
+  group_by(Source, Pathogen, Antibiotic) %>%
+  mutate(min_year = min(Year),
+         .groups = "drop")%>%
+  
+  mutate(Year_simple = Year - min_year,
+         Year_recent = case_when(
+           grepl("Human", Source) & Year>2020 ~ "Y",
+           grepl("Human", Source) & Year<2021 ~"N",
+           grepl("Broiler|Pork|Veal|Poultry", Source)  ~ NA),
+         Percent_resistance = Number_resistants/Sample_size*100
+  ) 
+
+
+Zoonoses_data_salmonella <- read_csv2(paste0(DATA_ROOT, "/Data/2.AMR/Zoonotic_AMR/Salmonella/Salmonella_data_2026.csv")) %>%
+  rename(Number_resistants = Number_resistant,
+         Pathogen = S.Species
+  )%>%
+  mutate(Sample_size = as.numeric(Sample_size),
+         Number_resistants = as.numeric(Number_resistants))%>%
+  filter(!is.na(Sample_size)) %>%
+  
+  group_by(Source, Pathogen, Antibiotic) %>%
+  mutate(min_year = min(Year),
+         .groups = "drop")%>%
+  
+  mutate(Year_simple = Year - min_year,         
+         Percent_resistance = Number_resistants/Sample_size*100,
+         Source = str_to_title(Source),  
+         Antibiotic = str_to_title(Antibiotic),
+         Pathogen = str_to_title(Pathogen),
+         Year_recent = case_when(
+           Source == "Human"& Year>2020 ~ "Y",
+           Source == "Human"& Year<2021 ~"N",
+           Source != "Human" ~ NA)
+  ) %>%
+  mutate(Antibiotic = if_else(Antibiotic=="Cipofloxacin","Ciprofloxacin",Antibiotic))# clean pathogen names
+
+  
+
+Zoonoses_data <-  rbind(Zoonoses_data_campylobacter,Zoonoses_data_salmonella) %>%
+  mutate(
+    Host = case_when(
+      Source == "Human" ~ "Human",
+      Source == "Veal_calf_caecum" ~ "Veal",
+      Source == "Bovine Caecum" ~ "Bovine",
+      Source == "Pork/Bovine_carcases" ~ "Porcine/Bovine",
+      Source %in% c("Broiler_carcass",
+                    "Poultry_meat",
+                    "Chicken_neck Skin From Carcases",
+                    "Chicken_swabs Before Slaughter") ~ "Poultry",
+      Source %in% c("Pork_caecum", "Pork Caecum") ~ "Porcine"
+
+    )
+  )
+
+
+
+BELMAP_Zoonoses_colourscheme <- c("Gentamicin"="#33a02c",
+                                   "Tetracycline" ="#b2df8a",# ,
+                                   "Ciprofloxacin" = "#1f78b4",
+                                   "Erythromycin" = "#a6cee3",
+                                  "Pork/Bovine carcases" = "#ef6548" ,
+                                  "Pork Caecum"  = "#a50026",
+                                  "Bovine Caecum" ="#fed976"
+                                  )
+
+
+#load graph data --------------------------------------------------
+
+
+
+graph_data_models <- read.csv(paste0(DATA_ROOT,"6_zoonoses_data_and_GLM_predictions_adjusted_2026_v01.csv")) %>%
+  mutate(x_line_data = NA) %>%
+  dplyr::select(-X) %>%
+  mutate(recent_years_sign = if_else(grepl("Campylobacter coli", Pathogen), "", recent_years_sign),
+         x_line_data=case_when(
+           grepl("Por|Bovin",Host) ~ 2020,
+           grepl("Veal",Host)~2020)) %>% # remove sign for recent years when only recent data
+  mutate(recent_years_sign = if_else(grepl("Veal", Host), "", recent_years_sign))
+
+
+graph_data_no_models <- Zoonoses_data %>%    #get data for those without glm
+  mutate(category1 = paste(Host,Pathogen,Antibiotic,sep = ".")) %>%
+  filter(grepl("Human.Campylobacter coli|ine.Salmonella|Poultry.Salmonella",category1)) %>%
+  mutate(category = paste(category = paste(Source,Pathogen,Antibiotic,sep = "_"))
+                          ) %>%
+    mutate(
+      Percent_resistant = Number_resistants/Sample_size*100,
+  Percent_resistant_predict= NA,
+  Year_recent = NA,
+  CI_upper=NA,
+  CI_lower=NA,
+  Sample_size.x=Sample_size,
+  icon=NA,
+  p.value = NA,
+  signif_level_raw=NA,
+  N_test = NA,
+  adjusted_p = NA,
+  adjusted_signif = NA,
+  change_in_sig = NA,
+  recent_years_sign = NA,
+  x_line_data=case_when(
+    grepl("Poultry.Salmonella",category) ~ 2021.5,
+    grepl("Por|Bovin",category) ~ 2020,
+    grepl("Veal",category)~2020)
+) %>% 
+  dplyr::select(c(Year,Year_recent,Pathogen,Host,Source,Antibiotic,Percent_resistant,Percent_resistant_predict,
+                 CI_upper,CI_lower,Sample_size.x,icon, p.value ,signif_level_raw ,N_test,
+                 adjusted_p,adjusted_signif,change_in_sig,recent_years_sign,x_line_data))
+
+
+
+
+
+
+
+graph_data_complete <- rbind(graph_data_models,graph_data_no_models)%>%
+  mutate(label_icon = case_when(
+    icon == "upward_arrow" ~ upward_arrow,
+    icon == "downward_arrow" ~ downward_arrow,
+    icon == "equals" ~ equals,
+    icon == "oscilate" ~ oscillate,
+    is.na(icon) ~ ""),
+    adjusted_signif = if_else(is.na(adjusted_signif), "", adjusted_signif),
+    label_icon2 = case_when(
+        recent_years_sign == "arrow-right-long" & is.na(Year_recent) ~ "" ,
+        recent_years_sign == "arrow-right-long" ~ arrow_right,
+        recent_years_sign == "arrow-trend-up" ~ arrow_trend_up,
+        recent_years_sign == "arrow-trend-down" ~ arrow_trend_down,
+
+        is.na(recent_years_sign) ~ "",
+        .default = ""
+  )) %>%
+  mutate(label = paste(label_icon,adjusted_signif," ",label_icon2, sep=" ")) %>%
+  mutate(Host2 = if_else(grepl("Porc|Bov", Host), "Porcine/Bovine",Host))
+
+
+y_coords <- graph_data_complete %>%
+  group_by(Source, Host, Pathogen, Antibiotic)%>%
+  mutate(max_year = max(Year))%>%
+  filter(Year == max_year) %>%
+  
+  ungroup()%>%
+  group_by(Source, Pathogen)%>%
+  mutate(rank = rank(Percent_resistant_predict))%>%
+  ungroup() %>%
+  mutate(y_coord = case_when(
+    rank == 1 ~ 10,
+    rank == 2 ~ 30,
+    rank == 3 ~ 50,
+    rank == 4 ~ 70
+  )) %>%
+  dplyr::select(Source, Host, Pathogen,Antibiotic,y_coord)
+
+
+graph_data_complete_labels <- left_join(graph_data_complete,y_coords, by = c("Source","Host", "Pathogen","Antibiotic"))%>%
+  mutate(Antibiotic = if_else(Antibiotic=="Cipofloxacin","Ciprofloxacin",Antibiotic))
+
+
+
+# Calculation table: see R scripts
+
+Salmonella_table <-tribble(
+  ~Serotype, ~`N. total (a)`, ~`% total (a)`, ~`Serotype `, ~`N. total (b)`, ~`% total (b)`, ~`Serotype  `, ~`N. total (b) `, ~`% total (b) `,
+  "Typhimurium","13 039","46.8","Infantis","304","32.8","Typhimurium","280","53.5",
+
+  "Enteritidis","6 363","22.8","Paratyphi B var, L(+) Tartrate+","260","28.0","Derby","138","26.4",
+
+  "Infantis", "591","2.1","Enteritidis",  "83", "8.9","Rissen", "17", "3.3")
+
+
+     
+
+
+```
+
+\newpage
+
+# 8. Zoonotic pathogens in humans and the food chain
+
+<!--
+**Contents**
+
+8.1 [Methodology](#paragraph61z)\
+8.2 [*Salmonella*](#paragraph62z)\
+8.3 [*Campylobacter*](#paragraph63z)\
+8.4 [Recent research highlight](#paragraph64z)\
+8.4.1 [Occurrence of Antimicrobial Resistance in Indicator Bacteria and *Campylobacter* spp. Isolated from Commercial Raw-Meat-Based Food for Dogs and Cats in Belgium](#subparagraph64z1)\
+-->
+
+A zoonosis is an infectious disease caused by a pathogen that can be naturally transmitted
+between animal and human hosts. Zoonotic pathogens may be bacterial, viral, fungal, prion,
+or parasitic, and may spread to humans through direct contact or indirectly through
+food, water, or the environment. Many of these microorganisms are
+commonly found in the intestines of healthy, food-producing animals. The
+most common zoonotic diseases are caused by consuming food or drinking
+water contaminated with pathogenic bacteria, such as *Salmonella* spp.
+and *Campylobacter* spp., for which AMR can complicate the treatment and control of severe zoonotic infections. 
+Both salmonellosis and campylobacteriosis are generally self-limiting, and antimicrobial treatment is mainly reserved for severe or prolonged infections and vulnerable patients. 
+Moreover, neither *Salmonella* nor *Campylobacter* is part of the normal human microbiota. Consequently, these bacteria are not routinely exposed to antimicrobials consumed by humans, and in either bacterium, a direct association between AMC in humans and AMR to the corresponding antimicrobial classes is not readily expected. Instead, resistance in human isolates may be influenced by resistant strains in animal reservoirs and their transmission through the food chain. For *Salmonella*, the low availability of certain serovars (with varying epidemiology and resistance characteristics) in different sectors complicates identifying an association between antimicrobial consumption in animals and *Salmonella* resistance patterns in humans, as discussed in the most recent [JIACRA IV report](https://www.ema.europa.eu/en/veterinary-regulatory-overview/antimicrobial-resistance-veterinary-medicine/analysis-antimicrobial-consumption-resistance-jiacra-reports).
+
+## 8.1 Methodology {#paragraph61z}
+
+Data on AMR in human salmonellosis were collected from the NRC *Salmonella*, which receives approx. `r paste0("2", "\u00A0", "500")` samples annually and is the only laboratory in Belgium performing routine serotyping of *S. enterica*. A 2021 study concluded that the coverage of the NRC surveillance system was estimated to be 83-85%, allowing [reliable estimates of national resistance levels based on NRC data](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8389443/). In contrast, national AMR data for *C. jejuni* and *C. coli* could not be based on data from the NRC *Campylobacter*, because only invasive and/or multi-resistant strains are sent to the NRC, not reflecting the actual epidemiology. Instead,  ciprofloxacin and erythromycin resistance data were obtained from routine analysis of *Campylobacter jejuni* (*C. jejuni*) and *Campylobacter coli* (*C. coli*) isolated from stool specimens (2011-2025, n~C.jejuni~ = `r paste0("5", "\u00A0", "315")`; n~C. coli~ = 373) in two large university laboratories, LHUB-ULB and the laboratory of CHU Liège.
+
+For non-human samples, the European Directive 2003/99/EC requires Member States to ensure a monitoring system is in place that provides comparable data on the occurrence of AMR in zoonotic agents and other agents threatening public health. This monitoring of non-human isolates should supplement the monitoring of AMR in human isolates conducted in accordance with Decision No 1082/2013/EU. Commission Implementing Decision (EU) 2020/1729, applicable from 2021 to 2027 and repealing the former Implementing Decision 2013/652/EU, harmonizes the monitoring of AMR in *Salmonella* spp., *C. coli*, and *C. jejuni* from specified animal populations. For *Salmonella* spp., the Decision also provides for the testing of fresh broiler and turkey meat sampled at border control posts. In contrast, monitoring of *C. jejuni* and *C. coli* under this Decision is based on cecal-content samples collected at slaughter and does not include fresh-meat sampling. 
+
+Since 1 January 2021, Commission Implementing Decision 2020/1729 has updated the panel of antimicrobials to be monitored and added a new antibiotic, amikacin, to the monitoring of *E. coli* and *Salmonella* spp. isolates. It also removed nalidixic acid and streptomycin while adding ertapenem and chloramphenicol to the monitoring of *C. coli* and *C. jejuni*. In Belgium, in even-numbered years, *Salmonella* spp. isolates are collected from poultry (broilers and fattening turkeys) before slaughter in the framework of the national control program to comply with the EC No 2160/2003 regulation. In odd-numbered years, *Salmonella* spp. isolates are collected from cecal samples at the slaughterhouse from fattening pigs and veal calves. These isolates are tested for antimicrobial susceptibility following the method described in Decision 2020/1729, and are included in the AMR surveillance. In addition, isolates of *Salmonella* spp. collected in the framework of the official sampling of feed and the food chain are tested for the detection of resistance genes via whole genome sequencing (WGS) since 2023, replacing antimicrobial susceptibility testing.
+
+Antimicrobial surveillance of *C. jejuni* isolated from food-producing animals includes sampling the cecal contents of broilers and turkeys at slaughter as described by the European Decision 2013/652/EU. With the implementation of the Decision 2020/1729, this surveillance was extended to isolates of *C. coli*, including sampling of the cecal contents of fattening pigs for the surveillance of *C. coli* and veal calves for *C. coli* and *C. jejuni*. A minimum of 170 *C. jejuni* and *C. coli*, isolated from cecal samples at the slaughterhouse, are tested for resistance to ciprofloxacin, tetracycline, erythromycin, and gentamicin. Streptomycin and nalidixic acid were additionally included in the monitoring panel from 2011 to 2020, whereas ertapenem and chloramphenicol have been included since 2021, in accordance with the applicable European Decisions. From 2021 onward, isolation has been performed according to the EURL-*Campylobacter* protocol for the isolation, identification, and storage of *C. jejuni* and/or *C. coli* within the framework of [AMR monitoring](https://www.sva.se/en/about-us/eurl-campylobacter/laboratory-procedures/).
+
+AMR surveillance of *C. jejuni* and *C. coli* isolated from food samples was previously conducted through official national sampling of poultry meat obtained from the transformation and distribution sector, but was discontinued from 2025 onward. During the period in which it was conducted, *C. jejuni* and *C. coli* isolates were obtained from broiler carcasses according to [ISO 10272–1](https://www.iso.org/standard/63225.html) and tested for antimicrobial susceptibility using the methodology described in Commission Implementing Decision (EU) 2020/1729.
+
+
+\FloatBarrier
+
+## 8.2 *Salmonella* {#paragraph62z}
+
+Non-typhoidal *Salmonella* (NTS) serovars are the second most common cause of foodborne outbreaks. As antimicrobial resistance patterns are strongly serovar-specific, data are presented and analyzed separately for the three most prevalent serovars among human isolates, food-producing animals, and food, which together account for ~70% of all *Salmonella* samples across sectors (Table 3). In broilers, cattle, and pigs, *Salmonella* isolates are distributed across multiple serovars, while the overall prevalence of *Salmonella* is particularly low in cattle and pigs. Although up to 170 isolates may be collected from some animal populations in accordance with Commission Implementing Decision (EU) 2020/1729, obtaining 170 isolates for each serovar would have required testing an excessively large number of samples. The available data were therefore insufficient for robust serovar-level statistical analyses, and trend analyses of antimicrobial resistance in *Salmonella* from food-producing animals were not performed.
+
+\FloatBarrier
+
+```{r 6.2_salmonella_table}
+
+
+
+Salmonella_flextable <- flextable(Salmonella_table) %>%
+  add_header_row(
+    values = c("Human Sector", "Chickens", "Porcine/bovine"),
+    colwidths = c(3, 3, 3)
+  ) %>%
+  add_footer_lines(
+    "(a) Analyzed at the NRC between 01/01/2014 and 31/12/2024. All isolates are from human patients."
+  ) %>%
+  add_footer_lines(
+    "(b) Analyzed at the NRL-AMR Food Pathogens between 01/01/2014 and 31/12/2025. Isolates were obtained from animal carcasses (2014–2020) or from animals before slaughter (2021–2025)"
+  ) %>%
+  set_caption(
+    caption = as_paragraph(
+      as_chunk(
+        "Table 3. Overview of the most prevalent",
+        props = fp_text_default(
+          font.family = "Gill Sans MT",
+          bold = FALSE,
+          italic = FALSE
+        )
+      ),
+      as_chunk(
+        " Salmonella ",
+        props = fp_text_default(
+          font.family = "Gill Sans MT",
+          bold = FALSE,
+          italic = TRUE
+        )
+      ),
+      as_chunk(
+        "serotypes identified across sectors in Belgium.",
+        props = fp_text_default(
+          font.family = "Gill Sans MT",
+          bold = FALSE,
+          italic = FALSE
+        )
+      )
+    )
+  ) %>%
+  fontsize(size = 9, part = "all") %>%
+  colformat_md(part = "all") %>%
+  font(fontname = "Gill Sans MT", part = "all") %>%
+  
+  # Fixed total width = 6.3 inches
+  width(j = 1:9, width = 0.70) %>%
+  
+  set_table_properties(
+    layout = "fixed",
+    width = 1
+  )
+Salmonella_flextable 
+
+
+```
+
+
+Since 2014, resistance in non-typhoid *Salmonella* serovars has remained generally low across sectors. Yet, in human isolates, ciprofloxacin resistance (MIC~CIP~ \>0.064 µg/mL) increased in *S*. Typhimurium, from 2.6% in 2011 to 14.9% in 2025, and in *S*. Enteritidis from 20.0% to 24.5% over the same period (Figure 38). Resistance in *S*. Infantis from human isolates also increased until 2021 but has remained more stable in recent years. In addition, high-level ciprofloxacin resistance (MIC~CIP~ \>2 µg/mL) remains rare among human isolates and is mainly observed in *S*. Typhi and *S*. Kentucky, which together account for only 2% of human infections. In non-human samples, highest levels of ciprofloxacin resistance are observed in *S.* Infantis isolates from poultry (peaking at 98.6% in 2018, 81.8% in 2024 following methodology changes).
+
+The occurrence of extended spectrum beta-lactamases (ESBL)-producers and macrolide resistance (MIC~AZM~ \>16 µg/ml) remained below 5% across all serotypes and sectors, with no reported macrolide-resistant or ESBL-producing isolates in food-producing animals in 2025.
+
+MDR was reported in 11.8% of all human isolates in 2024 (all serotypes combined). Among *S.* Infantis, a moderate proportion of multidrug resistance was observed (15% in 2024). This MDR pattern may be linked to the [international spread of the pESI megaplasmid](https://doi.org/10.1099/mgen.0.000365), carrying multiple AMR genes, in *S.* Infantis from humans and poultry. WGS of one *S.* Infantis from poultry meat preparation has confirmed this MDR pattern including resistance to 3^rd^-generation cephalosporins (*bla*~CTX-M-3~), tetracycline (*tetA*), sulfonamide (*sul1*), and trimethoprim (*dfrA14*), coupled with chromosomal point mutation in *gyrA* p.S83Y conferring resistance to nalidixic acid and ciprofloxacin. The isolate also contained the IncFIB(pN55391) replicon, which may indicate the presence of a pESI or pESI-like megaplasmid.
+
+In *Salmonella* samples from pork and bovine, resistance to critical antibiotics is rare (<5%). When comparing patterns between host species, however, the results should be interpreted with caution because of differences in the number of isolates and the potential impact of low prevalence. For example, in 2025, 114 *S.* Typhimurium isolates were reported for human samples, compared with 30 isolates from porcine samples (sample size 300) and 1 isolate from bovine samples (sample size 300) (see appendix for full dataset).
+
+
+
+```{r 6.2_salmonella, fig.dim=c(18,18), fig.cap="**Figure 38** - Overview of ciprofloxacin resistance in the main *Salmonella* serovars isolated from humans, broilers, and bovine/pork. In all isolates, the breakpoint of 0.064 ug/ml is used to define ciprofloxacin (CIP) resistance. Light grey years indicate years with no data collection; years with data collection are indicated in black. In 2023, surveillance of human *S.* Enteritidis and *S.* Typhimurium strains was based on NGS, limiting the number of phenotypical MIC analyses performed for these serovars. Red vertical lines indicate a change in methodology, in pork/bovine: sampling pre 2021 comprised swabs from carcasses, post 2021 this comprises cecal samples; in broilers: sampling pre 2021 comprised neck skin from broiler carcasses while 2022 data correspond to isolates from boot swabs at farm level for broilers before slaughter. These matrix changes reflect the requirements of Decisions 2013/652/EU (2014–2020) and 2020/1729 (2021–2027). Because the sampling matrices are not directly comparable, no direct comparisons should be made and therefore no models were fit to this data. Data source: NRC *Salmonella* and NRL-AMR Food Pathogens, 2014–2025"}
+
+
+graph_data_Salmonella_h <- graph_data_complete_labels %>%
+  filter(grepl("Salmonella",Pathogen)) %>%
+  filter(grepl("Human",Host)) %>% # sep into hosts
+  filter(grepl("Typhi|Ent|Infant",Pathogen))
+
+graph_data_Salmonella_p <- graph_data_complete_labels %>%#select species to report for humans
+  filter(grepl("Salmonella",Pathogen)) %>%
+  filter(grepl("Chicken",Source)) %>%
+  mutate(Host = "Broilers")
+
+graph_data_Salmonella_pb <- graph_data_complete_labels %>%
+  filter(grepl("Salmonella",Pathogen))  %>%
+  filter(grepl("Por|Bov",Host)) %>%
+  mutate(Source = str_replace_all(Source,"_"," "))
+
+
+
+graph_data_Salmonella_h1 <- graph_data_Salmonella_h %>%
+  mutate(h_line_data = if_else(Pathogen == "Salmonella Infantis", NA, 2022.5)) 
+
+years_no_data_salm <- data.frame(
+  Year = 2014:2023,
+  y = -1,
+  label = 2014:2023
+)
+
+
+Salmonella_graph_h <- graph_data_Salmonella_h1 %>%
+    ggplot()+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.1)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+        # geom_vline(aes(xintercept = h_line_data), colour = "red", linetype= "dashed", data =graph_data_Salmonella_h1 )+
+    scale_fill_manual(values = BELMAP_Zoonoses_colourscheme, labels = "CIP Resistance")+
+    scale_colour_manual(values = BELMAP_Zoonoses_colourscheme)+
+    geom_richtext(aes(x = 2026, y = 70, 
+                      label = label, 
+                      fill = Antibiotic), stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+    facet_grid(Host ~ Pathogen)+
+    scale_y_continuous(limits = c(-10,100), breaks = seq(0,100,50))+
+  
+  # Years without data in lightgrey
+  geom_text(data = years_no_data_salm, aes(x = Year, y = y, label = label),
+    size = 3.5, angle = 90, colour = "lightgrey", hjust = 1
+    ) +
+  # Add years with data in dark
+  geom_text(aes(x = Year, y = -1, label = Year), na.rm = TRUE, size = 3.5, angle = 90, colour = "black", hjust = 1)+ 
+  xlim(NA,2027)+
+  moiras_graph_theme()+
+  labs(y= "% Resistance", x= "")+
+  theme(axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        legend.position = "none",
+        legend.direction = "horizontal",
+        strip.text=element_text(size = 20),
+        axis.title  = element_text(size = 25),
+        axis.text = element_text(size = 20)) 
+
+
+
+
+
+Salmonella_graph_p <- graph_data_Salmonella_p %>%
+    ggplot()+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_vline(aes(xintercept = 2021), colour = "red", linetype= "dashed")+
+    scale_fill_manual(values = BELMAP_Zoonoses_colourscheme)+
+    scale_fill_manual(values = BELMAP_Zoonoses_colourscheme)+
+    scale_colour_manual(values = BELMAP_Zoonoses_colourscheme)+
+    geom_richtext(aes(x = 2026, y = y_coord, 
+                      label = label, 
+                      fill = Antibiotic), stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+    facet_grid(Host ~ Pathogen)+
+    scale_y_continuous(limits = c(-10,100), breaks = seq(0,100,50))+
+  
+    # Years without data in lightgrey
+  geom_text(data = years_no_data_salm, aes(x = Year, y = y, label = label),
+    size = 3.5, angle = 90, colour = "lightgrey", hjust = 1
+    ) +
+  # Add years with data in dark
+  geom_text(aes(x = Year, y = -1, label = Year), na.rm = TRUE, size = 3.5, angle = 90, colour = "black", hjust = 1)+ 
+  
+    moiras_graph_theme()+
+    labs(y= "% Resistance", x= "")+
+    theme(axis.text.x = element_blank(),
+          axis.ticks.x = element_blank(),
+          axis.title  = element_text(size = 25),
+          strip.text=element_text(size = 20),
+          legend.position = "none",
+          axis.text = element_text(size = 20))
+
+Salmonella_graph_pb <- graph_data_Salmonella_pb %>%
+    ggplot()+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic,colour = Source), stat="identity", position = "dodge", size = 1)+
+    geom_vline(aes(xintercept =2020), colour = "red", linetype= "dashed")+
+    # geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = Percent_resistant_predict), alpha = 0.1)+
+    # geom_smooth(aes(x=Year, colour = Antibiotic, y = Percent_resistant_predict),stat = "identity")+
+    # geom_richtext(aes(x = 2023.5, y = y_coord, 
+    #                   label = label, 
+    #                   fill = Antibiotic), stat = "unique", 
+    #               colour= "white", show.legend = FALSE)+
+    # # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+    facet_grid(Host2~ Pathogen )+
+    scale_fill_manual(values = BELMAP_Zoonoses_colourscheme)+
+    scale_colour_manual(values = BELMAP_Zoonoses_colourscheme)+
+    scale_y_continuous(limits = c(-10,100), breaks = seq(0,100,50))+
+       # Years without data in lightgrey
+    geom_text(data = years_no_data_salm, aes(x = Year, y = y, label = label),
+            size = 3.5, angle = 90, colour = "lightgrey", hjust = 1
+    ) +
+    # Add years with data in dark
+    geom_text(aes(x = Year, y = -1, label = Year), na.rm = TRUE, size = 3.5, angle = 90, colour = "black", hjust = 1)+ 
+    moiras_graph_theme()+
+    labs(y= "% Resistance", x= "")+
+    theme(axis.text.x = element_blank(),
+          axis.ticks.x = element_blank(),
+          legend.position = "bottom",
+          axis.title  = element_text(size = 25),
+          strip.text=element_text(size = 20),
+          axis.text = element_text(size = 20),
+          legend.title = element_text(size = 18),
+          legend.text = element_text(size = 17.5)
+
+)
+
+Salmonella_graph_h/Salmonella_graph_p/(Salmonella_graph_pb+plot_spacer()) + plot_layout(widths=c(2,1)) 
+
+
+```
+
+\FloatBarrier
+
+## 8.3 *Campylobacter* {#paragraph63z}
+
+
+Although campylobacteriosis is usually self-limiting and does not require antimicrobial treatment, severe infections may need therapy. Macrolides remain the preferred first-line treatment, while alternative options should be guided by antimicrobial susceptibility testing and clinical context. Poultry is a major source of *Campylobacter*, particularly *C. jejuni*, the species most frequently associated with digestive campylobacteriosis in humans. Due to budgetary restrictions, *C. jejuni* sampling in poultry meat was discontinued in 2025; data up to 2024 are therefore presented for completeness.
+Overall, *C. coli* has higher resistance levels than *C. jejuni*. Ciprofloxacin resistance among *C. jejuni* isolates remained relatively stable across the four sectors, with \>50% of isolates resistant in each sector (Figure 39). However, there is some evidence of an increase in ciprofloxacin resistance in isolates from human samples in the last 5 years. Erythromycin resistance remained below 1% in human samples but increased in poultry meat samples between 2011 and 2024.
+
+```{r 6.3_campy, fig.dim=c(18,14), fig.cap="**Figure 39** - An overview of resistance to ciprofloxacin (CIP), erythromycin (ERY), gentamycin (GEN), and tetracycline (TET) in *C. jejuni* and *C. coli* isolated from humans, poultry, porcine, and bovine samples. Human samples represent *C. jejuni* and *C. coli* isolated from routine stool specimens in LHUB-ULB and CHU Liège (2011-2025, n~total~ = 5\u00A0688). Sample sizes for *C. coli* from human stool samples were too low to perform trend analysis (n~annual~ range 11-43). Sampling of *C. jejuni* from poultry meat was discontinued in 2025; data through 2024 are shown for completeness. Light grey years indicate years with no data collection; years with data collection are indicated in black. Red vertical lines indicate a change in methodology, here the expansion of surveillance. Due to insufficient data points, no statistical analysis was performed for the *C. jejuni* isolates from veal calf caecum or the *C. coli* data. Data source: LHUB-ULB, CHU Liège and NRL-AMR Food Pathogens, 2014–2025"}
+
+#6.3 Campylobacter_species -----------------------------------
+
+years_no_data_camp <- data.frame(
+  Year = 2014:2023,
+  y = -1,
+  label = 2014:2023
+)
+C.jejuni_graph <- graph_data_complete_labels %>%
+    filter(grepl("Campylobacter je",Pathogen)) %>%
+   mutate(Source2 = str_replace_all(Source,"_"," ")) %>%
+   ggplot()+
+   geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+   geom_vline(aes(xintercept =x_line_data), colour = "red", linetype= "dashed")+ 
+   geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = as.numeric(Percent_resistant_predict)), alpha = 0.25)+
+   geom_smooth(aes(x=Year, colour = Antibiotic, y = as.numeric(Percent_resistant_predict)),stat = "identity")+
+   scale_fill_manual(values = BELMAP_Zoonoses_colourscheme)+
+   scale_colour_manual(values = BELMAP_Zoonoses_colourscheme)+
+   facet_grid(Pathogen ~ Source2, scales = "free_x", space = "free")+
+   # geom_richtext( size = 16, hjust = 0, label.colour = NA) +
+   #scale_x_continuous(pretty_breaks())+
+   # scale_x_continuous(
+   #   breaks = unique(graph_data_complete_labels$Year),
+   #   labels = unique(graph_data_complete_labels$Year))+
+   scale_y_continuous(limits = c(-10,100), breaks = seq(0,100,50))+
+   xlim(NA, 2027)+
+   geom_richtext(aes(x = 2026, y = y_coord, 
+                     label = label, 
+                     fill = Antibiotic), stat = "unique", 
+                 colour= "white", show.legend = FALSE)+
+   # fill = NA, label.color = NA, # remove background and outline
+   # label.padding = grid::unit(rep(0, 4), "pt")) +
+   # annotate(geom = text, x = seq(min(graph_data_complete_labels$Year, na.rm = TRUE),max(graph_data_complete_labels$Year, na.rm = TRUE),by=1), y = -3, 
+   #          label = seq(min(graph_data_complete_labels$Year, na.rm = TRUE), size = 2.5, angle = 90, colour = "light grey")+  #make this additional for interactive report
+  
+    
+  # Years without data in lightgrey
+  geom_text(data = years_no_data_camp, aes(x = Year, y = y, label = label),
+    size = 3.5, angle = 90, colour = "lightgrey", hjust = 1
+    ) +
+  # Add years with data in dark
+  geom_text(aes(x = Year, y = -1, label = Year), na.rm = TRUE, size = 3.5, angle = 90, colour = "black", hjust = 1)+ 
+  
+   moiras_graph_theme()+
+   labs(y= "% Resistance")+
+  theme(axis.text.x = element_blank(),
+        axis.ticks.x = element_blank(),
+        strip.text=element_text(size = 25),
+        axis.text = element_text(size = 20),
+        axis.title  = element_text(size = 25),
+        legend.position = "top",
+        legend.title = element_text(size = 20),
+        legend.text = element_text(size = 20)
+  ) 
+
+
+
+C.coli_graph <- graph_data_complete_labels %>%
+    filter(grepl("Campylobacter co",Pathogen)) %>%
+    mutate(label1 = if_else(grepl("NA",label), "", label)) %>%
+    ggplot()+
+    geom_bar(aes(x=Year, y = as.numeric(Percent_resistant), fill = Antibiotic), stat="identity", position = "dodge")+
+    geom_vline(aes(xintercept =x_line_data), colour = "red", linetype= "dashed")+ 
+    geom_ribbon(aes(x=Year, fill = Antibiotic, ymin = CI_lower, ymax = CI_upper, y = as.numeric(Percent_resistant_predict)), alpha = 0.25)+
+    geom_smooth(aes(x=Year, colour = Antibiotic, y = as.numeric(Percent_resistant_predict)),stat = "identity")+
+    scale_fill_manual(values = BELMAP_Zoonoses_colourscheme)+
+    scale_colour_manual(values = BELMAP_Zoonoses_colourscheme)+
+    facet_grid(Pathogen ~ Host)+
+    scale_y_continuous(limits = c(-10,100), breaks = seq(0,100,50))+
+    geom_richtext(aes(x = 2026.5, y = y_coord, 
+                      label = label1, 
+                      fill = Antibiotic), stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    # fill = NA, label.color = NA, # remove background and outline
+    # label.padding = grid::unit(rep(0, 4), "pt")) +
+    # annotate(geom = text, x = seq(min(graph_data_complete_labels$Year, na.rm = TRUE),max(graph_data_complete_labels$Year, na.rm = TRUE),by=1), y = -3, 
+    #          label = seq(min(graph_data_complete_labels$Year, na.rm = TRUE), size = 2.5, angle = 90, colour = "light grey")+  #make this additional for interactive report
+     
+    # Years without data in lightgrey
+    geom_text(data = years_no_data_camp, aes(x = Year, y = y, label = label),
+      size = 3.5, angle = 90, colour = "lightgrey", hjust = 1
+      ) +
+  
+    # Add years with data in dark
+    geom_text(aes(x = Year, y = -1, label = Year), na.rm = TRUE, size = 3.5, angle = 90, colour = "black", hjust = 1)+     xlim(NA, 2027)+
+  
+    moiras_graph_theme()+
+    labs(y= "% Resistance")+
+    theme(axis.text.x = element_blank(),
+          axis.ticks.x = element_blank(),
+          legend.position = "none",
+          axis.text = element_text(size = 20),
+          axis.title  = element_text(size = 25),
+          strip.text=element_text(size = 20),
+          legend.title = element_text(size = 20),
+          legend.text = element_text(size = 20)
+          )   
+
+C.jejuni_graph/( plot_spacer()+ C.coli_graph + plot_layout(widths = c(1,3)))
+
+
+
+```
+
+Although worrying high levels of resistance are observed in *C. jejuni* and *C. coli* isolates from porcine and veal samples (e.g. >90% resistance to ciprofloxacin and tetracycline in *C. coli* isolates from veal calf caeca), the proportion of erythromycin resistance remained very low to moderate. In 2022, erythromycin resistance in *C. jejuni* isolates from veal calves in the framework of the national AMR surveillance program was reported at 15%, representing an increase compared with 2021 (4.8%). To investigate the exceptionally high levels of resistance observed in some isolates, WGS was performed on a subset of five *C. jejuni* isolates from veal cecal contents. All five belonged to the same sequence type (ST) complex, ST-828, and harboured the A2075G mutation in the 23S rRNA gene, a recognized mechanism of high-level macrolide resistance associated with resistance to erythromycin and other macrolides, including azithromycin ^[Garcia-Graells et
+al. (2023), High Resistance to Erythromycin in *Campylobacter jejuni* from veal calves,
+*27^th^ Conference on Food Microbiology (BSFM VZW/ASBL)* 12-13/10/2023].
+Within the framework of the national AMR surveillance in healthy animals, [another study](https://hdl.handle.net/20.500.14493/6564) was conducted in 2023 to investigate the resistance to ertapenem, ciprofloxacin, and tetracycline in *C. coli* isolates from broiler cecal contents sampled at the slaughterhouse. Twelve of the 14 selected isolates from the national control program harbored the chromosomal point mutation *gyrA*p.T86I, which confers resistance to ciprofloxacin, as well as the *tet(O)* gene, associated with tetracycline resistance. In addition, all but one isolate harbored *bla*~OXA-61~, a beta-lactamase gene associated with resistance to beta-lactam antibiotics. All 14 *C. coli* isolates belonged to the same ST-828 complex, comprising five STs ^[Bricteux et al. Resistance to carbapenems in *Campylobacter coli *isolated from broiler caeca at the slaughterhouse. *29^th^ Conference on Food Microbiology (BSFM VZW/ASBL)* 2-3/10/2023].
+
+
+
+\FloatBarrier
+## 8.4 Recent research highlights {#paragraph64z} 
+
+### 8.4.1 Occurrence of Antimicrobial Resistance in Indicator Bacteria and *Campylobacter* spp. Isolated from Commercial Raw-Meat-Based Food for Dogs and Cats in Belgium {#subparagraph64z1}    
+[He et al. (2026) *Antibiotics (Basel)*](https://www.mdpi.com/2079-6382/15/3/282).  
+
+**Background**
+Raw-meat-based diets (RMBDs) for companion animals have gained popularity but may serve as vehicles for antimicrobial-resistant (AMR) bacteria, posing risks to animal and public health. This study investigated the occurrence and risk factors of AMR in indicator bacteria (*Escherichia coli*, *Enterococcus faecalis*, *Enterococcus faecium*) and *Campylobacter* spp. from commercial RMBD products. 
+
+**Methods**
+In 2023, 50 RMBD samples were collected in Belgium, representing 21 brands from five countries. After both selective and non-selective isolation and MALDI-TOF identification, antimicrobial susceptibility testing of the isolates was performed using broth microdilution. 
+
+**Results**
+From non-selective media, *E. coli* was found in 45 samples (90.0%), *E. faecalis* in 31 samples (62.0%), *E. faecium* in 23 samples (46.0%), and *Campylobacter* spp. in 3 samples (6.0%). Among these, one *E. faecalis* strain with acquired resistance to vancomycin and daptomycin was isolated. Multidrug resistance (MDR) was identified in 17 isolates from 15 samples (30.0%), including 14 MDR *E. coli*, 1 MDR *E. faecalis*, and 2 MDR *E. faecium*. From selective media, presumptive ESBL/AmpC-producing *E. coli* were detected in 17 samples (34.0%), and 5 *E. faecium* from linezolid-supplemented media were confirmed by the broth microdilution method. Samples from Belgian origin showed significantly higher *E. faecium* prevalence (76.5%) compared to Dutch samples (21.4%) (OR = 11.9, p < 0.001). Minor livestock sources were associated with increased MDR risk (OR = 5.52, p = 0.016). 
+
+**Conclusions**
+Commercial RMBDs in Belgium exhibit widespread bacterial contamination with concerning AMR patterns. These findings highlight the need for improved production standards in the RMBD industry and the need to raise awareness in pet owners.
+

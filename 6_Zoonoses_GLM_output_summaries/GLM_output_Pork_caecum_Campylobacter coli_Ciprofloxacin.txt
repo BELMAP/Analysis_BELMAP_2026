@@ -1,0 +1,138 @@
+====================================================
+Analysis for AMR Veterinary pathogens for: Pork_caecum_Campylobacter coli_Ciprofloxacin
+====================================================
+SELECTED MODEL----------------------------
+
+Call:  glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+(Intercept)  Year_simple  
+    -0.7931      -0.0301  
+
+Degrees of Freedom: 4 Total (i.e. Null);  3 Residual
+Null Deviance:	    1.834 
+Residual Deviance: 1.209 	AIC: 35.66
+
+MODEL SUMMARY----------------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -0.79306    0.09054  -8.759   <2e-16 ***
+Year_simple -0.03010    0.03811  -0.790     0.43    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 1.8336  on 4  degrees of freedom
+Residual deviance: 1.2093  on 3  degrees of freedom
+AIC: 35.662
+
+Number of Fisher Scoring iterations: 3
+
+
+TESTS FOR DISPERSION--------------------
+Dispersion parameter = 0.406727278364326 (>1 indicates overdispersion)
+
+Overdispersion test:
+
+	Overdispersion test
+
+data:  poisson_model
+z = -11.223, p-value = 1
+alternative hypothesis: true dispersion is greater than 1
+sample estimates:
+dispersion 
+ 0.2440994 
+
+
+Underdispersion test:
+
+	Underdispersion test
+
+data:  poisson_model
+z = -11.223, p-value < 2.2e-16
+alternative hypothesis: true dispersion is less than 1
+sample estimates:
+dispersion 
+ 0.2440994 
+
+
+MODEL COMPARISON: POISSON VS NEGATIVE BINOMIAL--------------------
+Likelihood ratio test:
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size))
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size))
+  #Df  LogLik Df Chisq Pr(>Chisq)
+1   2 -15.831                    
+2   3 -15.831  1 1e-04     0.9942
+
+AIC Poisson: 41.6623270641714
+AIC NB: 61.6623793244362
+Delta AIC: 20.0000522602648
+
+POISSON MODEL--------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -0.79306    0.09054  -8.759   <2e-16 ***
+Year_simple -0.03010    0.03811  -0.790     0.43    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 1.8336  on 4  degrees of freedom
+Residual deviance: 1.2093  on 3  degrees of freedom
+AIC: 35.662
+
+Number of Fisher Scoring iterations: 3
+
+
+NEGATIVE BINOMIAL MODEL--------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 5124720.717, link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -0.79306    0.09054  -8.759   <2e-16 ***
+Year_simple -0.03010    0.03811  -0.790     0.43    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(5124721) family taken to be 1)
+
+    Null deviance: 1.8336  on 4  degrees of freedom
+Residual deviance: 1.2093  on 3  degrees of freedom
+AIC: 37.662
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  5124721 
+          Std. Err.:  385608354 
+Warning while fitting theta: iteration limit reached 
+
+ 2 x log-likelihood:  -31.662 
+
+ZERO INFLATION CHECK--------------------
+
+Poisson ZI test = 
+NULL
+
+NB ZI test = 
+NULL
+
+

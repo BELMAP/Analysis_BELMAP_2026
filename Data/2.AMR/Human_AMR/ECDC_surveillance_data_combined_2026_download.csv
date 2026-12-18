@@ -1,0 +1,833 @@
+Pathogen;Antibiotic;Year;Sample_size;Number_resistants;Percent_resistant;Region;Surveillance;Matrix;category
+Acinetobacter;Aminoglycosides;2012;3130;1842;58,84984025559105447;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2013;4143;2116;51,07410089307264656;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2014;4209;2175;51,67498218104063312;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2015;5019;2669;53,17792388922095626;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2016;5585;2637;47,21575649059982283;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2017;6074;2834;46,65788607178136260;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2018;6469;3067;47,41072808780337056;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2019;5926;2781;46,92878839014512238;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2020;7297;4289;58,77757982732629927;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2021;10989;7612;69,26926926926927308;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2022;9242;5576;60,33326119887470185;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2023;8618;5178;60,08354606637270479;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2024;9678;4731;48,88406695598263951;Europe;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2012;3221;1840;57,12511642347097052;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2013;4122;2127;51,60116448326055405;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2014;4293;2243;52,24784532960633499;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2015;5073;2793;55,05617977528090279;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2016;5616;2713;48,30840455840456116;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2017;6209;3005;48,39748751811885796;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2018;6543;3263;49,87009017270365518;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2019;5969;2752;46,10487518847378396;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2020;7535;4478;59,42932979429329521;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2021;11326;8021;70,81935369945259140;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2022;9474;5941;62,70846527337977960;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2023;8893;5624;63,24075115259192614;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;Carbapenem;2024;10335;5374;51,99806482825351139;Europe;EARS;Blood_CSF;Acinetobacter_Carbapenem_Europe_Blood_CSF
+Acinetobacter;MDR;2012;2997;1496;49,91658324991658446;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2013;3967;1772;44,66851525081925445;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2014;4095;1860;45,42124542124542330;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2015;4922;2401;48,78098334010564940;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2016;5441;2339;42,98842124609446813;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2017;5904;2530;42,85230352303523205;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2018;6310;2851;45,18225039619651540;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2019;5701;2487;43,62392562708296850;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2020;7133;4060;56,91854759568204258;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2021;10762;7311;67,93346961531312900;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2022;8908;5240;58,82352941176471006;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2023;8459;4977;58,83674193167041011;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;MDR;2024;9435;4489;47,57816640169581746;Europe;EARS;Blood_CSF;Acinetobacter_MDR_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2012;3213;2135;66,44880174291940023;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2013;4143;2427;58,58073859522085058;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2014;4265;2536;59,46072684642438588;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2015;5050;3047;60,33663366336633516;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2016;5619;2937;52,26908702616124458;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2017;6121;3178;51,91962097696455203;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2018;6507;3469;53,31181804210849151;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2019;5926;3028;51,09686128923388537;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2020;7396;4676;63,22336398053001005;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2021;11217;8261;73,64714272978514487;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2022;9415;6149;65,31067445565587093;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2023;8783;5678;64,64761471023567196;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+Acinetobacter;Ciprofloxacin;2024;10108;5367;53,09655718242976263;Europe;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2011;10969;269;2,45236575804540058;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2012;11753;243;2,06755721943333626;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2013;13365;255;1,90796857463524128;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2014;13137;209;1,59092639110908141;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2015;14792;318;2,14981070849107603;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2016;18300;413;2,25683060109289624;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2017;21459;199;0,92734982990819703;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2018;23436;213;0,90885816692268306;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2019;23985;218;0,90890139670627479;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2020;25598;236;0,92194702711149312;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2021;30809;341;1,10681943587912612;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2022;31142;297;0,95369597328366829;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2023;27388;319;1,16474368336497736;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;Aminopenicillins;2024;34789;332;0,95432464284687690;Europe;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2011;8078;2720;33,67170091606833182;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2012;9089;2869;31,56562878204422873;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2013;10015;3321;33,16025961058412719;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2014;9835;3031;30,81850533807828896;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2015;10887;3427;31,47790943326903701;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2016;12910;3967;30,72811773818744996;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2017;13930;4000;28,71500358937544917;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2018;15343;4149;27,04164765691194816;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2019;13596;3402;25,02206531332745243;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2020;14316;3933;27,47275775356244765;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2021;16523;4755;28,77806693699691465;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2022;17411;4138;23,76658434323129043;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2023;17414;3891;22,34409096129551031;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;High-level gentamicin;2024;18264;3824;20,93736311870346256;Europe;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Europe_Blood_CSF
+E. faecalis;vancomycin;2011;11102;109;0,98180508016573587;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2012;11953;98;0,81987785493181620;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2013;13583;126;0,92763012589265992;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2014;13580;76;0,55964653902798234;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2015;15338;98;0,63893597600730212;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2016;18901;172;0,91000476165282262;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2017;22172;128;0,57730470864152983;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2018;24113;200;0,82942810931862476;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2019;24781;188;0,75864573665308099;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2020;27811;173;0,62205602099888535;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2021;32200;284;0,88198757763975155;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2022;31976;348;1,08831623717788339;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2023;28187;344;1,22042076134388178;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecalis;vancomycin;2024;35663;367;1,02907775565712356;Europe;EARS;Blood_CSF;E. faecalis_vancomycin_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2011;6515;5762;88,44205679201841974;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2012;7202;6450;89,55845598444875577;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2013;8475;7440;87,78761061946902089;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2014;8159;7220;88,49123667116067793;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2015;8902;7923;89,00247135475174787;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2016;11941;10433;87,37124193953604845;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2017;13702;12290;89,69493504597868139;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2018;15378;13745;89,38093380153465262;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2019;15955;14241;89,25728611720464301;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2020;17701;15849;89,53731427602960480;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2021;21375;19378;90,65730994152046662;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2022;22015;19905;90,41562570974335245;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2023;20676;18856;91,19752369897466338;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;Aminopenicillins;2024;24758;22190;89,62759512076904400;Europe;EARS;Blood_CSF;E. faecium_Aminopenicillins_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2011;4502;1986;44,11372723234118354;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2012;5063;2213;43,70926328263875149;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2013;5739;2561;44,62449904164488856;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2014;5573;2404;43,13655122914049400;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2015;6486;2890;44,55750847980265661;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2016;7999;3323;41,54269283660458001;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2017;8660;3322;38,36027713625865943;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2018;9537;3847;40,33763237915486854;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2019;8384;3316;39,55152671755725180;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2020;9751;4284;43,93395549174443460;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2021;12614;5948;47,15395592199143948;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2022;13330;6325;47,44936234058514657;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2023;13414;6582;49,06813776651259928;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;High-level gentamicin;2024;13952;7049;50,52322247706422331;Europe;EARS;Blood_CSF;E. faecium_High-level gentamicin_Europe_Blood_CSF
+E. faecium;vancomycin;2011;6654;470;7,06342049894800184;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2012;7418;588;7,92666486923699054;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2013;8631;746;8,64326265786119841;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2014;8558;755;8,82215470904416854;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2015;9342;885;9,47334617854849093;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2016;12511;1435;11,46990648229558118;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2017;14212;2026;14,25555868280326521;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2018;15992;2680;16,75837918959479822;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2019;16549;2852;17,23366970813946608;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2020;18368;3073;16,73018292682926855;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2021;22810;4293;18,82069267864971351;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2022;23079;4661;20,19584904025304439;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2023;21690;4631;21,35085292761641185;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E. faecium;vancomycin;2024;25679;4864;18,94154756805171402;Europe;EARS;Blood_CSF;E. faecium_vancomycin_Europe_Blood_CSF
+E.coli;Aminoglycosides;2011;65918;5890;8,93534391213325563;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2012;68877;6708;9,73910013502330330;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2013;81461;7711;9,46587937786179978;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2014;84657;8112;9,58219639250150657;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2015;91746;9127;9,94811762910644504;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2016;124480;12009;9,64733290488431905;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2017;141788;13451;9,48669845120884681;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2018;154266;15285;9,90821049356306638;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2019;161432;15855;9,82147281827642615;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2020;136101;12350;9,07414346698407748;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2021;140285;11416;8,13771964215703747;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2022;149767;12692;8,47449705208757642;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2023;143988;13687;9,50565324888185081;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminoglycosides;2024;179164;16998;9,48739702172311361;Europe;EARS;Blood_CSF;E.coli_Aminoglycosides_Europe_Blood_CSF
+E.coli;Aminopenicillins;2011;59593;33053;55,46456798617287376;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2012;65217;36018;55,22793136758819799;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2013;71174;39334;55,26456290218337841;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2014;74549;40856;54,80422272599230382;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2015;79507;43758;55,03666343843938336;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2016;108239;60325;55,73314609336745917;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2017;125866;69633;55,32312141483800616;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2018;133700;73736;55,15033657442034354;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2019;130603;70895;54,28282658131895744;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2020;107371;54511;50,76882957223086379;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2021;109168;53707;49,19665103326982347;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2022;118694;59238;49,90816721991001970;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2023;108743;54507;50,12460572174760642;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Aminopenicillins;2024;149429;77671;51,97853161032999481;Europe;EARS;Blood_CSF;E.coli_Aminopenicillins_Europe_Blood_CSF
+E.coli;Carbapenem;2011;62150;32;0,05148833467417539;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2012;69579;71;0,10204228287270585;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2013;78521;125;0,15919308210542404;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2014;82294;49;0,05954261550052251;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2015;88020;69;0,07839127471029311;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2016;122443;63;0,05145251259769852;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2017;140446;93;0,06621762100736225;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2018;151457;153;0,10101877100431146;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2019;156873;277;0,17657595634685383;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2020;135624;170;0,12534654633398218;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2021;138372;173;0,12502529413465152;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2022;149946;224;0,14938711269390315;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2023;143452;271;0,18891336474918438;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;Carbapenem;2024;183254;366;0,19972278913420716;Europe;EARS;Blood_CSF;E.coli_Carbapenem_Europe_Blood_CSF
+E.coli;MDR;2011;62597;2309;3,68867517612665186;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2012;65734;2896;4,40563483128974287;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2013;78435;3476;4,43169503410467236;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2014;81594;3764;4,61308429541387888;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2015;89780;4460;4,96769881933615487;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2016;121582;5814;4,78195785560362552;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2017;135108;6257;4,63110992687331624;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2018;148206;7651;5,16240907925455161;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2019;154844;7704;4,97533000955800642;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2020;134115;5875;4,38056891473735277;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2021;138516;5485;3,95983135522250107;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2022;147070;6243;4,24491738627864290;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2023;141552;6977;4,92893071097547164;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;MDR;2024;175801;8435;4,79803869147501949;Europe;EARS;Blood_CSF;E.coli_MDR_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2011;66853;13755;20,57499289485886962;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2012;73053;15163;20,75616333347021936;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2013;82276;17226;20,93684671107005713;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2014;84545;17919;21,19463007865633841;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2015;91832;19694;21,44568342190086341;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2016;125161;26024;20,79241936385934864;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2017;141562;30031;21,21402636300702227;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2018;154698;34765;22,47281800669691876;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2019;161718;34442;21,29756737036075265;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2020;139372;28433;20,40079786470739975;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2021;144012;27402;19,02758103491375863;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2022;153995;29890;19,40972109484074437;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2023;147123;31279;21,26044194313601565;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;Ciprofloxacin;2024;187439;38876;20,74061427984570827;Europe;EARS;Blood_CSF;E.coli_Ciprofloxacin_Europe_Blood_CSF
+E.coli;3GC;2011;65319;5883;9,00656776741836218;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2012;72086;7520;10,43198401908831130;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2013;81001;8956;11,05665362156022802;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2014;85719;9454;11,02906006836290764;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2015;91822;10908;11,87950600074056418;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2016;123944;14627;11,80129736009810948;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2017;140584;16910;12,02839583451886440;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2018;152720;20407;13,36236249345206772;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2019;157918;21378;13,53740548892463025;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2020;139057;17611;12,66459077932071153;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2021;144030;17151;11,90793584669860472;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2022;154786;19626;12,67944129314020607;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2023;147090;21257;14,45169624039703571;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+E.coli;3GC;2024;188123;27788;14,77118693620663237;Europe;EARS;Blood_CSF;E.coli_3GC_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2011;15991;4064;25,41429554124194823;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2012;16592;4166;25,10848601735776242;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2013;18766;4546;24,22466162208248974;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2014;20053;5003;24,94888545354809750;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2015;22650;5592;24,68874172185430282;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2016;30209;6670;22,07951272799496678;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2017;33136;7230;21,81916948334137984;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2018;38555;8347;21,64959149267280480;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2019;41484;8584;20,69231510943978591;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2020;38977;8302;21,29974087282243289;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2021;42759;9488;22,18948057718842648;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2022;47147;10317;21,88262243621014846;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2023;47627;11199;23,51397316648119684;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Aminoglycosides;2024;59480;12571;21,13483523873571102;Europe;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2011;15169;1323;8,72173511767420351;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2012;16548;1240;7,49335267101764568;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2013;18311;1371;7,48730271421549887;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2014;19809;1351;6,82013226311272724;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2015;22065;1643;7,44618173578064813;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2016;30314;1965;6,48215346044731788;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2017;32961;2265;6,87175753162828773;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2018;38141;3310;8,67832516189926828;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2019;40714;3246;7,97268752763177346;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2020;39279;3973;10,11481962371750853;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2021;42584;5042;11,84012774751080244;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2022;47334;5679;11,99771834199518317;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2023;47785;7285;15,24536988594747378;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;Carbapenem;2024;60789;7507;12,34927371728437784;Europe;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Europe_Blood_CSF
+K.pneumoniae;MDR;2011;15241;3273;21,47496883406600432;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2012;15895;3334;20,97514941805599165;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2013;18136;3601;19,85553595059550247;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2014;19451;4029;20,71358799033468756;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2015;22220;4502;20,26102610261025916;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2016;29589;5426;18,33789583967014991;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2017;31613;5690;17,99892449308828546;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2018;37402;6930;18,52842094005668017;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2019;40270;7179;17,82716662527936435;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2020;38331;7131;18,60374109728418190;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2021;42105;8280;19,66512290701816923;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2022;46302;9007;19,45272342447410452;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2023;46672;9738;20,86475831333561715;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;MDR;2024;58266;10719;18,39666357738646951;Europe;EARS;Blood_CSF;K.pneumoniae_MDR_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2011;16168;4829;29,86763978228599825;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2012;17240;4832;28,02784222737819064;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2013;19029;5529;29,05565189973198770;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2014;20227;5894;29,13926929351856643;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2015;22707;6839;30,11846567137886765;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2016;30769;8340;27,10520328902466503;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2017;32924;9362;28,43518406025999212;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2018;38770;12041;31,05751870002579196;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2019;41617;12697;30,50916692697695609;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2020;40066;12882;32,15194928368192251;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2021;43651;14327;32,82169938833016687;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2022;48066;15623;32,50322473265925538;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2023;48271;16957;35,12875225290547121;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2024;61706;19622;31,79917674132174810;Europe;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Europe_Blood_CSF
+K.pneumoniae;3GC;2011;15793;4691;29,70303298929905367;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2012;16970;4957;29,21037124337065194;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2013;18744;5667;30,23367477592829999;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2014;20400;6158;30,18627450980392268;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2015;22801;7058;30,95478268496995611;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2016;30633;8745;28,54764469689550310;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2017;32969;9494;28,79674846067518246;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2018;38436;12071;31,40545322093870695;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2019;41057;12727;30,99836812236646466;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2020;39848;12927;32,44077494479019919;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2021;43839;14775;33,70286730992951618;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2022;48342;16292;33,70154317156923440;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2023;48358;17895;37,00525249183175447;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+K.pneumoniae;3GC;2024;62021;21101;34,02234726947324361;Europe;EARS;Blood_CSF;K.pneumoniae_3GC_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2011;10066;1790;17,78263461156367953;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2012;10335;1781;17,23270440251572211;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2013;12006;1885;15,70048309178744006;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2014;11713;1777;15,17117732434047639;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2015;12825;1775;13,84015594541910232;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2016;15525;1796;11,56843800322061178;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2017;16979;1814;10,68378585311266882;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2018;19186;1982;10,33044928593766265;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2019;20344;1878;9,23122296500196526;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2020;12888;865;6,71166977032898870;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2021;14582;997;6,83719654368399432;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2022;18365;1309;7,12768853797985269;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2023;16942;1351;7,97426513988903363;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Aminoglycosides;2024;21733;1346;6,19334652371968897;Europe;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2011;10139;1890;18,64089160666732425;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2012;10822;1991;18,39770837183515084;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2013;12077;2315;19,16866771549225845;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2014;11925;2298;19,27044025157232809;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2015;12841;2417;18,82252161046647387;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2016;15573;2600;16,69556283310858547;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2017;17110;2676;15,63997662185856186;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2018;19233;2998;15,58779181614932696;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2019;20238;2875;14,20594920446684384;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2020;20517;3138;15,29463371837987928;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2021;22629;3765;16,63794246321092629;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2022;24082;4102;17,03346898098164530;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2023;21962;3909;17,79892541662872318;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;Carbapenem;2024;28167;4292;15,23768949479887880;Europe;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Europe_Blood_CSF
+P. aeruginosa;3GC;2011;9850;1389;14,10152284263959466;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2012;10475;1506;14,37708830548926109;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2013;11788;1593;13,51374278927723083;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2014;11735;1724;14,69109501491265490;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2015;12505;1772;14,17033186725310046;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2016;15219;2023;13,29259478283724505;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2017;16512;2085;12,62718023255813904;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2018;18960;2508;13,22784810126582400;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2019;19959;2571;12,88140688411243140;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2020;20122;2802;13,92505715137660260;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2021;22112;3292;14,88784370477568864;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2022;23689;3643;15,37844569209337564;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2023;21726;3454;15,89800239344564048;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;3GC;2024;27705;3881;14,00830175058653460;Europe;EARS;Blood_CSF;P. aeruginosa_3GC_Europe_Blood_CSF
+P. aeruginosa;MDR;2011;8546;1291;15,10648256494266306;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2012;8442;1204;14,26202321724709599;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2013;10288;1419;13,79276827371695191;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2014;10865;1609;14,80901978831109034;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2015;11866;1614;13,60188774650261045;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2016;14496;1699;11,72047461368653387;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2017;15462;1690;10,93002198939335123;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2018;17890;2019;11,28563443264393484;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2019;18651;1882;10,09061176344432020;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2020;12046;1163;9,65465714760086335;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2021;13725;1416;10,31693989071038331;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2022;17380;1930;11,10471806674338247;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2023;16201;1886;11,64125671254860706;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;MDR;2024;20565;1897;9,22441040602966211;Europe;EARS;Blood_CSF;P. aeruginosa_MDR_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2011;10059;2257;22,43761805348444227;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2012;10767;2280;21,17581499024797864;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2013;12022;2499;20,78689070038263154;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2014;11769;2388;20,29059393321437810;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2015;12803;2530;19,76099351714442065;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2016;15504;2604;16,79566563467492202;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2017;16951;2973;17,53878827207834235;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2018;19211;3547;18,46338035500494712;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2019;20384;3422;16,78767660910517989;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2020;20425;3472;16,99877600979192138;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2021;22489;3839;17,07056783316287962;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2022;23874;4110;17,21538074893189219;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2023;21979;3739;17,01169297966240279;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2024;27935;4032;14,43350635403615456;Europe;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2011;9210;1313;14,25624321389793714;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2012;9706;1449;14,92890995260663445;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2013;10865;1613;14,84583525080534017;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2014;11475;1952;17,01089324618736498;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2015;12498;2072;16,57865258441350420;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2016;15125;2342;15,48429752066115839;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2017;16428;2406;14,64572680788896974;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2018;18607;2872;15,43505132477024588;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2019;19467;3009;15,45692710741254317;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2020;19813;3325;16,78191086660273612;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2021;21778;3826;17,56818807971347240;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2022;23242;4362;18,76774804233714988;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2023;21430;4000;18,66542230517965351;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2024;27356;4610;16,85187892966807865;Europe;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Europe_Blood_CSF
+S. aureus;Methicillin;2011;36003;5835;16,20698275143737987;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2012;37321;5951;15,94544626349776095;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2013;41833;6716;16,05431118973059768;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2014;41275;6549;15,86674742580254360;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2015;46173;7334;15,88374158057739294;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2016;57730;8007;13,86973843755412972;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2017;66279;8532;12,87285565563753309;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2018;72882;10175;13,96092313602810009;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2019;74718;9611;12,86303166572981027;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2020;72976;9573;13,11801140100855001;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2021;79551;9633;12,10921295772523187;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2022;85630;10342;12,07754291720191553;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2023;75704;9183;12,13013843390045388;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. aureus;Methicillin;2024;95171;10907;11,46042386861543960;Europe;EARS;Blood_CSF;S. aureus_Methicillin_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2011;12670;1856;14,64877663772691463;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2012;11286;1662;14,72620946305156764;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2013;12212;1686;13,80609236816246188;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2014;11036;1325;12,00616165277274483;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2015;12666;1603;12,65592925943470703;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2016;16036;1774;11,06260912945871766;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2017;17613;1861;10,56605916084710195;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2018;19217;2092;10,88619451527293513;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2019;18948;2131;11,24656955879248521;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2020;8443;1124;13,31280350586284378;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2021;8828;1256;14,22745808790212863;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2022;14116;1751;12,40436384244828716;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2023;17743;2327;13,11503127994138573;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Macrolide;2024;20374;2781;13,64974968096593599;Europe;EARS;Blood_CSF;S. pneumoniae_Macrolide_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2011;12735;273;2,14369846878680814;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2012;11114;361;3,24815547957531070;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2013;11612;383;3,29831209094040645;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2014;10781;303;2,81049995362211291;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2015;12185;375;3,07755437012720545;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2016;15666;379;2,41925188305885364;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2017;17212;446;2,59121543109458541;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2018;18676;454;2,43092739344613396;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2019;18237;438;2,40171080769863465;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2020;8111;278;3,42744421156454182;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2021;8534;294;3,44504335598781308;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2022;13400;425;3,17164179104477606;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2023;16704;563;3,37045019157088133;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+S. pneumoniae;Penicillin;2024;19540;823;4,21187308085977552;Europe;EARS;Blood_CSF;S. pneumoniae_Penicillin_Europe_Blood_CSF
+Acinetobacter;Aminoglycosides;2012;491;47;9,57230142566191411;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2013;694;60;8,64553314121037531;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2014;704;49;6,96022727272727249;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2015;866;75;8,66050808314087739;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2016;1024;73;7,12890625000000000;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2017;1110;64;5,76576576576576549;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2018;1139;67;5,88235294117647012;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2019;1037;91;8,77531340405014504;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2020;1366;83;6,07613469985358723;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2021;1421;72;5,06685432793807156;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2022;1652;89;5,38740920096852260;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2023;1006;32;3,18091451292246497;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Aminoglycosides;2024;2298;93;4,04699738903394302;Neighbours;EARS;Blood_CSF;Acinetobacter_Aminoglycosides_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2012;601;26;4,32612312811980093;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2013;682;41;6,01173020527859236;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2014;700;21;3,00000000000000000;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2015;866;50;5,77367205542725159;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2016;1042;54;5,18234165067178498;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2017;1147;52;4,53356582388840490;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2018;1171;62;5,29461998292058045;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2019;1081;55;5,08788159111933336;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2020;1454;43;2,95735900962861065;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2021;1518;49;3,22793148880105418;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2022;1826;60;3,28587075575027399;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2023;1069;29;2,71281571562207668;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;Carbapenem;2024;2506;67;2,67358339984038329;Neighbours;EARS;Blood_CSF;Acinetobacter_Carbapenem_Neighbours_Blood_CSF
+Acinetobacter;MDR;2012;480;18;3,75000000000000000;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2013;658;26;3,95136778115501519;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2014;675;10;1,48148148148148162;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2015;853;37;4,33763188745603756;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2016;1018;40;3,92927308447937129;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2017;1100;32;2,90909090909090917;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2018;1121;44;3,92506690454950968;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2019;1013;46;4,54096742349457028;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2020;1322;24;1,81543116490166412;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2021;1359;31;2,28108903605592372;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2022;1589;38;2,39144115796098200;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2023;997;18;1,80541624874623885;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;MDR;2024;2231;38;1,70327207530255498;Neighbours;EARS;Blood_CSF;Acinetobacter_MDR_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2012;603;76;12,60364842454394818;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2013;679;75;11,04565537555228261;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2014;693;63;9,09090909090909172;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2015;873;93;10,65292096219931217;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2016;1054;99;9,39278937381404155;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2017;1149;98;8,52915578764142701;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2018;1171;105;8,96669513236549953;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2019;1061;97;9,14231856738925508;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2020;1405;94;6,69039145907473376;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2021;1469;90;6,12661674608577211;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2022;1755;95;5,41310541310541282;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2023;1071;50;4,66853408029878647;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+Acinetobacter;Ciprofloxacin;2024;2493;121;4,85359005214600892;Neighbours;EARS;Blood_CSF;Acinetobacter_Ciprofloxacin_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2011;2936;18;0,61307901907356954;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2012;3308;24;0,72551390568319230;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2013;3772;13;0,34464475079533402;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2014;3944;11;0,27890466531440161;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2015;4312;7;0,16233766233766234;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2016;5628;18;0,31982942430703626;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2017;6917;20;0,28914269191846176;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2018;6607;14;0,21189647343726353;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2019;6907;19;0,27508324887794988;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2020;9796;19;0,19395671702735812;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2021;9921;76;0,76605180929341798;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2022;10363;74;0,71407893467142713;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2023;6512;65;0,99815724815724804;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;Aminopenicillins;2024;13267;106;0,79897490012813754;Neighbours;EARS;Blood_CSF;E. faecalis_Aminopenicillins_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2011;1952;574;29,40573770491803174;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2012;2641;628;23,77887163953047889;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2013;2990;734;24,54849498327759250;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2014;3184;698;21,92211055276381870;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2015;2967;658;22,17728345129760825;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2016;4107;923;22,47382517652787826;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2017;4515;1026;22,72425249169435091;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2018;4643;847;18,24251561490415696;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2019;3593;568;15,80851655997773442;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2020;2991;551;18,42193246405884466;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2021;3395;633;18,64506627393225457;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2022;4679;572;12,22483436631758913;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2023;4963;572;11,52528712472294892;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;High-level gentamicin;2024;5642;613;10,86494151010280085;Neighbours;EARS;Blood_CSF;E. faecalis_High-level gentamicin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2011;2858;6;0,20993701889433170;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2012;3267;4;0,12243648607284971;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2013;3768;9;0,23885350318471338;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2014;4027;14;0,34765333995530168;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2015;4590;10;0,21786492374727670;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2016;5926;3;0,05062436719541006;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2017;7339;5;0,06812917291184085;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2018;7034;7;0,09951663349445550;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2019;7306;10;0,13687380235422938;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2020;10216;12;0,11746280344557558;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2021;10808;6;0,05551443375277572;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2022;10896;11;0,10095447870778268;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2023;7112;5;0,07030371203599550;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecalis;vancomycin;2024;13810;9;0,06517016654598116;Neighbours;EARS;Blood_CSF;E. faecalis_vancomycin_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2011;1810;1583;87,45856353591160826;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2012;1989;1741;87,53142282554047426;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2013;2357;2060;87,39923631735257459;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2014;2376;2025;85,22727272727273373;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2015;2764;2421;87,59044862518089758;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2016;3485;3069;88,06312769010042985;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2017;4308;3777;87,67409470752089362;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2018;4189;3706;88,46980186201956542;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2019;4459;3930;88,13635344247589387;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2020;6286;5564;88,51415844734330562;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2021;6786;6077;89,55201886236369546;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2022;7067;6330;89,57124663930946440;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2023;5714;5285;92,49212460623030552;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;Aminopenicillins;2024;9347;8344;89,26928426233016012;Neighbours;EARS;Blood_CSF;E. faecium_Aminopenicillins_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2011;1238;599;48,38449111470113451;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2012;1427;605;42,39663629992992355;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2013;1790;758;42,34636871508379841;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2014;1869;750;40,12841091492776968;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2015;2113;799;37,81353525792711423;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2016;2807;953;33,95083719273245038;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2017;3152;972;30,83756345177664926;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2018;3081;989;32,09996754300551913;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2019;2261;820;36,26713843432109741;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2020;2579;1353;52,46219464908878649;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2021;3237;1979;61,13685511275872386;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2022;4129;2332;56,47856623879874149;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2023;4281;2554;59,65895818733940814;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;High-level gentamicin;2024;4923;2814;57,16026812918951805;Neighbours;EARS;Blood_CSF;E. faecium_High-level gentamicin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2011;1703;77;4,52143276570757457;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2012;1980;115;5,80808080808080796;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2013;2370;140;5,90717299578059052;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2014;2416;96;3,97350993377483475;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2015;2975;163;5,47899159663865554;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2016;3748;257;6,85699039487726747;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2017;4543;455;10,01540832049306573;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2018;4479;602;13,44050011163206193;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2019;4682;750;16,01879538658693036;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2020;6643;891;13,41261478247779770;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2021;7568;1033;13,64957716701902868;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2022;7701;955;12,40098688482015277;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2023;6251;689;11,02223644216925358;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E. faecium;vancomycin;2024;9913;739;7,45485725814586964;Neighbours;EARS;Blood_CSF;E. faecium_vancomycin_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2011;18171;1398;7,69357767871883791;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2012;16194;1224;7,55835494627639815;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2013;22463;1617;7,19850420691804249;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2014;24079;1712;7,10992981436106142;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2015;27505;2004;7,28594800945282639;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2016;35824;2552;7,12371594461813373;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2017;43526;2985;6,85796994899600243;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2018;42615;2949;6,92009855684618103;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2019;43916;3393;7,72611348938883324;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2020;52833;3739;7,07701625877765750;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2021;52030;2989;5,74476263694022649;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2022;55840;3114;5,57664756446991383;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2023;42670;2304;5,39957815795640972;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminoglycosides;2024;71962;4312;5,99205136044023234;Neighbours;EARS;Blood_CSF;E.coli_Aminoglycosides_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2011;18127;9516;52,49627627296298016;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2012;20007;10445;52,20672764532413623;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2013;22417;11758;52,45126466520944319;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2014;23365;12164;52,06077466295740663;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2015;26721;13949;52,20238763519328984;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2016;34870;17814;51,08689417837683067;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2017;42884;21679;50,55265367036656698;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2018;42086;21274;50,54887611082069299;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2019;44532;22254;49,97305308542171787;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2020;53822;26378;49,00969863624540324;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2021;53129;25162;47,36019876150501773;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2022;58242;27597;47,38333161635932811;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2023;43261;19680;45,49132012667298852;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Aminopenicillins;2024;75738;37430;49,42037022366579180;Neighbours;EARS;Blood_CSF;E.coli_Aminopenicillins_Neighbours_Blood_CSF
+E.coli;Carbapenem;2011;17872;10;0,05595344673231871;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2012;19517;9;0,04611364451503817;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2013;21871;16;0,07315623428284029;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2014;23431;6;0,02560710170287226;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2015;26930;7;0,02599331600445600;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2016;35788;3;0,00838269811109869;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2017;43722;6;0,01372306847811170;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2018;43052;11;0,02555049707330670;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2019;43818;12;0,02738600575106120;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2020;54211;15;0,02766966113888325;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2021;53484;24;0,04487323311644604;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2022;58642;33;0,05627366051635346;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2023;44564;24;0,05385512970110403;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;Carbapenem;2024;76976;68;0,08833922261484099;Neighbours;EARS;Blood_CSF;E.coli_Carbapenem_Neighbours_Blood_CSF
+E.coli;MDR;2011;17835;480;2,69133725820016823;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2012;16070;447;2,78158058494088367;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2013;22297;609;2,73130914472799002;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2014;23947;714;2,98158433206664686;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2015;27421;851;3,10346085117245929;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2016;35760;1182;3,30536912751677869;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2017;43439;1407;3,23902483943000563;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2018;42422;1353;3,18938286738013277;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2019;43398;1300;2,99552974791465054;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2020;52457;1415;2,69744743313571123;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2021;51656;1208;2,33854731299365026;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2022;55592;1160;2,08663116995251086;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2023;42598;887;2,08225738297572649;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;MDR;2024;71413;1638;2,29370002660580008;Neighbours;EARS;Blood_CSF;E.coli_MDR_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2011;18111;3290;18,16575561813262496;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2012;19908;3579;17,97769740807715522;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2013;22327;3920;17,55721771845747270;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2014;23964;4174;17,41779335670171847;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2015;27438;4715;17,18419709891391278;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2016;36114;6274;17,37276402503184514;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2017;44212;7944;17,96797249615488923;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2018;43093;7693;17,85208734597266300;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2019;44595;7407;16,60948536831483224;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2020;54933;8753;15,93395590992663990;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2021;54372;7923;14,57183844625910218;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2022;59148;8757;14,80523432744978685;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2023;44536;7128;16,00502963894377828;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;Ciprofloxacin;2024;77739;12223;15,72312481508637916;Neighbours;EARS;Blood_CSF;E.coli_Ciprofloxacin_Neighbours_Blood_CSF
+E.coli;3GC;2011;17904;1329;7,42292225201072320;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2012;19990;1719;8,59929964982491235;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2013;22455;1977;8,80427521710086758;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2014;24087;2167;8,99655415784448032;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2015;27503;2617;9,51532560084354451;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2016;36171;3713;10,26512952365154341;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2017;44223;4701;10,63021504646903281;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2018;43297;4550;10,50881123403468997;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2019;44224;4457;10,07823806078147655;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2020;55240;5280;9,55829109341057226;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2021;54685;4680;8,55810551339489756;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2022;59384;5304;8,93169877408056045;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2023;44620;4214;9,44419542805916734;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+E.coli;3GC;2024;78031;8125;10,41252835411567190;Neighbours;EARS;Blood_CSF;E.coli_3GC_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2011;3122;499;15,98334401024983897;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2012;2779;389;13,99784094998200779;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2013;3812;681;17,86463798530954605;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2014;4383;738;16,83778234086242165;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2015;5177;796;15,37570021247826801;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2016;7009;1020;14,55271793408475034;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2017;8062;1105;13,70627635822376433;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2018;8514;1108;13,01385952548743141;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2019;9294;1171;12,59952657628577377;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2020;11997;1337;11,14445277986163241;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2021;12294;1175;9,55750772734667287;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2022;13337;1195;8,96003599010272112;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2023;9353;411;4,39431198545921120;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Aminoglycosides;2024;17830;1421;7,96971396522714581;Neighbours;EARS;Blood_CSF;K.pneumoniae_Aminoglycosides_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2011;3069;2;0,06516780710329098;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2012;3282;9;0,27422303473491771;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2013;3713;20;0,53864799353622406;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2014;4298;21;0,48859934853420189;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2015;5084;15;0,29504327301337530;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2016;6991;26;0,37190673723358603;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2017;8093;43;0,53132336587174100;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2018;8571;39;0,45502275113755691;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2019;9257;78;0,84260559576536687;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2020;12270;57;0,46454767726161367;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2021;12636;92;0,72807850585628364;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2022;13911;136;0,97764359140248736;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2023;9693;95;0,98008872382131429;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;Carbapenem;2024;18800;223;1,18617021276595747;Neighbours;EARS;Blood_CSF;K.pneumoniae_Carbapenem_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2011;3080;382;12,40259740259740262;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2012;2756;288;10,44992743105950694;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2013;3779;530;14,02487430537179236;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2014;4340;603;13,89400921658986121;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2015;5160;623;12,07364341085271420;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2016;6992;778;11,12700228832951943;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2017;8046;870;10,81282624906785905;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2018;8471;899;10,61267855034824592;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2019;9188;883;9,61036134087940752;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2020;11914;1059;8,88870236696323524;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2021;12087;918;7,59493670886076000;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2022;13276;936;7,05031636034950271;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2023;9340;299;3,20128479657387555;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;MDR;2024;17696;1090;6,15958408679927683;Neighbours;EARS;Blood_CSF;K.pneumoniae_MDR_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2011;3118;624;20,01282873636946746;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2012;3350;583;17,40298507462686572;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2013;3782;768;20,30671602326811254;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2014;4344;875;20,14272559852670241;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2015;5170;966;18,68471953578336553;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2016;7055;1226;17,37774627923458581;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2017;8172;1548;18,94273127753303854;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2018;8573;1640;19,12982619853027089;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2019;9393;1777;18,91834344724795258;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2020;12474;2311;18,52653519320185893;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2021;12682;2079;16,39331335751458951;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2022;13985;2326;16,63210582767250401;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2023;9700;1135;11,70103092783505083;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;Ciprofloxacin;2024;19146;2933;15,31912671054005948;Neighbours;EARS;Blood_CSF;K.pneumoniae_Ciprofloxacin_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2011;3088;560;18,13471502590673623;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2012;3371;561;16,64194601008602703;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2013;3814;764;20,03146303093864944;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2014;4387;865;19,71734670617734153;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2015;5177;1006;19,43210353486575315;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2016;7063;1335;18,90131672094011250;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2017;8174;1569;19,19500856373868203;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2018;8611;1635;18,98734177215190044;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2019;9331;1669;17,88661451077054920;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2020;12517;2238;17,87968363026284280;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2021;12882;2096;16,27076540909796876;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2022;14044;2224;15,83594417544859034;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2023;9714;986;10,15029853819229899;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+K.pneumoniae;3GC;2024;19197;3144;16,37755899359274991;Neighbours;EARS;Blood_CSF;K.pneumoniae_3GC_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2011;2555;416;16,28180039138943513;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2012;2247;314;13,97418780596350629;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2013;3115;373;11,97431781701444642;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2014;3130;342;10,92651757188498429;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2015;3568;360;10,08968609865470789;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2016;4095;329;8,03418803418803407;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2017;4376;305;6,96983546617915817;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2018;4547;261;5,74004838354959279;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2019;4932;261;5,29197080291970767;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2020;6221;228;3,66500562610512759;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2021;6662;216;3,24226958871209803;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2022;6813;239;3,50799941288712791;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2023;4169;63;1,51115375389781725;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Aminoglycosides;2024;8454;209;2,47220250768866778;Neighbours;EARS;Blood_CSF;P. aeruginosa_Aminoglycosides_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2011;2576;389;15,10093167701863415;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2012;2742;373;13,60320933625091300;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2013;3114;446;14,32241490044958176;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2014;3143;474;15,08113267578746530;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2015;3542;484;13,66459627329192550;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2016;4081;544;13,33006616025483915;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2017;4394;515;11,72052799271734180;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2018;4545;566;12,45324532453245325;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2019;4897;573;11,70104145395139739;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2020;7038;855;12,14833759590792717;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2021;7481;933;12,47159470659002878;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2022;7508;869;11,57432072456046868;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2023;4399;506;11,50261423050693210;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;Carbapenem;2024;9489;1077;11,34998419222257304;Neighbours;EARS;Blood_CSF;P. aeruginosa_Carbapenem_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2011;2423;298;12,29880313660751057;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2012;2625;288;10,97142857142857153;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2013;3118;309;9,91019884541372775;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2014;3138;314;10,00637348629700440;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2015;3539;338;9,55072054252613789;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2016;4077;388;9,51680156978170189;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2017;4245;409;9,63486454652532309;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2018;4540;435;9,58149779735682827;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2019;4821;465;9,64530180460485376;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2020;7032;745;10,59442548350398106;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2021;7380;796;10,78590785907858951;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2022;7387;770;10,42371734127521243;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2023;4392;381;8,67486338797814227;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;3GC;2024;9340;896;9,59314775160599531;Neighbours;EARS;Blood_CSF;P. aeruginosa_3GC_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2011;2138;297;13,89148737137511702;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2012;1893;223;11,78024300052826234;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2013;2974;295;9,91930060524546064;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2014;3023;291;9,62619913992722509;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2015;3449;305;8,84314293998260403;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2016;4007;317;7,91115547791365081;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2017;4121;302;7,32831836932783265;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2018;4411;314;7,11856721831784256;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2019;4448;292;6,56474820143884852;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2020;5984;435;7,26938502673796805;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2021;6348;431;6,78954001260239526;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2022;6528;425;6,51041666666666696;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2023;4111;232;5,64339576745317473;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;MDR;2024;8042;451;5,60805769709027579;Neighbours;EARS;Blood_CSF;P. aeruginosa_MDR_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2011;2510;532;21,19521912350597503;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2012;2739;506;18,47389558232931606;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2013;3095;538;17,38287560581582980;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2014;3124;500;16,00512163892445372;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2015;3561;549;15,41701769165964642;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2016;4093;489;11,94722697288052693;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2017;4398;595;13,52887676216462154;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2018;4549;591;12,99186634425148412;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2019;4920;644;13,08943089430894346;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2020;7046;892;12,65966505818904331;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2021;7417;888;11,97249561817446484;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2022;7371;836;11,34174467507800799;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2023;4399;398;9,04751079790861645;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Ciprofloxacin;2024;9367;916;9,77901142308102855;Neighbours;EARS;Blood_CSF;P. aeruginosa_Ciprofloxacin_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2011;2338;369;15,78272027373823860;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2012;2492;369;14,80738362760834725;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2013;3019;397;13,15004968532626783;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2014;3081;414;13,43719571567672766;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2015;3504;456;13,01369863013698591;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2016;4034;554;13,73326722855726345;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2017;4290;570;13,28671328671328666;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2018;4435;594;13,39346110484780006;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2019;4621;593;12,83272019043497103;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2020;6810;939;13,78854625550660984;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2021;7156;1023;14,29569591950810548;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2022;7105;1046;14,72202674173117565;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2023;4351;525;12,06619168007354581;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+P. aeruginosa;Piperacillin-Tazobactam;2024;9188;1246;13,56116673922507587;Neighbours;EARS;Blood_CSF;P. aeruginosa_Piperacillin-Tazobactam_Neighbours_Blood_CSF
+S. aureus;Methicillin;2011;9323;1395;14,96299474418105646;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2012;10199;1447;14,18766545739778273;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2013;11621;1397;12,02134067636175985;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2014;11648;1401;12,02781593406593430;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2015;13460;1504;11,17384843982169507;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2016;18672;1825;9,77399314481576731;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2017;22845;2094;9,16611950098489814;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2018;22568;1805;7,99805033676001376;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2019;21847;1612;7,37858744907767683;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2020;28678;2154;7,51098402956970457;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2021;30762;2097;6,81685196021065032;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2022;33370;1941;5,81660173808810299;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2023;22986;917;3,98938484294788154;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. aureus;Methicillin;2024;40197;2300;5,72182003632111869;Neighbours;EARS;Blood_CSF;S. aureus_Methicillin_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2011;3184;453;14,22738693467336724;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2012;2573;313;12,16478818499805747;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2013;3088;383;12,40284974093264125;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2014;2621;250;9,53834414345669579;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2015;3415;376;11,01024890190336691;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2016;4085;409;10,01223990208078263;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2017;4289;367;8,55677314059221317;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2018;4779;458;9,58359489432935696;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2019;4678;466;9,96152201795639058;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2020;2935;274;9,33560477001703681;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2021;3314;418;12,61315630657815134;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2022;4862;441;9,07034142328259918;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2023;6245;589;9,43154523618895091;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Macrolide;2024;7623;700;9,18273645546372741;Neighbours;EARS;Blood_CSF;S. pneumoniae_Macrolide_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2011;3053;7;0,22928267278087125;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2012;2462;7;0,28432168968318439;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2013;2818;18;0,63875088715400996;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2014;2519;11;0,43668122270742354;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2015;3354;27;0,80500894454382832;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2016;4000;30;0,75000000000000000;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2017;4180;32;0,76555023923444976;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2018;4670;61;1,30620985010706625;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2019;4624;66;1,42733564013840830;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2020;2806;51;1,81753385602280826;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2021;3204;78;2,43445692883895148;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2022;4612;90;1,95143104943625345;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2023;5901;140;2,37247924080664285;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF
+S. pneumoniae;Penicillin;2024;7305;195;2,66940451745379859;Neighbours;EARS;Blood_CSF;S. pneumoniae_Penicillin_Neighbours_Blood_CSF

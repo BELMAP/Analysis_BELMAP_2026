@@ -1,0 +1,8 @@
+"";"Year";"Year_simple";"Sample_size";"Year_recent";"fit";"Percent_resistant_predict";"CI_upper";"CI_lower";"p.value";"icon";"signif_level_raw";"recent_years_sign";"category"
+"1";2018;0;200;NA;123,585641502122;61,7928207510609;80,0801732433338;47,6816238242917;0,0326182010851774;"upward_arrow";"*";"Non";"A. pleuropneumoniae_benzylpenicilline_Swine_inner_organs"
+"2";2019;1;200;NA;133,738904682982;66,8694523414909;81,9099121087107;54,5907514894697;0,0326182010851774;"upward_arrow";"*";"Non";"A. pleuropneumoniae_benzylpenicilline_Swine_inner_organs"
+"3";2020;2;200;NA;144,726316167535;72,3631580837674;84,9198198998463;61,6631859798114;0,0326182010851774;"upward_arrow";"*";"Non";"A. pleuropneumoniae_benzylpenicilline_Swine_inner_organs"
+"4";2021;3;200;NA;156,616405982055;78,3082029910275;90,3744685793571;67,8529539601039;0,0326182010851774;"upward_arrow";"*";"Non";"A. pleuropneumoniae_benzylpenicilline_Swine_inner_organs"
+"5";2022;4;200;NA;169,48333428415;84,7416671420751;99,5575474174014;72,1306454036158;0,0326182010851774;"upward_arrow";"*";"Non";"A. pleuropneumoniae_benzylpenicilline_Swine_inner_organs"
+"6";2023;5;200;NA;183,407353910064;91,7036769550318;112,528061068783;74,7330424713574;0,0326182010851774;"upward_arrow";"*";"Non";"A. pleuropneumoniae_benzylpenicilline_Swine_inner_organs"
+"7";2024;6;200;NA;198,475310922869;99,2376554614347;128,873098078769;76,4171297834642;0,0326182010851774;"upward_arrow";"*";"Non";"A. pleuropneumoniae_benzylpenicilline_Swine_inner_organs"

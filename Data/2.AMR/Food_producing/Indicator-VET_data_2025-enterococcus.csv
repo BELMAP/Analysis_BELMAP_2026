@@ -1,0 +1,73 @@
+Year;Sample_size;Percent_resistance;Number_resistants;Pathogen;Host;Indicator
+2019;173;3,47;6;E. faecalis;Broilers;MDR
+2020;170;3,53;6;E. faecalis;Broilers;MDR
+2021;169;1,78;3;E. faecalis;Broilers;MDR
+2022;170;0;0;E. faecalis;Broilers;MDR
+2023;182;1,1;2;E. faecalis;Broilers;MDR
+2024;184;1,09;2;E. faecalis;Broilers;MDR
+2019;67;10,45;7;E. faecalis;Fattening turkeys;MDR
+2020;133;11,28;15;E. faecalis;Fattening turkeys;MDR
+2021;;;;E. faecalis;Fattening turkeys;MDR
+2022;92;1,09;1;E. faecalis;Fattening turkeys;MDR
+2023;;;;E. faecalis;Fattening turkeys;MDR
+2024;;;;E. faecalis;Fattening turkeys;MDR
+2019;45;4,44;2;E. faecalis;Breeding hens;MDR
+2020;30;6,67;2;E. faecalis;Breeding hens;MDR
+2021;28;3,57;1;E. faecalis;Breeding hens;MDR
+2022;51;0;0;E. faecalis;Breeding hens;MDR
+2023;53;0;0;E. faecalis;Breeding hens;MDR
+2024;39;0;0;E. faecalis;Breeding hens;MDR
+2019;80;0;0;E. faecalis;Laying hens;MDR
+2020;83;1,2;1;E. faecalis;Laying hens;MDR
+2021;78;2,56;2;E. faecalis;Laying hens;MDR
+2022;111;0,9;1;E. faecalis;Laying hens;MDR
+2023;87;1,15;1;E. faecalis;Laying hens;MDR
+2024;72;0;0;E. faecalis;Laying hens;MDR
+2019;56;25;14;E. faecalis;Pigs;MDR
+2020;59;30,51;18;E. faecalis;Pigs;MDR
+2021;57;7,02;4;E. faecalis;Pigs;MDR
+2022;51;21,57;11;E. faecalis;Pigs;MDR
+2023;56;19,64;11;E. faecalis;Pigs;MDR
+2024;58;18,97;11;E. faecalis;Pigs;MDR
+2019;115;67,83;78;E. faecalis;Veal Calves;MDR
+2020;88;54,55;48;E. faecalis;Veal Calves;MDR
+2021;107;54,21;58;E. faecalis;Veal Calves;MDR
+2022;83;60,24;50;E. faecalis;Veal Calves;MDR
+2023;90;63,33;57;E. faecalis;Veal Calves;MDR
+2024;72;52,78;38;E. faecalis;Veal Calves;MDR
+2019;169;68,05;115;E. faecium;Broilers;MDR
+2020;170;68,82;117;E. faecium;Broilers;MDR
+2021;160;60,63;97;E. faecium;Broilers;MDR
+2022;151;60,26;91;E. faecium;Broilers;MDR
+2023;138;53,62;74;E. faecium;Broilers;MDR
+2024;148;52,7;78;E. faecium;Broilers;MDR
+2019;37;48,65;18;E. faecium;Fattening turkeys;MDR
+2020;54;50;27;E. faecium;Fattening turkeys;MDR
+2021;;;;E. faecium;Fattening turkeys;MDR
+2022;40;47,5;19;E. faecium;Fattening turkeys;MDR
+2023;;;;E. faecium;Fattening turkeys;MDR
+2024;;;;E. faecium;Fattening turkeys;MDR
+2019;119;17,65;21;E. faecium;Breeding hens;MDR
+2020;105;15,24;16;E. faecium;Breeding hens;MDR
+2021;125;17,6;22;E. faecium;Breeding hens;MDR
+2022;153;15,69;24;E. faecium;Breeding hens;MDR
+2023;160;15,63;25;E. faecium;Breeding hens;MDR
+2024;165;9,7;16;E. faecium;Breeding hens;MDR
+2019;137;2,92;4;E. faecium;Laying hens;MDR
+2020;157;3,82;6;E. faecium;Laying hens;MDR
+2021;171;7,02;12;E. faecium;Laying hens;MDR
+2022;156;1,28;2;E. faecium;Laying hens;MDR
+2023;156;5,77;9;E. faecium;Laying hens;MDR
+2024;179;2,79;5;E. faecium;Laying hens;MDR
+2019;178;15,17;27;E. faecium;Pigs;MDR
+2020;173;12,72;22;E. faecium;Pigs;MDR
+2021;176;13,07;23;E. faecium;Pigs;MDR
+2022;170;10;17;E. faecium;Pigs;MDR
+2023;167;11,98;20;E. faecium;Pigs;MDR
+2024;124;9,68;12;E. faecium;Pigs;MDR
+2019;174;25,86;45;E. faecium;Veal Calves;MDR
+2020;170;22,94;39;E. faecium;Veal Calves;MDR
+2021;170;18,82;32;E. faecium;Veal Calves;MDR
+2022;162;24,69;40;E. faecium;Veal Calves;MDR
+2023;138;33,33;46;E. faecium;Veal Calves;MDR
+2024;172;25;43;E. faecium;Veal Calves;MDR

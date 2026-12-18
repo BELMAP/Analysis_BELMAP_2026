@@ -1,0 +1,369 @@
+[1] "Analysis of Comparative AMC data"
+[1] "Analysis for : Human - Ambulatory_Total"
+[1] "Testing Normality of year"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$Year_simple
+W = 0.96453, p-value = 0.7964
+
+[1] "Testing Normality of Values"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$Value
+W = 0.94464, p-value = 0.4809
+
+[1] "Testing Normality of Values"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$`kg active product`
+W = 0.89379, p-value = 0.09168
+
+[1] "#Pearson (parametric test, assumes linearity and normality) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <cor> and a p-value of <p-value>.\n"
+
+	Pearson's product-moment correlation
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+t = -3.6903, df = 12, p-value = 0.00309
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.9083063 -0.3237730
+sample estimates:
+      cor 
+-0.729102 
+
+[1] "#Kendall (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <tau> and a p-value of <p-value>.\n"
+
+	Kendall's rank correlation tau
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+T = 14, p-value = 0.00026
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+-0.6923077 
+
+[1] "#Spearman (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <rho> and a p-value of <p-value>.\n"
+
+	Spearman's rank correlation rho
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+S = 842, p-value = 0.0001363
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.8505495 
+
+[1] "#Pearson (parametric test, assumes linearity and normality) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <cor> and a p-value of <p-value>.\n"
+
+	Pearson's product-moment correlation
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+t = -2.6501, df = 12, p-value = 0.02118
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.8607059 -0.1136658
+sample estimates:
+       cor 
+-0.6076016 
+
+[1] "#Kendall (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <tau> and a p-value of <p-value>.\n"
+
+	Kendall's rank correlation tau
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+T = 19, p-value = 0.003025
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+-0.5824176 
+
+[1] "#Spearman (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <rho> and a p-value of <p-value>.\n"
+
+	Spearman's rank correlation rho
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+S = 816, p-value = 0.001151
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.7934066 
+
+[1] "Analysis for : Human - Hospital_Total"
+[1] "Testing Normality of year"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$Year_simple
+W = 0.96453, p-value = 0.7964
+
+[1] "Testing Normality of Values"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$Value
+W = 0.9019, p-value = 0.1202
+
+[1] "Testing Normality of Values"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$`kg active product`
+W = 0.97328, p-value = 0.9172
+
+[1] "#Pearson (parametric test, assumes linearity and normality) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <cor> and a p-value of <p-value>.\n"
+
+	Pearson's product-moment correlation
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+t = -0.095827, df = 12, p-value = 0.9252
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.5501599  0.5104159
+sample estimates:
+        cor 
+-0.02765223 
+
+[1] "#Kendall (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <tau> and a p-value of <p-value>.\n"
+
+	Kendall's rank correlation tau
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+T = 48, p-value = 0.8299
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+0.05494505 
+
+[1] "#Spearman (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <rho> and a p-value of <p-value>.\n"
+
+	Spearman's rank correlation rho
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+S = 426, p-value = 0.8319
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+0.06373626 
+
+[1] "#Pearson (parametric test, assumes linearity and normality) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <cor> and a p-value of <p-value>.\n"
+
+	Pearson's product-moment correlation
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+t = 3.2602, df = 12, p-value = 0.006827
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.2432016 0.8916824
+sample estimates:
+      cor 
+0.6853456 
+
+[1] "#Kendall (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <tau> and a p-value of <p-value>.\n"
+
+	Kendall's rank correlation tau
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+T = 72, p-value = 0.003025
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+      tau 
+0.5824176 
+
+[1] "#Spearman (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <rho> and a p-value of <p-value>.\n"
+
+	Spearman's rank correlation rho
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+S = 134, p-value = 0.006405
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.7054945 
+
+[1] "Analysis for : Human_Total"
+[1] "Testing Normality of year"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$Year_simple
+W = 0.96453, p-value = 0.7964
+
+[1] "Testing Normality of Values"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$Value
+W = 0.93879, p-value = 0.403
+
+[1] "Testing Normality of Values"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$`kg active product`
+W = 0.86545, p-value = 0.03624
+
+[1] "#Pearson (parametric test, assumes linearity and normality) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <cor> and a p-value of <p-value>.\n"
+
+	Pearson's product-moment correlation
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+t = -3.5031, df = 12, p-value = 0.004357
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.9015176 -0.2898133
+sample estimates:
+       cor 
+-0.7110546 
+
+[1] "#Kendall (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <tau> and a p-value of <p-value>.\n"
+
+	Kendall's rank correlation tau
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+T = 16, p-value = 0.0007575
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+-0.6483516 
+
+[1] "#Spearman (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <rho> and a p-value of <p-value>.\n"
+
+	Spearman's rank correlation rho
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+S = 836, p-value = 0.0002774
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.8373626 
+
+[1] "#Pearson (parametric test, assumes linearity and normality) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <cor> and a p-value of <p-value>.\n"
+
+	Pearson's product-moment correlation
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+t = -2.3098, df = 12, p-value = 0.03949
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.83852651 -0.03427318
+sample estimates:
+       cor 
+-0.5547645 
+
+[1] "#Kendall (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <tau> and a p-value of <p-value>.\n"
+
+	Kendall's rank correlation tau
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+T = 19, p-value = 0.003025
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+-0.5824176 
+
+[1] "#Spearman (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <rho> and a p-value of <p-value>.\n"
+
+	Spearman's rank correlation rho
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+S = 816, p-value = 0.001151
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.7934066 
+
+[1] "Analysis for : Veterinary_Total"
+[1] "Testing Normality of year"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$Year_simple
+W = 0.96359, p-value = 0.7545
+
+[1] "Testing Normality of Values"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$Value
+W = 0.94433, p-value = 0.44
+
+[1] "Testing Normality of Values"
+
+	Shapiro-Wilk normality test
+
+data:  dataset_AMC$`kg active product`
+W = 0.9338, p-value = 0.3107
+
+[1] "#Pearson (parametric test, assumes linearity and normality) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <cor> and a p-value of <p-value>.\n"
+
+	Pearson's product-moment correlation
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+t = -27.213, df = 13, p-value = 7.574e-13
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.9971976 -0.9733807
+sample estimates:
+       cor 
+-0.9913366 
+
+[1] "#Kendall (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <tau> and a p-value of <p-value>.\n"
+
+	Kendall's rank correlation tau
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+T = 3, p-value = 1.016e-09
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+-0.9428571 
+
+[1] "#Spearman (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <rho> and a p-value of <p-value>.\n"
+
+	Spearman's rank correlation rho
+
+data:  dataset_AMC$Year_simple and dataset_AMC$Value
+S = 1114, p-value < 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.9892857 
+
+[1] "#Pearson (parametric test, assumes linearity and normality) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <cor> and a p-value of <p-value>.\n"
+
+	Pearson's product-moment correlation
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+t = -19.905, df = 13, p-value = 4.032e-11
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.9948077 -0.9511753
+sample estimates:
+       cor 
+-0.9839882 
+
+[1] "#Kendall (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <tau> and a p-value of <p-value>.\n"
+
+	Kendall's rank correlation tau
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+T = 4, p-value = 4.472e-09
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+-0.9238095 
+
+[1] "#Spearman (non-parametric test) if p-value is less than 0.05. We can conclude that Year_simple and Value are significantly correlated with a correlation coefficient of <rho> and a p-value of <p-value>.\n"
+
+	Spearman's rank correlation rho
+
+data:  dataset_AMC$Year_simple and dataset_AMC$`kg active product`
+S = 1110, p-value < 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.9821429 
+

@@ -1,0 +1,23 @@
+"";"Year";"Pathogen";"Antibiotic";"Number_resistants";"Sample_size";"Percent_resistant";"Region"
+"1";2012;"M. pneumoniae";"Macrolide";1;6;17;"Belgium"
+"2";2013;"M. pneumoniae";"Macrolide";0;11;0;"Belgium"
+"3";2014;"M. pneumoniae";"Macrolide";4;68;6;"Belgium"
+"4";2015;"M. pneumoniae";"Macrolide";3;62;5;"Belgium"
+"5";2016;"M. pneumoniae";"Macrolide";2;36;6;"Belgium"
+"6";2017;"M. pneumoniae";"Macrolide";0;32;0;"Belgium"
+"7";2018;"M. pneumoniae";"Macrolide";1;15;7;"Belgium"
+"8";2019;"M. pneumoniae";"Macrolide";2;36;6;"Belgium"
+"9";2020;"M. pneumoniae";"Macrolide";1;32;3;"Belgium"
+"10";2021;"M. pneumoniae";"Macrolide";0;0;0;"Belgium"
+"11";2022;"M. pneumoniae";"Macrolide";0;0;0;"Belgium"
+"12";2023;"M. pneumoniae";"Macrolide";2;121;2;"Belgium"
+"13";2024;"M. pneumoniae";"Macrolide";5;158;3;"Belgium"
+"14";2025;"M. pneumoniae";"Macrolide";1;13;7,69230769230769;"Belgium"
+"15";NA;NA;NA;NA;NA;NA;NA
+"16";NA;NA;NA;NA;NA;NA;NA
+"17";NA;NA;NA;NA;NA;NA;NA
+"18";NA;NA;NA;NA;NA;NA;NA
+"19";NA;NA;NA;NA;NA;NA;NA
+"20";NA;NA;NA;NA;NA;NA;NA
+"21";NA;NA;NA;NA;NA;NA;NA
+"22";NA;NA;NA;NA;NA;NA;NA

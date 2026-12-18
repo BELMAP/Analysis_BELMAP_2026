@@ -1,0 +1,57 @@
+Year,Measurement,Value,Unit,Year_simple,icon,signif
+2018,Breeding pigs,0.32,Median BD100,7,downward_arrow,*
+2019,Breeding pigs,0.4,Median BD100,8,downward_arrow,*
+2020,Breeding pigs,0.4,Median BD100,9,downward_arrow,*
+2021,Breeding pigs,0.33,Median BD100,10,downward_arrow,*
+2022,Breeding pigs,0.28,Median BD100,11,downward_arrow,*
+2023,Breeding pigs,0.28,Median BD100,12,downward_arrow,*
+2024,Breeding pigs,0.27,Median BD100,13,downward_arrow,*
+2025,Breeding pigs,0.23,Median BD100,14,downward_arrow,*
+2018,Broilers,6.07,Median BD100,7,downward_arrow,***
+2019,Broilers,5.92,Median BD100,8,downward_arrow,***
+2020,Broilers,5.55,Median BD100,9,downward_arrow,***
+2021,Broilers,3.58,Median BD100,10,downward_arrow,***
+2022,Broilers,3.84,Median BD100,11,downward_arrow,***
+2023,Broilers,3.44,Median BD100,12,downward_arrow,***
+2024,Broilers,2.61,Median BD100,13,downward_arrow,***
+2025,Broilers,2.43,Median BD100,14,downward_arrow,***
+2018,Fatteners,3.22,Median BD100,7,downward_arrow,***
+2019,Fatteners,3.14,Median BD100,8,downward_arrow,***
+2020,Fatteners,2.87,Median BD100,9,downward_arrow,***
+2021,Fatteners,2.45,Median BD100,10,downward_arrow,***
+2022,Fatteners,1.89,Median BD100,11,downward_arrow,***
+2023,Fatteners,1.95,Median BD100,12,downward_arrow,***
+2024,Fatteners,2,Median BD100,13,downward_arrow,***
+2025,Fatteners,1.72,Median BD100,14,downward_arrow,***
+2018,Laying hens,0.55,Median BD100,7,oscilate,
+2019,Laying hens,1.41,Median BD100,8,oscilate,
+2020,Laying hens,1.75,Median BD100,9,oscilate,
+2021,Laying hens,1.71,Median BD100,10,oscilate,
+2022,Laying hens,1.13,Median BD100,11,oscilate,
+2023,Laying hens,1.55,Median BD100,12,oscilate,
+2024,Laying hens,0.88,Median BD100,13,oscilate,
+2025,Laying hens,1.07,Median BD100,14,oscilate,
+2018,Sucklers,1.84,Median BD100,7,downward_arrow,***
+2019,Sucklers,1.7,Median BD100,8,downward_arrow,***
+2020,Sucklers,1.63,Median BD100,9,downward_arrow,***
+2021,Sucklers,1.65,Median BD100,10,downward_arrow,***
+2022,Sucklers,0.93,Median BD100,11,downward_arrow,***
+2023,Sucklers,0.86,Median BD100,12,downward_arrow,***
+2024,Sucklers,0.85,Median BD100,13,downward_arrow,***
+2025,Sucklers,0.63,Median BD100,14,downward_arrow,***
+2018,Veal calves,13.5,Median BD100,7,downward_arrow,***
+2019,Veal calves,11.24,Median BD100,8,downward_arrow,***
+2020,Veal calves,9.79,Median BD100,9,downward_arrow,***
+2021,Veal calves,8.76,Median BD100,10,downward_arrow,***
+2022,Veal calves,7.74,Median BD100,11,downward_arrow,***
+2023,Veal calves,7.23,Median BD100,12,downward_arrow,***
+2024,Veal calves,7.08,Median BD100,13,downward_arrow,***
+2025,Veal calves,6.84,Median BD100,14,downward_arrow,***
+2018,Weaners,14.31,Median BD100,7,downward_arrow,**
+2019,Weaners,15.15,Median BD100,8,downward_arrow,**
+2020,Weaners,15.74,Median BD100,9,downward_arrow,**
+2021,Weaners,12.8,Median BD100,10,downward_arrow,**
+2022,Weaners,10.11,Median BD100,11,downward_arrow,**
+2023,Weaners,10.24,Median BD100,12,downward_arrow,**
+2024,Weaners,10.27,Median BD100,13,downward_arrow,**
+2025,Weaners,8.67,Median BD100,14,downward_arrow,**

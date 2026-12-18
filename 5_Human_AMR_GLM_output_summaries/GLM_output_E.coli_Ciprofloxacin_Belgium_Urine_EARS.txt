@@ -1,0 +1,144 @@
+====================================================
+Analysis for AMR humans for: E.coli_Ciprofloxacin_Belgium_Urine
+====================================================
+SELECTED MODEL----------------------------
+
+Call:  glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 148.848704, link = log)
+
+Coefficients:
+(Intercept)  Year_simple  
+    -1.8837       0.0102  
+
+Degrees of Freedom: 8 Total (i.e. Null);  7 Residual
+Null Deviance:	    9.986 
+Residual Deviance: 9.006 	AIC: 162.3
+
+MODEL SUMMARY----------------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 148.848704, link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -1.88370    0.05065  -37.19   <2e-16 ***
+Year_simple  0.01020    0.01063    0.96    0.337    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(148.8487) family taken to be 1)
+
+    Null deviance: 9.9862  on 8  degrees of freedom
+Residual deviance: 9.0058  on 7  degrees of freedom
+AIC: 162.26
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  148.8 
+          Std. Err.:  70.7 
+
+ 2 x log-likelihood:  -156.26 
+
+TESTS FOR DISPERSION--------------------
+Dispersion parameter = 158.1509155957 (>1 indicates overdispersion)
+
+Overdispersion test:
+
+	Overdispersion test
+
+data:  poisson_model
+z = 3.0946, p-value = 0.0009855
+alternative hypothesis: true dispersion is greater than 1
+sample estimates:
+dispersion 
+  123.0006 
+
+
+Underdispersion test:
+
+	Underdispersion test
+
+data:  poisson_model
+z = 3.0946, p-value = 0.999
+alternative hypothesis: true dispersion is less than 1
+sample estimates:
+dispersion 
+  123.0006 
+
+
+MODEL COMPARISON: POISSON VS NEGATIVE BINOMIAL--------------------
+Likelihood ratio test:
+Likelihood ratio test
+
+Model 1: Number_resistants ~ Year_simple + offset(log(Sample_size))
+Model 2: Number_resistants ~ Year_simple + offset(log(Sample_size))
+  #Df  LogLik Df  Chisq Pr(>Chisq)    
+1   2 -606.77                         
+2   3  -78.13  1 1057.3  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+AIC Poisson: 1219.5372164446
+AIC NB: 167.060110942676
+Delta AIC: -1052.47710550192
+
+POISSON MODEL--------------------
+
+Call:
+glm(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    family = poisson(link = "log"), data = data)
+
+Coefficients:
+             Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -1.906681   0.005185 -367.70   <2e-16 ***
+Year_simple  0.014566   0.001010   14.42   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 1317.7  on 8  degrees of freedom
+Residual deviance: 1109.2  on 7  degrees of freedom
+AIC: 1217.5
+
+Number of Fisher Scoring iterations: 3
+
+
+NEGATIVE BINOMIAL MODEL--------------------
+
+Call:
+glm.nb(formula = Number_resistants ~ Year_simple + offset(log(Sample_size)), 
+    data = data, init.theta = 148.848704, link = log)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -1.88370    0.05065  -37.19   <2e-16 ***
+Year_simple  0.01020    0.01063    0.96    0.337    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(148.8487) family taken to be 1)
+
+    Null deviance: 9.9862  on 8  degrees of freedom
+Residual deviance: 9.0058  on 7  degrees of freedom
+AIC: 162.26
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  148.8 
+          Std. Err.:  70.7 
+
+ 2 x log-likelihood:  -156.26 
+
+ZERO INFLATION CHECK--------------------
+
+Poisson ZI test = 
+[1] "Model has no observed zeros in the response variable." "NULL"                                                 
+
+NB ZI test = 
+[1] "Model has no observed zeros in the response variable." "NULL"                                                 
+
+

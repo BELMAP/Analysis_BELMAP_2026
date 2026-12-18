@@ -1,0 +1,6 @@
+Year;Year_simple;Sample_size;Year_recent;fit;Percent_resistant_predict;CI_upper;CI_lower;p.value;icon;signif_level_raw;recent_years_sign;category
+2021;0;200;NA;191,661759859052;95,8308799295260;157,820482864152;58,1898964025616;0,419411081276768;equals;NA;Non;Pork_caecum_Campylobacter coli_Tetracycline
+2022;1;200;NA;187,355426509595;93,6777132547977;146,103802767790;60,0635561457320;0,419411081276768;equals;NA;Non;Pork_caecum_Campylobacter coli_Tetracycline
+2023;2;200;NA;183,145849586305;91,5729247931523;135,285317705777;61,9845575068952;0,419411081276768;equals;NA;Non;Pork_caecum_Campylobacter coli_Tetracycline
+2024;3;200;NA;179,030855126961;89,5154275634804;125,306848124534;63,9471177497746;0,419411081276768;equals;NA;Non;Pork_caecum_Campylobacter coli_Tetracycline
+2025;4;200;NA;175,008318014801;87,5041590074003;116,121090644767;65,9395963392756;0,419411081276768;equals;NA;Non;Pork_caecum_Campylobacter coli_Tetracycline

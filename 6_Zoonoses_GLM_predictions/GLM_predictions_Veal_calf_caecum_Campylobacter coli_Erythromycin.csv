@@ -1,0 +1,6 @@
+Year;Year_simple;Sample_size;Year_recent;fit;Percent_resistant_predict;CI_upper;CI_lower;p.value;icon;signif_level_raw;recent_years_sign;category
+2021;0;200;NA;186,309185555875;93,1545927779377;198,039062016135;43,8185177574532;0,465335482101869;equals;NA;Non;Veal_calf_caecum_Campylobacter coli_Erythromycin
+2022;1;200;NA;180,690286664322;90,3451433321609;177,096588524214;46,0892273065594;0,465335482101869;equals;NA;Non;Veal_calf_caecum_Campylobacter coli_Erythromycin
+2023;2;200;NA;175,240848149396;87,6204240746980;158,415311542589;48,4633627915816;0,465335482101869;equals;NA;Non;Veal_calf_caecum_Campylobacter coli_Erythromycin
+2024;3;200;NA;169,955759255450;84,9778796277249;141,766049469222;50,9377248858999;0,465335482101869;equals;NA;Non;Veal_calf_caecum_Campylobacter coli_Erythromycin
+2025;4;200;NA;164,830063362119;82,4150316810594;126,952283625700;53,5022864733646;0,465335482101869;equals;NA;Non;Veal_calf_caecum_Campylobacter coli_Erythromycin

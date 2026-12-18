@@ -1,0 +1,8 @@
+"";"Year";"Year_simple";"Sample_size";"Year_recent";"fit";"Percent_resistant_predict";"CI_upper";"CI_lower";"p.value";"icon";"signif_level_raw";"recent_years_sign";"category"
+"1";2019;0;200;NA;33,8177915934276;16,9088957967138;23,0982929586271;12,3780037588163;8,13738435190489e-06;"upward_arrow";"***";"Non";"Salmonella_Ciprofloxacin_Belgium_NRC_isolates"
+"2";2020;1;200;NA;39,6754966645195;19,8377483322597;25,4684925953572;15,4518865779207;8,13738435190489e-06;"upward_arrow";"***";"Non";"Salmonella_Ciprofloxacin_Belgium_NRC_isolates"
+"3";2021;2;200;NA;46,5478365501025;23,2739182750512;28,2404587094348;19,1808241306221;8,13738435190489e-06;"upward_arrow";"***";"Non";"Salmonella_Ciprofloxacin_Belgium_NRC_isolates"
+"4";2022;3;200;NA;54,6105599084451;27,3052799542226;31,6973515093356;23,5217858236161;8,13738435190489e-06;"upward_arrow";"***";"Non";"Salmonella_Ciprofloxacin_Belgium_NRC_isolates"
+"5";2023;4;200;NA;64,0698574745534;32,0349287372767;36,4866467465819;28,126362675368;8,13738435190489e-06;"upward_arrow";"***";"Non";"Salmonella_Ciprofloxacin_Belgium_NRC_isolates"
+"6";2024;5;200;NA;75,1676350451553;37,5838175225776;43,5140948171823;32,461742465401;8,13738435190489e-06;"upward_arrow";"***";"Non";"Salmonella_Ciprofloxacin_Belgium_NRC_isolates"
+"7";2025;6;200;NA;88,187699816965;44,0938499084825;53,2853517008211;36,4878439888729;8,13738435190489e-06;"upward_arrow";"***";"Non";"Salmonella_Ciprofloxacin_Belgium_NRC_isolates"

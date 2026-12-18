@@ -1,0 +1,473 @@
+Analysis of Human AMC proportions data
+====================================================
+Re Analysis (after data correction) for: Proportion 3rd and 4th generation CSP
+====================================================
+Number of observations: 15
+
+----- Testing Normality of year -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Year_simple
+W = 0.96359, p-value = 0.7545
+
+
+----- Testing Normality of Values -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Value
+W = 0.90997, p-value = 0.1353
+
+
+#----- Pearson (parametric test, assumes linearity and normality) -----
+
+	Pearson's product-moment correlation
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+t = 6.3612, df = 13, p-value = 2.491e-05
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.6452768 0.9561302
+sample estimates:
+      cor 
+0.8699699 
+
+
+----- Kendall (non-parametric test) -----
+
+	Kendall's rank correlation tau
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+z = 3.7656, p-value = 0.0001661
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+      tau 
+0.7272811 
+
+
+----- Spearman (non-parametric test) -----
+
+	Spearman's rank correlation rho
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+S = 69.562, p-value = 1.878e-05
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.8757823 
+
+
+====================================================
+Re Analysis (after data correction) for: Proportion FQ
+====================================================
+Number of observations: 15
+
+----- Testing Normality of year -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Year_simple
+W = 0.96359, p-value = 0.7545
+
+
+----- Testing Normality of Values -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Value
+W = 0.89133, p-value = 0.07023
+
+
+#----- Pearson (parametric test, assumes linearity and normality) -----
+
+	Pearson's product-moment correlation
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+t = -16.908, df = 13, p-value = 3.125e-10
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.9928547 -0.9333596
+sample estimates:
+       cor 
+-0.9780107 
+
+
+----- Kendall (non-parametric test) -----
+
+	Kendall's rank correlation tau
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+T = 1, p-value = 2.294e-11
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+-0.9809524 
+
+
+----- Spearman (non-parametric test) -----
+
+	Spearman's rank correlation rho
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+S = 1118, p-value < 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.9964286 
+
+
+====================================================
+Re Analysis (after data correction) for: Proportion glycopeptides
+====================================================
+Number of observations: 15
+
+----- Testing Normality of year -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Year_simple
+W = 0.96359, p-value = 0.7545
+
+
+----- Testing Normality of Values -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Value
+W = 0.93286, p-value = 0.301
+
+
+#----- Pearson (parametric test, assumes linearity and normality) -----
+
+	Pearson's product-moment correlation
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+t = 7.8404, df = 13, p-value = 2.786e-06
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.7412668 0.9695580
+sample estimates:
+      cor 
+0.9085369 
+
+
+----- Kendall (non-parametric test) -----
+
+	Kendall's rank correlation tau
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+z = 4.1311, p-value = 3.61e-05
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+      tau 
+0.8059772 
+
+
+----- Spearman (non-parametric test) -----
+
+	Spearman's rank correlation rho
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+S = 46.703, p-value = 1.56e-06
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.9166011 
+
+
+====================================================
+Re Analysis (after data correction) for: Proportion Linezolid
+====================================================
+Number of observations: 15
+
+----- Testing Normality of year -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Year_simple
+W = 0.96359, p-value = 0.7545
+
+
+----- Testing Normality of Values -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Value
+W = 0.94916, p-value = 0.5113
+
+
+#----- Pearson (parametric test, assumes linearity and normality) -----
+
+	Pearson's product-moment correlation
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+t = -0.47238, df = 13, p-value = 0.6445
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.6021011  0.4096154
+sample estimates:
+       cor 
+-0.1299056 
+
+
+----- Kendall (non-parametric test) -----
+
+	Kendall's rank correlation tau
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+z = -0.35461, p-value = 0.7229
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+        tau 
+-0.07083729 
+
+
+----- Spearman (non-parametric test) -----
+
+	Spearman's rank correlation rho
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+S = 637.54, p-value = 0.6226
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.1384613 
+
+
+====================================================
+Re Analysis (after data correction) for: Proportion piperacillin + INH
+====================================================
+Number of observations: 15
+
+----- Testing Normality of year -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Year_simple
+W = 0.96359, p-value = 0.7545
+
+
+----- Testing Normality of Values -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Value
+W = 0.88931, p-value = 0.06546
+
+
+#----- Pearson (parametric test, assumes linearity and normality) -----
+
+	Pearson's product-moment correlation
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+t = 13.198, df = 13, p-value = 6.621e-09
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.8943207 0.9884609
+sample estimates:
+      cor 
+0.9646507 
+
+
+----- Kendall (non-parametric test) -----
+
+	Kendall's rank correlation tau
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+z = 4.5734, p-value = 4.799e-06
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+      tau 
+0.8889823 
+
+
+----- Spearman (non-parametric test) -----
+
+	Spearman's rank correlation rho
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+S = 24.083, p-value = 2.324e-08
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.9569954 
+
+
+====================================================
+Re Analysis (after data correction) for: Proportion Polymixins
+====================================================
+Number of observations: 15
+
+----- Testing Normality of year -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Year_simple
+W = 0.96359, p-value = 0.7545
+
+
+----- Testing Normality of Values -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Value
+W = 0.91799, p-value = 0.1795
+
+
+#----- Pearson (parametric test, assumes linearity and normality) -----
+
+	Pearson's product-moment correlation
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+t = -3.2089, df = 13, p-value = 0.006849
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.8780516 -0.2313451
+sample estimates:
+       cor 
+-0.6648204 
+
+
+----- Kendall (non-parametric test) -----
+
+	Kendall's rank correlation tau
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+z = -2.398, p-value = 0.01648
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+-0.4731878 
+
+
+----- Spearman (non-parametric test) -----
+
+	Spearman's rank correlation rho
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+S = 892.38, p-value = 0.01967
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.5935405 
+
+
+====================================================
+Re Analysis (after data correction) for: Proportions carbapenems (%)
+====================================================
+Number of observations: 15
+
+----- Testing Normality of year -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Year_simple
+W = 0.96359, p-value = 0.7545
+
+
+----- Testing Normality of Values -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Value
+W = 0.86552, p-value = 0.02902
+
+
+#----- Pearson (parametric test, assumes linearity and normality) -----
+
+	Pearson's product-moment correlation
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+t = -3.4701, df = 13, p-value = 0.004145
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.8896723 -0.2809989
+sample estimates:
+       cor 
+-0.6934438 
+
+
+----- Kendall (non-parametric test) -----
+
+	Kendall's rank correlation tau
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+z = -2.081, p-value = 0.03743
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+       tau 
+-0.4019185 
+
+
+----- Spearman (non-parametric test) -----
+
+	Spearman's rank correlation rho
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+S = 853.26, p-value = 0.04512
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.5236821 
+
+
+====================================================
+Re Analysis (after data correction) for: Proportions monobactams (%)
+====================================================
+Number of observations: 15
+
+----- Testing Normality of year -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Year_simple
+W = 0.96359, p-value = 0.7545
+
+
+----- Testing Normality of Values -----
+
+	Shapiro-Wilk normality test
+
+data:  dataset_proportions$Value
+W = 0.8456, p-value = 0.01505
+
+
+#----- Pearson (parametric test, assumes linearity and normality) -----
+
+	Pearson's product-moment correlation
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+t = 0.80944, df = 13, p-value = 0.4328
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.3302768  0.6575283
+sample estimates:
+      cor 
+0.2190461 
+
+
+----- Kendall (non-parametric test) -----
+
+	Kendall's rank correlation tau
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+z = -0.49834, p-value = 0.6182
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+        tau 
+-0.09759001 
+
+
+----- Spearman (non-parametric test) -----
+
+	Spearman's rank correlation rho
+
+data:  dataset_proportions$Year_simple and dataset_proportions$Value
+S = 602.23, p-value = 0.7894
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+        rho 
+-0.07540504 
+
+

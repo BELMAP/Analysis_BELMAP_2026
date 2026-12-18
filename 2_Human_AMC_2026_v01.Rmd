@@ -1,0 +1,515 @@
+---
+title: "![](BELMAP-logo.png){width=6in}"
+subtitle: 3. Human AMC
+date: "Last compiled on `r format(Sys.time(), '%B %d, %Y')`"
+output:
+  pdf_document: 
+    latex_engine: lualatex
+  word_document:
+    reference_docx: "word-styles-reference-01.docx"
+  html_document:
+    df_print: paged
+css: style.css
+editor_options:
+  markdown:
+    wrap: 72
+header-includes:
+- \usepackage{placeins}   
+- \usepackage{caption}
+- \captionsetup[figure]{labelformat=empty}
+- \captionsetup[table]{labelformat=empty}
+---
+
+```{r setup1, include=FALSE}
+knitr::opts_chunk$set(
+    echo = FALSE,
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+```{r load_data_and_themes1, include=FALSE}
+
+source("00_setup.R")
+library(AICcmodavg)
+library(pscl)
+library(performance)
+
+BELMAP_Human_AntiB_colourscheme <- BELMAP_AMC_drug_colourscheme
+BELMAP_colourscheme        <- BELMAP_colourscheme_AMC
+BELMAP_Human_AntiB_colourscheme <- BELMAP_AMC_drug_colourscheme
+
+#-----------------------------------------------------------------------------------
+#2. Load data-----
+
+
+
+
+Human_AMC_Data <- read_csv2(paste0(DATA_ROOT, "/Data/1.AMC/Human_AMC/Human_AMC_2026_corr.csv"),
+                             na = c("", "NA", "-"),
+                            trim_ws = TRUE)%>%
+  mutate(Year_simple= Year - 2011)%>%
+  filter(!is.na(Value))
+
+
+
+#load graph data --------------------------------------------------
+
+#Hospital_proportions_graph_data <-read.csv(paste0(DATA_ROOT,"2_Human_AMC_analysis_outcomes_app.csv", header = TRUE))
+
+```
+
+\newpage
+
+# 4. Human antimicrobial consumption
+
+<!--
+
+**Contents**    
+
+4.1 [Methodology](#paragraph11)    
+4.2 [Total consumption indicators](#paragraph12A)\   
+4.3 [Consumption in the community](#paragraph12)\   
+4.4 [Consumption in the hospitals](#paragraph13)\    
+4.5 [Recent research highlights](#paragraph14)\        
+  4.5.1 [Antibiotic prescribing trends among Belgian dentists (2014–2023) and the impact of the COVID-19 pandemic](#subparagraph141)\ 
+  4.5.2 [Trends in antibiotic prescribing by general practitioners in Belgium (2014–2023) and association with changing workforce demographics](#subparagraph142)
+-->   
+
+
+## 4.1 Methodology {#paragraph11}   
+
+The European Surveillance of Antimicrobial Consumption Network [(ESAC-Net)](https://www.ecdc.europa.eu/en/about-us/partnerships-and-networks/disease-and-laboratory-networks/esac-net) is a European network of national surveillance systems that monitors antimicrobial consumption (AMC), coordinated by the ECDC. European countries collect AMC data in the community and/or hospital sectors using a standardized [protocol](https://www.ecdc.europa.eu/sites/default/files/documents/ESAC-net-reporting-protocol-2026.pdf). This consumption is expressed in Defined Daily Doses (DDD) per `r paste0("1", "\u00A0", "000")` inhabitants per day (DID), using each country's population as the denominator. For Belgium, reimbursement data from the National Institute for Health and Disability Insurance (NIHDI) are compiled by Sciensano and included in ESAC-Net. Community data cover all reimbursed antimicrobial packages dispensed in community pharmacies, including nursing homes that receive medication from these pharmacies (applicable to most (>98%) Belgian nursing homes). Hospital data include all reimbursed prescriptions delivered in hospital pharmacies. As reimbursement data only considers the insured population (99% of the total Belgian population in 2024), AMC estimates are extrapolated to cover the full Belgian population.
+
+Reimbursement-based data do not capture non-reimbursed, off-label use or imported antimicrobial agents and may therefore underestimate actual consumption. This is particularly relevant for fluoroquinolones (J01M) and amphenicols (J01B), [for which strict reimbursement criteria limit the proportion of consumption captured](https://pubmed.ncbi.nlm.nih.gov/39450851/). Until 2023, sales data obtained from IQVIA were used to estimate non-reimbursed fluoroquinolone consumption in the community; however, these estimates were available only as a single figure at the J01M level and were reported separately as a comment in the Belgian ESAC-Net reporting rather than incorporated into the overall community AMC calculation. Since 2024, pharmacy sales data (Farmaflux) have been used at the molecule level to replace reimbursement data for fluoroquinolones (J01M) and amphenicols (J01B) when calculating the community AMC reported in the Belgian ESAC-Net data submission.
+
+For the hospital sector, following changes to the hospital flat-rate reimbursement scheme in mid-2024, NIHDI implemented a revised methodology for validation and identification of potential outliers. This revised methodology was applied to both 2024 and 2025 data to ensure comparability. Of note, as in previous reporting years, the delay in the availability of hospital reimbursement data and the possibility of corrections up to two years after the actual consumption lead to an underestimation of the (reimbursed) hospital AMC in the latest reporting year. To account for this, hospital consumption in the fourth quarter of 2025 is extrapolated by +17%. This will be updated by the actual consumption in the next reporting year.
+
+Besides ESAC-Net, Belgium operates a more detailed national hospital surveillance system called Belgian Hospitals - Surveillance of Antimicrobial Consumption [(BeH-SAC)](https://www.sciensano.be/en/projects/belgian-hospitals-surveillance-antimicrobial-consumption). BeH-SAC also relies on NIHDI reimbursement data, and allows for benchmarking between hospitals. In BeH-SAC, AMC is expressed in DDD/`r paste0("1", "\u00A0", "000")` patient-days and DDD/`r paste0("1", "\u00A0", "000")` admissions, stratified by hospital type (acute care, categorical, and psychiatric). For acute care hospitals, the data include inpatient wards only, excluding psychiatric wards and day hospitalization wards. The latest complete reporting year is 2024 when expressing data as DDD/`r paste0("1", "\u00A0", "000")` patient-days and DDD/`r paste0("1", "\u00A0", "000")` admissions. Following the change of status of categorical hospitals in 2019, these hospitals no longer fall under federal authority. Consequently, denominator data are unavailable for this hospital type, preventing reporting of BeH-SAC data using these metrics.
+
+For all datasets, DDD calculations follow the World Health Organization (WHO) Collaborating Centre for Drugs Statistics Methodology [(version December 2026)](https://atcddd.fhi.no/atc_ddd_index/). Administration routes that are included are oral, intravenous, intramuscular, subcutaneous, inhalation, and rectal.
+
+In addition to these surveillance systems, point-prevalence studies (PPS) of healthcare-associated infections and AMC are conducted periodically in hospitals (by both the [ECDC](https://www.sciensano.be/en/projects/point-prevalence-survey-healthcare-associated-infections-and-antimicrobial-use-acute-care-hospitals) and [Global-PPS](https://www.global-pps.com/)) and [long-term care facilities](https://www.sciensano.be/en/projects/healthcare-associated-infections-long-term-care-facilities) at regular time points. In all these PPS studies, data are collected on a single day per ward or facility and prevalence is calculated as a proportion of patients/residents receiving at least one antimicrobial, presented along with 95% confidence intervals (95% CI). Detailed methodologies are available in the respective protocols and the latest [national reporting of AMC in humans](https://repository.sciensano.be/items/7356149f-fbe8-4caa-b8d2-eb6f6470d0dc).
+
+\FloatBarrier
+
+
+## 4.2 Total consumption indicators {#paragraph12A}
+
+
+Belgium is committed to national and international targets to reduce AMC. In 2023, the European Council recommended strengthening actions against AMR using a One Health approach [(2023/C 220/01)](https://data.consilium.europa.eu/doc/document/ST-9581-2023-INIT/en/pdf), urging Member States to take appropriate national measures to reduce AMC. Two indicators for total consumption are proposed, along with EU-level targets and country-specific targets based on the national context. The first EU-wide target aims for a 20% reduction in total antibiotic consumption (ATC group J01) across the community and hospital sectors combined by 2030, using 2019 as the baseline year. For Belgium, the country-specific target is an 18% reduction, from 21.4 defined daily doses (DDD) per `r paste0("1", "\u00A0", "000")` inhabitants per day (DID) in 2019 to 17.5 DID in 2030 (Figure 2A). Total AMC in Belgium has declined over the past decade, reaching 19.1 DID in 2025. The marked decrease between 2024 and 2025 (-2.0 DID, -9.6%) is an encouraging sign towards reaching the 2030 target.
+
+The second EU target states that by 2030, at least 65% of total AMC should belong to the *Access* group (Red line, Figure 2B), according to the World Health Organization (WHO) [*AWaRe* classification](https://www.who.int/publications/i/item/WHO-MHP-HPS-EML-2023.04). This 65% threshold applies at both the EU level and national level, and is below the revised global WHO target, which was increased in April 2025 from at least 60% to 70% *Access* group consumption (Black line, Figure 2B). Belgium reached 67.9% *Access* group consumption in 2019, meeting both the EU and initial WHO targets. Following a long-term increase since 2011, the proportion of *Access* group consumption has remained relatively stable, reaching 67.8% in 2025. Nevertheless, it remains below the revised WHO target of 70%.
+
+
+```{r 2.2A_totalA, fig.dim=c(18,8), fig.cap="**Figure 2** — Total national consumption of antibacterials for systemic use (ATC group J01) in Belgium, expressed as (A) Defined Daily Doses per 1\u00A0000 inhabitants per day (DID) and (B) Proportional consumption by AWaRe classification. Horizontal red dashed lines represent European Council recommended reduction targets for 2030; horizontal black line represents World Health Organisation target; vertical black line indicates change in methodology for estimating community consumption: NIHDI reimbursement data were exclusively used for 2011-2023, while from 2024, Farmaflux pharmacy sales data replaced NIHDI reimbursement data for fluoroquinolones (J01M) and amphenicols (J01B). Data source: ESAC-Net"}
+
+Community_DID <- Human_AMC_Data %>%
+  filter(Sector == "Ambulant",
+         Unit == "DDD/1000 inhabitants/day",
+         `ATC group` == "J01")
+
+
+# correlation analysis - Belgium
+#make dataset
+Community_DID_Belgium <- Community_DID %>%
+  filter(Region == "Belgium")
+
+Hospital_DID <- Human_AMC_Data %>%
+  filter(Sector == "Hospital",
+         Unit == "DDD/1000 inhabitants/day",
+         `ATC group` == "J01")
+
+
+# correlation analysis - Belgium
+#make dataset
+Hospital_DID_Belgium <- Hospital_DID %>%
+  filter(Region == "Belgium")
+
+
+Belgian_DID_graph <- rbind(Community_DID_Belgium,Hospital_DID_Belgium) %>%
+   filter(Region == "Belgium") %>%
+   mutate(label = case_when(
+     Sector == "Hospital" ~ paste(downward_arrow,"***",sep=" "),
+     Sector == "Ambulant" ~ paste(downward_arrow,"***",sep=" "))) %>%
+   mutate(EC_Target = 17.5)%>%
+   mutate(ycoord = case_when(
+     Sector == "Hospital" ~ 2,
+     Sector == "Ambulant"  ~ 18)) %>%
+  mutate(Sector = if_else(grepl("Ambulant",Sector),"Community", Sector)) %>%
+   ggplot()+
+   geom_bar(aes(x= Year, y = Value, fill = Sector),position = "stack", stat = "identity") +
+   geom_hline(aes(yintercept=EC_Target), colour = "red", linetype = "dashed", linewidth = 1)+
+   geom_vline(aes(xintercept=2023.5), color = "black", linetype = "dashed", linewidth = 1)+
+   scale_fill_manual(values = BELMAP_colourscheme)+
+   scale_colour_manual(values = BELMAP_colourscheme)+
+   scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+   geom_richtext(aes(x = 2026.5, y = ycoord, 
+                     label = label, 
+                     fill = Sector), stat = "unique", 
+                 colour= "white", show.legend = FALSE)+
+   labs(y= "DDD/1\u00A0000 inhabitants/day")&
+   moiras_graph_theme()
+
+
+
+Belgium_aware <- Human_AMC_Data %>%
+  filter(Measurement == "WHO AWARE")
+
+Belgium_aware_graph <- Belgium_aware %>%
+   mutate(class = ordered(`ATC group`, levels = c("Access", "Watch", "Reserve", "Unclassified"))) %>%
+   mutate(label =  paste(upward_arrow,"**",sep=" "),
+          EC_Target = 65,
+          WHO_Target = 70,
+          ycoord = 65) %>%
+   ggplot()+
+   geom_bar(aes(x= Year, y = Value, fill = class),position = position_stack(reverse = TRUE), stat = "identity") +
+   geom_hline(aes(yintercept=EC_Target), colour = "red", linetype = "dashed", linewidth = 1)+
+   geom_hline(aes(yintercept=WHO_Target), colour = "black", linetype = "dashed", linewidth = 1)+
+  geom_vline(aes(xintercept=2023.5), color = "black", linetype = "dashed", linewidth = 1)+
+   scale_fill_manual(values = BELMAP_colourscheme)+
+   scale_colour_manual(values = BELMAP_colourscheme)+
+   scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+   geom_richtext(aes(x = 2026.5, y = ycoord, 
+                     label = label),fill = "#a6cee3", stat = "unique", 
+                 colour= "white", show.legend = FALSE)+
+   labs(y= "Proportion of total consumption\nby AWaRe category", fill = "AWaRe\nCategory")&
+   moiras_graph_theme()
+
+
+Belgian_DID_graph+Belgium_aware_graph + plot_annotation(tag_level = "A")
+
+
+
+```
+
+
+[A recent study](https://www.thelancet.com/journals/lanpub/article/PIIS2468-2667%2826%2900103-9/fulltext) estimated country-specific optimal levels of antibiotic use, taking into account the burden of infections and antimicrobial resistance, as well as sociodemographic and health-system factors. For Belgium, the study estimated an optimal total AMC of 10.8 DID, comprising 9.8 DID of *Access*\-group antibiotics, 1 DID of *Watch*\-group antibiotics and 0.02 of *Reserve*\-group antibiotics. The study further estimated that 87.5--92.5% of AMC should belong to the *Access* group. Compared with these modeled benchmarks, Belgium's total AMC in 2025 (19.04 DID) was substantially higher than the estimated optimal level, while the proportion of *Access*\-group consumption (67.8%) was below the estimated optimal range. These findings suggest that, beyond meeting the current EU and national targets, further reductions in total AMC and a greater shift towards *Access*\-group antibiotics may be needed to approach the estimated optimal level for Belgium.
+
+## 4.3 Consumption in the community {#paragraph12}
+
+From 2016 to 2025, consumption of antibacterials for systemic use (ATC group J01) in the Belgian community decreased by 21.6%, with decreases observed in all J01 ATC-3 subgroups [-56.6%, -10.0%], except for sulfonamides and trimethoprim (J01E, +48.4%). Between 2024 and 2025, consumption fell by 10%, from 19.6 DID to 17.6 DID. This represents a 10.9% decrease compared with the 2019 pre-pandemic level (19.8 DID), bringing community antibiotic consumption in Belgium to the European average for the first time, after historically remaining higher (Figure 3). Despite this decrease, the reduction remains below the 40% target set by the NAP AMR 2021–2024 for 2024 (red line, Figure 3). The new NAP AMR 2026–2030 no longer sets a separate quantitative reduction target for community consumption. Instead, Belgium is committed to an 18% reduction in total human antibiotic consumption (community and hospital sectors combined) by 2030 compared with 2019, in line with the European target.
+
+
+```{r 2.2_community1, fig.dim=c(18,8), fig.cap="**Figure 3** — Consumption of antibacterials for systemic use (ATC group J01) in the community in Belgium (orange) and EU/EEA (blue), expressed as Defined Daily Doses per 1\u00A0000 inhabitants per day (DID). Red dashed line represents historical national target of a 40% reduction in community antibiotic consumption by 2024 compared with 2019. Vertical black line indicates change in methodology for estimating community consumption: NIHDI reimbursement data were exclusively used for 2011-2023, while from 2024, Farmaflux pharmacy sales data replaced NIHDI reimbursement data for fluoroquinolones (J01M) and amphenicols (J01B). Data source: ESAC-Net"}
+
+Community_DID <- Human_AMC_Data %>%
+  filter(Sector == "Ambulant",
+         Unit == "DDD/1000 inhabitants/day",
+         `ATC group` == "J01")
+
+
+(Community_DID_graph <- Community_DID %>%
+  mutate(label = case_when(
+    Region == "Belgium" ~ paste(downward_arrow,"***",sep=" "),
+    Region == "Europe" ~ oscillate)) %>%
+   mutate(NAP_Target = 11.86)%>%
+   mutate(ycoord = case_when(
+     Region == "Belgium" ~ 20,
+     Region == "Europe" ~ 15)) %>%
+  ggplot()+
+    geom_bar(aes(x= Year, y = Value, fill = Region),position = "dodge", stat = "identity") +
+    geom_vline(aes(xintercept=2023.5), color = "black", linetype = "dashed", linewidth = 1)+
+    geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed", linewidth = 1)+
+    scale_fill_manual(values = BELMAP_location_colourscheme)+
+    scale_colour_manual(values = BELMAP_location_colourscheme)+
+    scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+    geom_richtext(aes(x = 2026, y = ycoord, 
+                      label = label, 
+                      fill = Region), stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    labs(y= "DDD/1\u00A0000 inhabitants/day")&
+    moiras_graph_theme()
+)
+
+
+
+```
+
+
+Some subgroups showed mild to moderate increases in consumption between 2024 and 2025, such as beta-lactamase-sensitive penicillin (J01CE, +0.003 DID, +5.5%), beta-lactamase-resistant penicillin combinations (J01CF, +0.016 DID, +4.26%), and sulfonamides and trimethoprim, incl. derivatives (J01EE, +0.010 DID, +3.6%). Community consumption decreased substantially for macrolides (J01FA, -1.09 DID, -29.4%), 2^nd^-generation cephalosporins (J01DC, -0.11 DID, -15.6%), penicillins with extended spectrum (J01CA, -0.52 DID, -10.8%), and combinations of penicillins with beta-lactamase inhibitors (J01CR, -0.337 DID, -8.4%). The decrease in macrolide consumption in 2025 may be explained by a *Mycoplasma pneumoniae* outbreak in 2024 (see [Chapter 7.5.3](#subparagraph553) for more information). For the remaining antibiotic subclasses, the relative decrease was below 8% or the absolute decrease was less than 0.001 DID.
+
+Fluoroquinolone consumption declined substantially following the introduction of stricter reimbursement criteria in 2018. However, [previous analyses comparing reimbursement and pharmacy sales data showed that the reduction in total fluoroquinolone consumption was less pronounced than suggested by reimbursement data alone](https://pubmed.ncbi.nlm.nih.gov/39450851/), highlighting the increasing proportion of non-reimbursed consumption. Between 2023 and 2024, consumption appeared to increase by 149.6%, largely reflecting a change in data source rather than a true rise in use. In 2024, fluoroquinolone consumption was estimated at 0.44 DID based on NIHDI reimbursement data, representing a 6.8% decrease compared with 2023. By contrast, pharmacy sales data (Farmaflux) estimated consumption at 1.17 DID in 2024. Based on pharmacy sales data, fluoroquinolone consumption subsequently decreased by 10.6% between 2024 and 2025, reaching 1.04 DID and accounting for 5.9% of total J01 consumption.
+
+
+The ratio of broad-to-narrow-spectrum antibiotics in Belgium decreased from 2.2 in 2016 to 1.7 in 2025 and remained below the EU average throughout the period. In contrast, the EU average increased from 2.8 in 2015 to 3.6 in 2025, despite a decline from the peak of 5.7 observed in 2023 (Figure 4).  
+The Belgian Antibiotic Policy Coordination Committee (BAPCOC) has long promoted the use of amoxicillin over the broader-spectrum amoxicillin/clavulanic acid in community care when clinically appropriate. This preference was translated into a quantitative target in [the BAPCOC Strategic Policy Paper 2014–2019](https://consultativebodies.health.belgium.be/sites/default/files/documents/policy_paper_bapcoc_executive_summary_2014-2019_english.pdf ), which aimed to increase the amoxicillin-to-amoxicillin/clavulanic acid ratio from approximately 50:50 in 2014 to 80:20 by 2018. This target was subsequently maintained in the [Belgian NAP-AMR 2020–2024](https://consultativebodies.health.belgium.be/sites/default/files/documents/policy_paper_bapcoc_executive_summary_2014-2019_english.pdf) and is also reflected in a quality indicator established by the National Council for Quality Promotion ([CNPQ](https://www.inami.fgov.be/fr/themes/qualite-des-soins/indicateurs/antibiotiques-indicateurs-pour-une-prescription-efficace-par-les-medecins-generalistes)-[NRKP](https://www.riziv.fgov.be/nl/thema-s/kwaliteitszorg/indicatoren/antibiotica-indicatoren-voor-het-doelmatig-voorschrijven-van-antibiotica-door-huisartsen)) for antibiotic prescribing by general practitioners. The indicator sets a minimum target of 80% for the proportion of amoxicillin (without clavulanic acid) among total amoxicillin prescriptions. A higher proportion of amoxicillin reflects a greater preference for narrow-spectrum antibiotics when clinically appropriate and can therefore serve as an indicator of prescribing quality. Despite a slight improvement from 51:49 in 2022 to 54:46 in 2024, the ratio remained unchanged in 2025 and substantially below the 80:20 target. Notably, the 2025 ratio was identical to that recorded in 2013 (54:46), indicating limited long-term progress towards the target.
+
+
+```{r 2.2_community2, fig.dim=c(18,8), fig.cap="**Figure 4** — Ratio of consumption of broad-spectrum penicillins, broad-spectrum cephalosporins, macrolides (except erythromycin) and fluoroquinolones (ATC groups J01(CR+DC+DD+(FA-FA01)+MA)) to the consumption of narrow-spectrum penicillins, narrow-spectrum cephalosporins and erythromycin (ATC groups J01(CA+CE+CF+DB+FA01) in the community sector in Belgium (orange) and EU/EEA (blue). Vertical black line indicates change in methodology for estimating community consumption: NIHDI reimbursement data were exclusively used for 2011-2023, while from 2024, Farmaflux pharmacy sales data replaced NIHDI reimbursement data for fluoroquinolones (J01M) and amphenicols (J01B). Data source: ESAC-Net"}
+
+Community_ratio_broad_narrow <- Human_AMC_Data %>%
+  filter(Sector == "Ambulant",
+         Measurement == "Ratio of broad spectrum antibiotics")
+
+
+(Community_ratio_broad_narrow_graph <- Community_ratio_broad_narrow %>%
+   mutate(label = case_when(
+     Region == "Belgium" ~ paste(downward_arrow,"***",sep=" "),
+     Region == "Europe" ~ paste(upward_arrow,"***",sep=" "))) %>%
+   #mutate(NAP_Target = 11.86)%>%
+   mutate(ycoord = case_when(
+     Region == "Belgium" ~ 1.8,
+     Region == "Europe" ~ 4)) %>%
+   ggplot()+
+   geom_bar(aes(x= Year, y = Value, fill = Region),position = "dodge", stat = "identity") +
+  # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+   scale_fill_manual(values = BELMAP_location_colourscheme)+
+   scale_colour_manual(values = BELMAP_location_colourscheme)+
+   scale_x_continuous(limits = c(2010,2027), breaks = seq(2011,2025,1))+
+   geom_vline(aes(xintercept=2023.5), color = "black", linetype = "dashed", linewidth = 1)+
+   geom_richtext(aes(x = 2026.5, y = ycoord, 
+                     label = label, 
+                     fill = Region), stat = "unique", 
+                 colour= "white", show.legend = FALSE)+
+   labs(y= "Ratio broad:narrow ABs")&
+   moiras_graph_theme()
+)
+
+
+```
+
+
+Notably, Belgium exhibits high consumption of antimycotics and antifungals for systemic use (ATC groups J02 and D01B) within the community setting. The reimbursed consumption of ATC group J02 decreased to 1.03 DID in 2025, representing a decrease from 2024 (-0.075 DID, -6.8%), and 2019 (-0.15 DID, -12.6%).
+
+\FloatBarrier
+
+## 4.4 Hospitals {#paragraph13}    
+
+In all Belgian hospitals, the overall consumption of (reimbursed) antibacterials for systemic use (J01) decreased by 12.4% between 2016 and 2025 when expressed in DID as in ESAC-Net (Figure 2A). In 2025, Belgium's hospital consumption (1.44 DID, -4.0% from 2024) was below the EU mean (1.63 DID). While Belgium's total J01 hospital consumption exceeds that of the Netherlands (0.71 DID), it remains lower than in other neighboring countries such as France (1.65 DID) and Germany (1.75 DID). Between 2016 and 2025, the largest absolute increase in consumption was detected for 1^st^-generation cephalosporins (J01DB, + 0.02 DID), and penicillins with extended spectrum (J01CA, +0.02 DID). The largest absolute decrease was seen for combinations of penicillins, including beta-lactamase inhibitors (J01CR, -0.10 DID) and fluoroquinolones (J01MA, -0.08 DID).
+
+Hospital antimycotic consumption (J02) declined from 0.107 DID in 2016 to 0.08 DID in 2025 (−25.2%), approaching the EU average, which increased from 0.057 to 0.078 DID over the same period. Antifungal use (D01B) also decreased slightly, from 0.008 to 0.007 DID, but remained above the 2025 EU average of 0.002 DID and has been stable since 2019.
+
+When considering consumption relative to hospital activity, BeH-SAC data show that the most recent complete reporting is 2024. As shown in Figure 5, the median consumption of antibacterials for systemic use across Belgian acute care hospitals (inpatient wards, excluding psychiatric and day hospitalization wards) was 554.79 DDD/`r paste0("1", "\u00A0", "000")` patient-days in 2024. This represents an increase of 13.8% compared with 2015 (487.57 DDD/`r paste0("1", "\u00A0", "000")` patient-days), while the median length of hospital stay decreased from 6.89 days in 2015 to 5.62 days in 2024. In contrast, consumption per `r paste0("1", "\u00A0", "000")` admissions decreased by 6.3%, from `r paste0("3", "\u00A0", "326.17")` in 2015 to `r paste0("3", "\u00A0", "116.51")` in 2024 (data not shown). Taken together, these contrasting trends show that antibiotic consumption per patient-day increased while the median length of hospital stay decreased, whereas AMC per admission declined slightly. The shorter hospital stays may potentially contribute to these observed patterns, as well as prescribing-practice changes, patient characteristics, or the distribution of admissions across hospitals. Although differences in length of stay, prescribing practices, patient characteristics, or the distribution of admissions across hospitals may potentially contribute to the observed patterns, their respective contributions cannot be determined from the available data.    
+The last ECDC-PPS in acute hospitals in Belgium conducted in [2022 (ECDC-PPS)](https://hdl.handle.net/20.500.14493/4209) reported that 29.3% of patients with at least one antimicrobial prescription on the day of the PPS.
+
+Significant variations in consumption exist between acute, categorical and psychiatric hospitals, also when compared by type of hospital (primary, secondary, tertiary).
+
+
+```{r 2.2_hospital1, fig.dim=c(18,8), fig.cap="**Figure 5** — Median consumption of antibacterials for systemic use (ATC group J01) expressed in DDD/1\u00A0000 patient-days, in Belgian acute care^a^ (light blue), categorical^b^ (dark blue) and psychiatric^b^ (green) hospitals. ^a^Included inpatient wards: surgery, internal medicine, geriatrics, pediatrics, intensive and non-intensive neonatology, maternity, infectious disease, burn unit, intensive care unit (ICU) and specialized care; psychiatry and day hospitalizations excluded. ^b^ All wards included. Data source: BeH-SAC."}
+
+
+Hospital_DDD_patient_days <- Human_AMC_Data %>%
+  filter(grepl("Hospitals",Sector),
+         grepl("DDD/1000 patients/day", Unit))
+
+(Hospital_DDD_patient_days_graph <- Hospital_DDD_patient_days %>%
+   mutate(label = case_when(
+     Sector == "Acute Hospitals" ~ paste(upward_arrow,"***",sep=" "),
+     Sector == "Chronic Hospitals" ~ "",
+     Sector == "Psychiatric Hospitals" ~ paste(downward_arrow,"*",sep=" ")
+     )) %>%
+
+   #mutate(NAP_Target = 11.86)%>%
+   mutate(ycoord = case_when(
+     Sector == "Acute Hospitals" ~ 450,
+     Sector == "Chronic Hospitals" ~ 150,
+     Sector == "Psychiatric Hospitals" ~ 50)) %>%
+    mutate(Sector = case_when(
+     Sector == "Acute Hospitals" ~ "Acute care hospitals",
+     Sector == "Chronic Hospitals" ~ "Categorical hospitals",
+     Sector == "Psychiatric Hospitals" ~ "Psychiatric hospitals",
+     TRUE ~Sector
+     )) %>% 
+    ggplot()+
+    geom_bar(aes(x= Year, y = Value, fill = Sector),position = "dodge", stat = "identity") +
+    # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+    scale_fill_manual(values = BELMAP_colourscheme)+
+    scale_colour_manual(values = BELMAP_colourscheme)+
+    scale_x_continuous(limits = c(2010.5,2026), breaks = seq(2011,2024,1))+
+    geom_richtext(aes(x = 2025.5, y = ycoord, 
+                      label = label, 
+                      fill = Sector), stat = "unique", 
+                  colour= "white", show.legend = FALSE)+
+    labs(y= "Median DDD per 1\u00A0000 patient-days")&
+    moiras_graph_theme()
+)
+
+```
+
+The proportion of selected broad-spectrum antibiotic use in total consumption  across all Belgian hospitals was 30.2% in 2025 and has remained relatively stable since 2011, according to ESAC-Net surveillance. In Figure 6, "broad-spectrum" is defined according to the [ECDC guidelines for hospitals](https://www.ecdc.europa.eu/sites/default/files/documents/ESAC-Net-AER-2024_rev2.pdf) (ATC groups J01XA, J01DD, J01DE, J01DF, J01DH, J01MA, J01XB, J01CR05, J01XX08, J01XX11 and J01XX09). However, BeH-SAC surveillance shows substantial variation between hospital types (see [AMC National Report 2025](https://hdl.handle.net/20.500.14493/4916), ESAC-Net pp. 14-15 and BeH-SAC pp. 28-31). In the 2022-2023 ECDC-PPS, the percentage of broad-spectrum antibiotic use in acute hospitals across participating EU/EEA countries ranged from approximately 25% to 59%.
+
+According to the latest available data (2024), the five most used antibiotics in acute hospitals (non-psychiatric inpatient wards) were amoxicillin/clavulanic acid (J01CR02), cefazolin (J01DB04), piperacillin/tazobactam (J01CR05), flucloxacillin (J01CF05), and ciprofloxacin (J01MA02). This profile was broadly consistent with the most recent ECDC-PPS (2022), in which amoxicillin in combination with a beta-lactamase inhibitor (J01CR02, 20.0%), cefazolin (J01DB04, 9.8%), and piperacillin in combination with a beta-lactamase inhibitor (J01CR05, 9.6%) were the three most frequently used antibiotics.
+
+
+```{r 2.2_hospital2, fig.dim=c(18,8), fig.cap="**Figure 6** — Evolution of proportion (%) of selected broad-spectrum antibiotics (glycopeptides, 3^rd^- and 4^th^-generation cephalosporins, monobactams, carbapenems, fluoroquinolones, polymyxins, piperacillin and enzyme inhibitor, linezolid) out of total hospital consumption (DDD per 1\u00A0000 inhabitants per day) of antibacterials for systemic use in Belgian hospitals (orange), as compared to the EU mean (blue). Data source: ESAC-Net. 2025 data correspond to extrapolated estimates."}
+
+Hospital_ratio_broad_narrow <- Human_AMC_Data %>%
+  filter(Sector == "Hospital",
+         grepl("proportion of glycopeptides, third- and fourth-generation cephalosporins",Measurement))
+
+# (Hospital_ratio_broad_narrow_graph <- Hospital_ratio_broad_narrow %>%
+#    mutate(label = case_when(
+#      Region == "Belgium" ~ paste(downward_arrow,"***",sep=" "),
+#      Region == "Europe" ~ paste(upward_arrow,"*",sep=" "))) %>%
+#    #mutate(NAP_Target = 11.86)%>%
+#    mutate(ycoord = case_when(
+#      Region == "Belgium" ~ 0.4,
+#      Region == "Europe" ~ 0.6)) %>%
+#    ggplot()+
+#    geom_bar(aes(x= Year, y = Value, fill = Region),position = "dodge", stat = "identity") +
+#    # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+#    scale_fill_manual(values = BELMAP_location_colourscheme)+
+#    scale_colour_manual(values = BELMAP_location_colourscheme)+
+#    scale_x_continuous(limits = c(2010,2025), breaks = seq(2011,2023,1))+
+#    geom_richtext(aes(x = 2024.5, y = ycoord,
+#                      label = label,
+#                      fill = Region), stat = "unique",
+#                  colour= "white", show.legend = FALSE, size = 6)+
+#    labs(y= "Proportion of broad antibitiocs\nof total consumption", x="")&
+#    moiras_graph_theme()
+# )
+
+(Hospital_ratio_broad_narrow_graph <- Hospital_ratio_broad_narrow %>%
+   mutate(label = case_when(
+     Region == "Belgium" ~ equals,
+     Region == "Europe" ~ paste(upward_arrow,"*",sep=" "))) %>%
+   #mutate(NAP_Target = 11.86)%>%
+   mutate(ycoord = case_when(
+     Region == "Belgium" ~ 28,
+     Region == "Europe" ~ 38)) %>%
+   ggplot()+
+   geom_bar(aes(x= Year, y = Value, fill = Region),position = "dodge", stat = "identity") +
+   # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+   scale_fill_manual(values = BELMAP_location_colourscheme)+
+   scale_colour_manual(values = BELMAP_location_colourscheme)+
+   scale_x_continuous(limits = c(2010,2026.5), breaks = seq(2011,2025,1))+
+   geom_richtext(aes(x = 2026, y = ycoord,
+                     label = label,
+                     fill = Region), stat = "unique",
+                 colour= "white", show.legend = FALSE)+
+   labs(y= "Proportion of Broad spectrum antibacterials (%)")&
+   moiras_graph_theme()
+)
+
+
+
+
+
+```
+
+
+As shown in Figure 7, there has been a notable shift in the proportions of various broad-spectrum antibiotic classes out of the total hospital consumption (J01) between 2016 and 2025. A significant absolute reduction is observed for the reimbursed fluoroquinolones (from 12.1% in 2016 to 8.5% in 2025), polymyxins (from 0.21% in 2016 to 0.10% in 2025), and carbapenems (from 3.1% in 2016 to 2.4% in 2025). In contrast, a significant increase in the proportion of piperacillin combined with tazobactam (from 6.0% in 2016 to 7.7% in 2025) and glycopeptides (from 2.51% in 2016 to 3.0% in 2025) was observed. In addition, the proportion of linezolid (0.39% in 2016, 0.43% in 2025) and 3^rd^- and 4^th^-generation cephalosporins (from 6.4% in 2016 to 7.8% in 2025) remained stable, while the proportion of monobactams oscillated (0.29% in 2016, 0.21% in 2025).
+
+
+```{r 2.2_hospital3, fig.dim=c(18,10), fig.cap="**Figure 7** — The proportion (%) of 3^rd^- and 4^th^-generation cephalosporins, fluoroquinolones, polymyxins, piperacillin and enzyme inhibitor (INH), linezolid, glycopeptides, and carbapenems out of total antibiotics consumption (expressed in defined daily doses per 1\u00A0000 inhabitants and per day) in Belgian hospitals. Source: ESAC-Net, all types of hospitals combined."}
+
+## Hospital proportions ratio graph ------------
+# (Hospital_proportions_graph <- Hospital_proportions_graph_data %>%
+#    filter(!is.na(Measurement)) %>%
+#    filter(!(Measurement == "NA")) %>%
+#       filter(!(Measurement == "")) %>%
+#    mutate(ycoord = 0.1,
+#           Antibiotic = case_when(
+#             grepl("glycopeptides",Measurement) ~ "Glycopeptides",
+#             grepl("CSP",Measurement) ~ "3rd and 4th generation\ncephalosporins",
+#             grepl("FQ",Measurement) ~ "Fluoroquinolones",
+#             grepl("Polymixins",Measurement) ~ "Polymyxins",
+#             grepl("piperacillin",Measurement) ~ "Piperacillin + INH",
+#             grepl("Linezolid",Measurement) ~ "Linezolid",
+#             grepl("carbapenems",Measurement) ~ "Carbapenems"
+#           )) %>%
+#    mutate(label_icon = case_when(
+#      icon == "upward_arrow" ~ upward_arrow,
+#      icon == "downward_arrow" ~ downward_arrow,
+#      icon == "equals" ~ equals,
+#      icon == "oscilate" ~ oscillate,
+#      .default = ""
+#    )) %>%
+#    mutate(label = if_else((is.na(signif) | signif == ""), label_icon, paste(label_icon,signif,sep=" "))) %>%
+#    ggplot()+
+#    geom_bar(aes(x= Year, y = Value),position = "dodge", stat = "identity", fill = "#3288bd") +
+#    # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+#    facet_wrap(~Antibiotic, nrow=2) +
+#  #  scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme )+
+#  #  scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme )+
+#    scale_y_continuous(limits = c(0,0.2), breaks = seq(0,0.2,0.1))+
+#    scale_x_continuous(limits = c(2010,2025), breaks = seq(2011,2023,1))+
+#    geom_richtext(aes(x = 2024.5, y = ycoord,
+#                      label = label), stat = "unique", fill = "#3288bd",
+#                  colour= "white", show.legend = FALSE, size = 6)+
+#    labs(y= "Proportion of hospital antimicrobial consumption", x="")&
+#    moiras_graph_theme()
+# )
+
+Hospital_proportions_graph_data <-read.csv(paste0(DATA_ROOT,"2_Human_AMC_analysis_outcomes_10yr.csv"), header = TRUE) #ESAC NET DATA NOT CHANGED -- KEEP
+
+
+
+#unique(Hospital_proportions_graph_data$Measurement)
+# Hospital proportions ratio graph ------------
+(Hospital_proportions_graph <- Hospital_proportions_graph_data %>%
+   mutate(ycoord = 10,
+          Antibiotic = case_when(
+            grepl("glycopeptides",Measurement) ~ "Glycopeptides",
+            grepl("CSP",Measurement) ~ "3rd and 4th generation\ncephalosporins",
+            grepl("FQ",Measurement) ~ "Fluoroquinolones",
+            grepl("Polymixins",Measurement) ~ "Polymixins",
+            grepl("piperacillin",Measurement) ~ "Piperacillin + INH",
+            grepl("Linezolid",Measurement) ~ "Linezolid",
+            grepl("carbapenems",Measurement) ~ "Carbapenems",
+            grepl("monobactams", Measurement) ~ "Monobactams"
+          )) %>%
+   filter(!is.na(Antibiotic)) %>%
+   mutate(label_icon = case_when(
+     icon == "upward_arrow" ~ upward_arrow,
+     icon == "downward_arrow" ~ downward_arrow,
+     icon == "equals" ~ equals,
+     icon == "oscilate" ~ oscillate,
+     .default = ""
+   )) %>%
+   mutate(label = if_else((is.na(signif) | signif == ""), label_icon, paste(label_icon,signif,sep=" "))) %>%
+   ggplot()+
+   geom_bar(aes(x= Year, y = Value),position = "dodge", stat = "identity", fill = "#3288bd") +
+   # geom_hline(aes(yintercept=NAP_Target), colour = "red", linetype = "dashed")+
+   facet_wrap(~Antibiotic, nrow=2) +
+ #  scale_fill_manual(values = BELMAP_Human_AntiB_colourscheme )+
+ #  scale_colour_manual(values = BELMAP_Human_AntiB_colourscheme )+
+   scale_y_continuous(limits = c(0,20), breaks = seq(0,20,5))+
+   scale_x_continuous(limits = c(2014,2026.5), breaks = seq(2015,2025,1))+
+   geom_richtext(aes(x = 2025.5, y = ycoord,
+                     label = label), stat = "unique", fill = "#3288bd",
+                 colour= "white", show.legend = FALSE)+
+   labs(y= "Proportion of hospital antimicrobial consumption (%)")&
+   moiras_graph_theme()
+)
+
+
+```
+
+\FloatBarrier
+## 4.5 Recent research highlights {#paragraph14} 
+
+### 4.5.1 Antibiotic prescribing trends among Belgian dentists (2014–2023) and the impact of the COVID-19 pandemic {#subparagraph141}    
+[Kelly et al. (2026) *Archives of Public Health*](https://doi.org/10.1186/s13690-026-01896-1).  
+
+**Background**  
+In 2016, dentists accounted for 5.8% of all outpatient antibiotic prescriptions in Belgium. This study evaluated antibiotic prescribing trends in dental practice from 2014 to 2023 in Belgium and explored the influence of prescriber demographics (age, sex and specialty), and of the COVID-19 pandemic on prescribing behaviour.
+
+**Methods**  
+Data on reimbursed systemic antibiotics (ATC J01) prescribed by dentists and dispensed by Belgian community pharmacies from 2014 to 2023 were quantified in Defined Daily Doses (DDDs) and expressed as DDD per `r paste0("1", "\u00A0", "000")` insured beneficiaries per day (DBD). This was combined with data on dentist demographics (age, sex, specialty) and professional activity (annual number of consultations for 2018–2022) to assess prescribing behaviour.
+
+**Results**  
+Total antibiotic prescriptions by Belgian dentists (measured in DDD) increased by 13.5% from 2014 to 2023. Despite a 3.1% reduction in DDD in 2020, the volume of J01 antibiotics prescribed per consultation increased during that year. The proportion of total outpatient J01 antibiotic deliveries prescribed by dentists increased from 4.9% in 2014 to 6.4% in 2023, with a peak of 7.3% in 2021. Male and older dentists consistently prescribed more antibiotics than their younger and female counterparts. Following the introduction of national antibiotic guidelines for dentistry in 2020 we observed limited change in the proportion of recommended antibiotics prescribed.
+
+**Conclusion**  
+Antibiotic prescribing among Belgian dentists is influenced by various factors, including prescriber characteristics and external disruptions such as the COVID-19 pandemic. Opportunities remain to optimize prescribing practices, and efforts should focus on encouraging guideline-based antibiotic use only when necessary. For more details read the full manuscript in [Archives of Public Health](https://doi.org/10.1186/s13690-026-01896-1). The findings were also disseminated to dental professionals through professional communications by [VVT](https://vvt.be/gelezen/antibiotica-in-de-tandheelkunde-waar-staan-we-in-belgie/) and [VBT](https://www.calameo.com/read/00039248182492f812824?trackersource=library).  
+
+### 4.5.2 Trends in antibiotic prescribing by general practitioners in Belgium (2014–2023) and association with changing workforce demographics {#subparagraph142}
+
+[Domen, J.\*, Kelly, M.\* et al. (2026) *JAC-Antimicrobial Resistance*](https://doi.org/10.1093/jacamr/dlag218)\
+*These authors contributed equally to the work and share first authorship
+
+
+**Background**  
+General practitioners (GPs) account for most antibiotic prescriptions in the community. GP age and sex may influence prescribing, particularly in the context of demographic shifts in the GP workforce. We aimed to assess trends in antibiotic prescribing by GPs in Belgium and associations between GP age and sex with prescribing volume and quality. 
+
+**Methods**  
+A retrospective analysis on nationwide administrative health data was conducted. Aggregated data on reimbursed systemic antibiotics (ATC J01) prescribed by GPs (2014-2023) were linked to insured population (2014-2023), GP demographics (2014-2022) and consultation data (2014-2022). Volume was measured using population-based indicators (Defined daily doses (DDD) and packages per `r paste0("1", "\u00A0", "000")` beneficiaries per day (DBD and PBD) and prescriber-based indicators (DDD per GP, DDD and packages per consultation). Quality was evaluated using the proportion of amoxicillin among amoxicillin plus amoxicillin/clavulanate and the broad- to narrow-spectrum antibiotic ratio. Trends were analysed using Pearson correlations; associations using multivariable linear mixed models. 
+
+**Results**  
+Between 2014 and 2023, antibiotic volume decreased across all population-based indicators, with DDD, DBD, PBD decreasing by 16%, 19%, and 18% (p<0.01). Prescriber-based indicators also decreased between 2014 and 2022, with DDD per GP and packages per consultation declining by 27% and 40%, respectively (p<0.01). Quality improved, with a 34% decrease in broad-to-narrow ratio and a 14% increase in the proportion of amoxicillin. Older and male GPs had higher volumes and less favourable quality indicators.
+
+**Conclusion**  
+Antibiotic prescribing by Belgian GPs declined over the past decade, but differences by GP age and sex suggest opportunities for targeted antimicrobial stewardship.
+
